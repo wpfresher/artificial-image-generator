@@ -61,7 +61,8 @@ class Settings {
 			'aimg-settings',
 			'window.aimgSettings = ' . wp_json_encode(
 				array(
-					'setupUrl' => Setup::url(),
+					'setupUrl'    => Setup::url(),
+					'spendCapUrl' => Admin::pro_prompt_url( 'ai_spend_cap' ),
 				)
 			) . ';',
 			'before'

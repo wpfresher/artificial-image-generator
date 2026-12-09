@@ -20,13 +20,6 @@ class Bulk {
 	const HOOK = 'image-generator_page_aimg-bulk';
 
 	/**
-	 * User meta with the Pro prompts a user dismissed.
-	 *
-	 * @var string
-	 */
-	const DISMISSED_META = 'aimg_dismissed_prompts';
-
-	/**
 	 * Constructor.
 	 */
 	public function __construct() {
@@ -75,8 +68,7 @@ class Bulk {
 			'window.aimgBulk = ' . wp_json_encode(
 				array(
 					'settingsUrl' => admin_url( 'admin.php?page=aimg-settings' ),
-					'proTeaser'   => ! defined( 'AIMG_PRO_VERSION' ) && ! in_array( 'bulk_schedule', (array) get_user_meta( get_current_user_id(), self::DISMISSED_META, true ), true ),
-					'proUrl'      => Admin::pro_url( 'bulk-schedule' ),
+					'proUrl'      => Admin::pro_prompt_url( 'bulk_schedule' ),
 				)
 			) . ';',
 			'before'

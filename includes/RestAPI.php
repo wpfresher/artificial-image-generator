@@ -43,7 +43,7 @@ class RestAPI {
 
 		register_rest_route(
 			self::REST_NAMESPACE,
-			'/prompts/(?P<id>bulk_schedule)/dismiss',
+			'/prompts/(?P<id>bulk_schedule|studio_layers|ai_spend_cap)/dismiss',
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( __CLASS__, 'dismiss_prompt' ),
@@ -232,9 +232,9 @@ class RestAPI {
 	 * @return \WP_REST_Response
 	 */
 	public static function dismiss_prompt( \WP_REST_Request $request ) {
-		$dismissed   = array_filter( (array) get_user_meta( get_current_user_id(), Admin\Bulk::DISMISSED_META, true ) );
+		$dismissed   = array_filter( (array) get_user_meta( get_current_user_id(), Admin\Admin::DISMISSED_PROMPTS, true ) );
 		$dismissed[] = (string) $request['id'];
-		update_user_meta( get_current_user_id(), Admin\Bulk::DISMISSED_META, array_values( array_unique( $dismissed ) ) );
+		update_user_meta( get_current_user_id(), Admin\Admin::DISMISSED_PROMPTS, array_values( array_unique( $dismissed ) ) );
 
 		return rest_ensure_response( array( 'dismissed' => true ) );
 	}

@@ -245,6 +245,43 @@ class Admin {
 	}
 
 	/**
+	 * User meta with the Pro prompts a user dismissed.
+	 *
+	 * @var string
+	 */
+	const DISMISSED_PROMPTS = 'aimg_dismissed_prompts';
+
+	/**
+	 * Contextual Pro prompts: id => link campaign.
+	 *
+	 * @var array
+	 */
+	const PRO_PROMPTS = array(
+		'bulk_schedule' => 'bulk-schedule',
+		'studio_layers' => 'studio-layers',
+		'ai_spend_cap'  => 'ai-spend-cap',
+	);
+
+	/**
+	 * Link for a Pro prompt, or '' when Pro is active or the user dismissed it.
+	 *
+	 * @param string $id Prompt ID from PRO_PROMPTS.
+	 *
+	 * @since 1.9.3
+	 * @return string
+	 */
+	public static function pro_prompt_url( $id ) {
+		if ( defined( 'AIMG_PRO_VERSION' ) || ! isset( self::PRO_PROMPTS[ $id ] ) ) {
+			return '';
+		}
+		if ( in_array( $id, (array) get_user_meta( get_current_user_id(), self::DISMISSED_PROMPTS, true ), true ) ) {
+			return '';
+		}
+
+		return self::pro_url( self::PRO_PROMPTS[ $id ] );
+	}
+
+	/**
 	 * Image Generator Pro page, with where the link was clicked.
 	 *
 	 * @param string $campaign Link location.
@@ -437,12 +474,12 @@ class Admin {
 	 * @return void
 	 */
 	private function enqueue_studio() {
-		wp_enqueue_style( 'aimg-template-studio', AIMG_URL . 'assets/css/template-studio.css', array( 'wp-components' ), AIMG_VERSION );
+		wp_enqueue_style( 'aimg-template-studio', AIMG_URL . 'assets/css/template-studio.css', array( 'wp-components' ), aimg_asset_version( 'css/template-studio.css' ) );
 		wp_enqueue_script(
 			'aimg-template-studio',
 			AIMG_URL . 'assets/js/template-studio.js',
 			array( 'wp-element', 'wp-components', 'wp-data', 'wp-api-fetch', 'wp-i18n', 'wp-hooks', 'wp-dom-ready' ),
-			AIMG_VERSION,
+			aimg_asset_version( 'js/template-studio.js' ),
 			true
 		);
 		wp_set_script_translations( 'aimg-template-studio', 'artificial-image-generator', AIMG_PATH . 'languages' );
@@ -487,6 +524,7 @@ class Admin {
 				'ai'        => \ArtificialImageGenerator\Rendering\Hybrid::sample_url(),
 			),
 			'sampleTags'    => \ArtificialImageGenerator\Templates\MergeTags::samples(),
+			'proLayersUrl'  => self::pro_prompt_url( 'studio_layers' ),
 		);
 
 		wp_add_inline_script( 'aimg-template-studio', 'window.aimgStudio = ' . wp_json_encode( $data ) . ';', 'before' );

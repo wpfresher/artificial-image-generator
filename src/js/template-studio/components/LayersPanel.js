@@ -4,10 +4,11 @@
 import { STORE } from '../store';
 import { addableTypes, createLayer, layerName, typeLabel } from '../registry';
 
-const { createElement: el } = wp.element;
+const { createElement: el, useState } = wp.element;
 const { Button, DropdownMenu } = wp.components;
 const { useSelect, useDispatch } = wp.data;
 const { __ } = wp.i18n;
+const apiFetch = wp.apiFetch;
 
 export default function LayersPanel( { data } ) {
 	const { layers, selectedId, canvas } = useSelect( ( select ) => {
@@ -28,6 +29,38 @@ export default function LayersPanel( { data } ) {
 	} = useDispatch( STORE );
 
 	const types = addableTypes( data.capabilities.layerTypes );
+	const [ proUrl, setProUrl ] = useState( data.proLayersUrl || '' );
+
+	const addControls = types.map( ( type ) => ( {
+		title: typeLabel( type ),
+		onClick: () => addLayer( createLayer( type, canvas, data.settings ) ),
+	} ) );
+	const proControls = proUrl
+		? [
+				{
+					title: __(
+						'Rating, progress bar and badge layers (Pro)',
+						'artificial-image-generator'
+					),
+					icon: 'star-filled',
+					onClick: () =>
+						window.open( proUrl, '_blank', 'noopener,noreferrer' ),
+				},
+				{
+					title: __(
+						'Hide Pro layers',
+						'artificial-image-generator'
+					),
+					onClick: () => {
+						setProUrl( '' );
+						apiFetch( {
+							path: 'aimg/v1/prompts/studio_layers/dismiss',
+							method: 'POST',
+						} ).catch( () => {} );
+					},
+				},
+		  ]
+		: [];
 
 	return el(
 		'div',
@@ -39,11 +72,9 @@ export default function LayersPanel( { data } ) {
 			el( DropdownMenu, {
 				icon: 'plus',
 				label: __( 'Add layer', 'artificial-image-generator' ),
-				controls: types.map( ( type ) => ( {
-					title: typeLabel( type ),
-					onClick: () =>
-						addLayer( createLayer( type, canvas, data.settings ) ),
-				} ) ),
+				controls: proControls.length
+					? [ addControls, proControls ]
+					: addControls,
 			} )
 		),
 		layers.length === 0 &&

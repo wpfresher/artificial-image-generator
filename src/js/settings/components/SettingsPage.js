@@ -6,6 +6,7 @@ const { applyFilters } = wp.hooks;
 const { Button, Notice, Spinner, TabPanel } = wp.components;
 
 import Field from './Field';
+import ProTip from '../../components/pro-tip';
 
 const PATH = '/aimg/v1/settings';
 
@@ -165,6 +166,21 @@ export default function SettingsPage() {
 										/>
 									</div>
 								) ) }
+							{ tab.name === 'ai' && (
+								<ProTip
+									id="ai_spend_cap"
+									url={ window.aimgSettings?.spendCapUrl }
+									icon="chart-area"
+									title={ __(
+										'Cap your monthly AI spend',
+										'artificial-image-generator'
+									) }
+									text={ __(
+										'Image Generator Pro pauses AI images at a monthly limit you set, adds hourly limits per role and a usage report by user. Also in the All Access bundle.',
+										'artificial-image-generator'
+									) }
+								/>
+							) }
 							{ applyFilters(
 								'aimg.settings.tab',
 								null,

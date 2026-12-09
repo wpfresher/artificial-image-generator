@@ -156,20 +156,6 @@ $aimg-accent: #6d3df5;
 	color: #757575;
 }
 
-.aimg-page .button.aimg-page__action {
-	display: inline-flex;
-	align-items: center;
-	gap: 4px;
-	min-height: 36px;
-	padding: 0 14px;
-
-	.dashicons {
-		font-size: 16px;
-		width: 16px;
-		height: 16px;
-	}
-}
-
 @media (max-width: 782px) {
 
 	.aimg-header {
@@ -426,31 +412,6 @@ $aimg-accent: #6d3df5;
 		}
 	}
 
-	&__plugins {
-		margin: 0;
-
-		li {
-			margin: 0;
-			border-top: 1px solid #f0f0f0;
-
-			&:first-child {
-				border-top: 0;
-			}
-		}
-
-		a {
-			display: flex;
-			flex-direction: column;
-			padding: 8px 0;
-			text-decoration: none;
-		}
-
-		span {
-			font-size: 12px;
-			color: #757575;
-		}
-	}
-
 	&__stats {
 		margin: 0;
 
@@ -479,6 +440,33 @@ $aimg-accent: #6d3df5;
 		}
 	}
 
+	// Sibling lists of the aside, not nested: no specificity conflict.
+	/* stylelint-disable no-descending-specificity */
+	&__plugins {
+		margin: 0;
+
+		li {
+			margin: 0;
+		}
+
+		li + li {
+			border-top: 1px solid #f0f0f0;
+		}
+		/* stylelint-enable no-descending-specificity */
+
+		a {
+			display: flex;
+			flex-direction: column;
+			padding: 8px 0;
+			text-decoration: none;
+		}
+
+		span {
+			font-size: 12px;
+			color: #757575;
+		}
+	}
+
 	&__more {
 		display: inline-block;
 		margin-top: 10px;
@@ -496,3 +484,63 @@ $aimg-accent: #6d3df5;
 		position: static;
 	}
 }
+
+// Contextual Pro prompt (Bulk Generate, Settings).
+.aimg-pro-tip {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin-top: 16px;
+	padding: 14px 16px;
+	background: linear-gradient(160deg, #f4efff 0%, #fff 70%);
+	border: 1px solid #d9cbff;
+	border-radius: 8px;
+
+	> .dashicons {
+		flex: none;
+		color: $aimg-accent;
+	}
+}
+
+.aimg-pro-tip__icon {
+	flex: none;
+	color: $aimg-accent;
+}
+
+.aimg-pro-tip__text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2px;
+
+	span {
+		color: #50575e;
+	}
+}
+
+.aimg-pro-tip__badge {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 0 6px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	color: #fff !important;
+	background: $aimg-accent;
+	border-radius: 999px;
+}
+
+.aimg-page .button.aimg-page__action {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 36px;
+	padding: 0 14px;
+
+	.dashicons {
+		font-size: 16px;
+		width: 16px;
+		height: 16px;
+	}
+}
+
