@@ -286,7 +286,19 @@ class Test_Bulk extends AIMG_TestCase {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		$fired = did_action( 'aimg_enqueue_bulk' );
 
+		// CI runs PHPUnit without building assets.
+		$asset = AIMG_ASSETS_PATH . 'js/bulk.asset.php';
+		$stub  = ! file_exists( $asset );
+		if ( $stub ) {
+			wp_mkdir_p( dirname( $asset ) );
+			file_put_contents( $asset, "<?php return array( 'dependencies' => array(), 'version' => 'test' );" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		}
+
 		( new ArtificialImageGenerator\Admin\Bulk() )->enqueue_scripts( ArtificialImageGenerator\Admin\Bulk::HOOK );
+
+		if ( $stub ) {
+			wp_delete_file( $asset );
+		}
 
 		$this->assertSame( $fired + 1, did_action( 'aimg_enqueue_bulk' ) );
 		$this->assertContains( 'wp-hooks', wp_scripts()->registered['aimg-bulk']->deps );
