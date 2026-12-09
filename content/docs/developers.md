@@ -128,6 +128,7 @@ Registered in the `image-generator` category and shown in the REST API (`/wp-abi
 - `aimg_bulk_start_args` *(filter, since 1.9.3)* — the sanitized arguments of a run before it starts, plus the raw ones; keys you add are kept in the run.
 - `aimg_bulk_post_types`, `aimg_bulk_query_args`, `aimg_bulk_capability` *(filters)*, `aimg_bulk_finished` *(action)*.
 - Add a panel below the page with the JS filter `aimg.bulk.panels` `( panel, { data, run, active, setRun } )`, from a script enqueued on the `aimg_enqueue_bulk` action (depend on `aimg-bulk`). A panel that throws is logged and skipped.
+- Add buttons next to **Preview** with the JS filter `aimg.bulk.filterActions` `( element, { args, preview, busy } )` *(since 1.9.3)*; `args` are the current filters.
 
 ## Admin pages
 

@@ -1,6 +1,7 @@
 const { __, _n, sprintf } = wp.i18n;
 const { useState } = wp.element;
 const apiFetch = wp.apiFetch;
+const { applyFilters } = wp.hooks;
 const {
 	Button,
 	CheckboxControl,
@@ -16,6 +17,17 @@ function toggle( list, value, checked ) {
 	return checked
 		? [ ...list, value ]
 		: list.filter( ( item ) => item !== value );
+}
+
+// Extra buttons next to Preview, e.g. Pro's Save as schedule. One that throws is skipped.
+function filterActions( context ) {
+	try {
+		return applyFilters( 'aimg.bulk.filterActions', null, context );
+	} catch ( e ) {
+		// eslint-disable-next-line no-console
+		console.error( e );
+		return null;
+	}
 }
 
 export default function Filters( { data, onStart } ) {
@@ -340,6 +352,7 @@ export default function Filters( { data, onStart } ) {
 						) }
 					</Button>
 				) }
+				{ filterActions( { args, preview, busy } ) }
 			</div>
 		</div>
 	);
