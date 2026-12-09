@@ -4,7 +4,7 @@ Slug: settings
 Parent: Image Generator Documentation (https://beautifulplugins.com/docs/image-generator/)
 Permalink: https://beautifulplugins.com/docs/image-generator/settings/
 SEO Title: Image Generator Settings Explained — Featured Images, AI & Stock Photos
-Meta Description: Every Image Generator setting explained — default colors, automatic featured images, the AI service (OpenAI key, model, shape, quality, limits) and stock photo libraries.
+Meta Description: Every Image Generator setting explained — default colors, automatic featured images, the AI service (OpenAI or Gemini key, model, shape, quality, limits) and stock photo libraries.
 Focus Keyword: Image Generator settings
 -->
 
@@ -25,7 +25,7 @@ When a post or page is saved without a featured image, one is generated for it. 
 - **Enable Post Thumbnails / Enable Page Thumbnails** — turn automatic generation on for posts and for pages.
 - **Generate With** — the method:
   - *Image template* (default) — instant and free.
-  - *AI image* — created in the background with your OpenAI key.
+  - *AI image* — created in the background with your OpenAI or Gemini key.
   - *Image template, AI if no template is available*
   - *AI image, template if AI fails*
   - *Stock photo (Unsplash, Pexels or Pixabay)* — found with keywords from the post title.
@@ -39,10 +39,11 @@ When a post or page is saved without a featured image, one is generated for it. 
 
 The AI service used for prompts in the editor and the Media Library, and for automatic AI featured images. See [AI Images](https://beautifulplugins.com/docs/image-generator/ai-images/).
 
-- **API Key** — your OpenAI API key. After saving, only the last 4 characters are shown; leave the field empty to keep your key, or tick **Remove the saved API key**. If `AIMG_API_KEY` is defined in `wp-config.php`, the field is disabled and the constant is used.
-- **Image Model** — GPT Image 2.5 Flare (default, fast, suited to everyday images), GPT Image 2.5 Sunburst (OpenAI's most capable) or GPT Image 2.
+- **AI Service** — OpenAI (default) or Google Gemini. The key and model fields below follow your choice.
+- **OpenAI API key** / **Gemini API key** — your key for the chosen service. After saving, only the last 4 characters are shown; leave the field empty to keep your key, or tick **Remove the saved API key**. If `AIMG_API_KEY` (OpenAI) or `AIMG_GEMINI_KEY` (Gemini) is defined in `wp-config.php`, the field is disabled and the constant is used.
+- **Image Model** — OpenAI: GPT Image 2.5 Flare (default, fast, suited to everyday images), GPT Image 2.5 Sunburst (OpenAI's most capable), GPT Image 2.6 Flare or Sunburst. Gemini: Nano Banana 3 (default), Nano Banana 2.1, Nano Banana 2 Lite or Nano Banana Pro.
 - **Default Image Shape** — the shape the editor's Custom Prompt tab starts with; it can be changed per image.
-- **Image Quality** — Automatic, Low (cheapest), Medium, High, Extra high or Maximum (most expensive). Extra high and Maximum need GPT Image 2.5; GPT Image 2 uses High instead.
+- **Image Quality** — Automatic, Low (cheapest), Medium, High, Extra high or Maximum (most expensive). With OpenAI, Extra high and Maximum need GPT Image 2.5 (GPT Image 2.6 uses High). With Gemini, quality is the resolution: Low 1K, Medium and High 2K, Extra high and Maximum 4K.
 - **Who Can Generate AI Images** — Authors and above (default), Editors and above, or Administrators only. Templates and stock photos stay available to everyone who can upload files.
 - **Hourly Limit per User** — the maximum number of AI images each user can generate per hour (default 20; 0 for no limit).
 

@@ -27,6 +27,7 @@ class Registry {
 	public static function all() {
 		if ( null === self::$providers ) {
 			$openai = new OpenAI();
+			$gemini = new Gemini();
 
 			/**
 			 * Filter the AI image providers.
@@ -35,7 +36,13 @@ class Registry {
 			 *
 			 * @since 1.6.0
 			 */
-			$providers = apply_filters( 'aimg_providers', array( $openai->get_id() => $openai ) );
+			$providers = apply_filters(
+				'aimg_providers',
+				array(
+					$openai->get_id() => $openai,
+					$gemini->get_id() => $gemini,
+				)
+			);
 
 			self::$providers = array_filter(
 				(array) $providers,

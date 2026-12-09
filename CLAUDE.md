@@ -62,7 +62,7 @@ for asset-only rebuilds during development use `npx wp-scripts build --webpack-s
 | `Admin\Setup` | `includes/Admin/Setup.php` | First-run setup (`aimg-setup`, no menu item; React app `src/js/setup/` on `#aimg-setup`): method (template / AI→template / stock→template), post types, key, design, preview via `/templates/{id}/preview`; saves through `POST /settings`, then `POST /setup/done`. Fresh installs get option `aimg_setup_pending` → notice on the dashboard, Plugins and plugin pages until finished or dismissed; "Run setup" button in Settings |
 | `Templates\Installer` | `includes/Templates/Installer.php` | First activation only (`aimg_version` absent): option `aimg_install_starter` → on `init` creates the published "Classic centered" starter when the site has no templates |
 | `Admin\PostList` | `includes/Admin/PostList.php` | Post lists of types with thumbnails: "Image" column (thumb + Template/AI/Stock badge from `_aimg_generated_data`, queue status), "Generate/Regenerate image" row action (`admin_post_aimg_regenerate`; inline for templates, `Queue::enqueue( …, true )` for remote methods), "Regenerate featured images" bulk action → `Runner::start()` with `ids` + `replace` |
-| `Providers\*` | `includes/Providers/` | `ProviderInterface`, `Result`, `OpenAI`, `Registry` (`aimg_providers` filter) |
+| `Providers\*` | `includes/Providers/` | `ProviderInterface`, `Result`, `OpenAI`, `Gemini` (Interactions API, one image per request), `Registry` (`aimg_providers` filter); setting `ai_provider` picks one, `aimg_get_ai_model()` reads its model (`api_model` for OpenAI, `{id}_model` otherwise) |
 | `Stock\*` | `includes/Stock/` | Stock photos: `Unsplash`, `Pexels`, `Pixabay` (base `Provider`: key from `AIMG_{ID}_KEY` or `{id}_key` setting, cached GETs; Pixabay 24 h as its terms require), `Registry` (`aimg_stock_providers`), `Importer` (allowlisted hosts, size/type check, reuse by `_aimg_stock_key`, credit in caption + `_aimg_stock_data`), `Keywords`, `RestController` (`/stock`, `/stock/keywords`, `/stock/{p}/search`, `/import`, `/test`) |
 | `Rendering\Hybrid` | `includes/Rendering/Hybrid.php` | `stock` / `ai` layer sources: fetched only inside `Hybrid::fetching()` (generation), cached per post in `_aimg_hybrid_images`; previews and the Studio use a GD-made sample in `uploads/aimg-cache/` |
 | `Templates\Migrator` | `includes/Templates/Migrator.php` | 1.8.0 background migration of 1.x templates to v2 (only when byte-identical per color × overlay); state in `aimg_templates_migrated`, Site Health test |
@@ -148,7 +148,9 @@ are provider-neutral: square/landscape/portrait, auto/low/medium/high) → `Gene
 provenance. With default settings the OpenAI request body keeps the 1.5.x shape (`model`, `prompt`, `n`, `size`);
 only the model changed. Models in `Providers\OpenAI::get_models()` must be current per OpenAI's
 deprecations page (https://developers.openai.com/api/docs/deprecations); saved models that are no longer
-listed fall back to `get_default_model()` at runtime.
+listed fall back to `get_default_model()` at runtime. The same goes for `Providers\Gemini::get_models()`:
+only models without an announced shutdown on https://ai.google.dev/gemini-api/docs/deprecations (Imagen shut down
+on 17 Aug 2026).
 
 `Templates\Repository::update_preview()` renders a template's list preview with its own title, and
 deletes the preview file it replaces.

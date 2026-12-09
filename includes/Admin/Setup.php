@@ -269,6 +269,7 @@ class Setup {
 				'generation_method'   => in_array( $values['generation_method'], self::METHODS, true ) ? $values['generation_method'] : Generator::METHOD_TEMPLATE,
 				'default_template_id' => (string) $values['default_template_id'],
 				'stock_provider'      => (string) $values['stock_provider'],
+				'ai_provider'         => (string) $values['ai_provider'],
 				'auto_post_types'     => $values['auto_post_types'],
 			),
 			'postTypes'   => Generator::get_post_types(),
@@ -276,6 +277,16 @@ class Setup {
 			'keys'        => $keys,
 			'secrets'     => Settings::secrets(),
 			'stock'       => $stock,
+			'providers'   => array_map(
+				function ( $id, $label ) {
+					return array(
+						'id'    => $id,
+						'label' => $label,
+					);
+				},
+				array_keys( Settings::get_providers() ),
+				Settings::get_providers()
+			),
 			'sampleTitle' => $latest ? aimg_get_plain_title( $latest[0]->ID ) : __( 'How to brew the perfect cup of coffee', 'artificial-image-generator' ),
 			'urls'        => array(
 				'settings'    => admin_url( 'admin.php?page=aimg-settings' ),

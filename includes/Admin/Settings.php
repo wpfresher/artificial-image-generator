@@ -4,7 +4,9 @@ namespace ArtificialImageGenerator\Admin;
 
 use ArtificialImageGenerator\Generator;
 use ArtificialImageGenerator\PromptBuilder;
+use ArtificialImageGenerator\Providers\Gemini;
 use ArtificialImageGenerator\Providers\OpenAI;
+use ArtificialImageGenerator\Providers\Registry as ProviderRegistry;
 use ArtificialImageGenerator\Stock\Registry as StockRegistry;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
@@ -273,14 +275,39 @@ class Settings {
 				'help'    => __( 'The photo is found with keywords from the post title. Add API keys under Stock Photos.', 'artificial-image-generator' ),
 				'show_if' => array( 'generation_method' => array( Generator::METHOD_STOCK, Generator::METHOD_STOCK_TEMPLATE ) ),
 			),
-			self::secret_field( 'api_key', 'ai', __( 'OpenAI API key', 'artificial-image-generator' ), 'AIMG_API_KEY', 'https://platform.openai.com/api-keys', 'OpenAI', 'sk-...' ),
+			array(
+				'id'      => 'ai_provider',
+				'tab'     => 'ai',
+				'type'    => 'select',
+				'label'   => __( 'AI service', 'artificial-image-generator' ),
+				'options' => self::get_providers(),
+				'help'    => __( 'The service that makes AI images, paid for with your own API key.', 'artificial-image-generator' ),
+			),
+			array_merge(
+				self::secret_field( 'api_key', 'ai', __( 'OpenAI API key', 'artificial-image-generator' ), 'AIMG_API_KEY', 'https://platform.openai.com/api-keys', 'OpenAI', 'sk-...' ),
+				array( 'show_if' => array( 'ai_provider' => array( 'openai' ) ) )
+			),
 			array(
 				'id'      => 'api_model',
 				'tab'     => 'ai',
 				'type'    => 'select',
 				'label'   => __( 'Image model', 'artificial-image-generator' ),
 				'options' => self::get_models(),
+				'show_if' => array( 'ai_provider' => array( 'openai' ) ),
 				'help'    => __( 'GPT Image 2.5 Flare is fast and suited to everyday images; Sunburst is OpenAI\'s most capable model. Retired models (GPT Image 1 and DALL·E) are switched to GPT Image 2.5 Flare automatically.', 'artificial-image-generator' ),
+			),
+			array_merge(
+				self::secret_field( 'gemini_key', 'ai', __( 'Gemini API key', 'artificial-image-generator' ), 'AIMG_GEMINI_KEY', 'https://aistudio.google.com/apikey', 'Google AI Studio', 'AIza...' ),
+				array( 'show_if' => array( 'ai_provider' => array( 'gemini' ) ) )
+			),
+			array(
+				'id'      => 'gemini_model',
+				'tab'     => 'ai',
+				'type'    => 'select',
+				'label'   => __( 'Image model', 'artificial-image-generator' ),
+				'options' => ( new Gemini() )->get_models(),
+				'help'    => __( 'Nano Banana 3 suits everyday images; Nano Banana Pro draws text and fine detail best. Every Gemini image carries Google\'s invisible SynthID watermark.', 'artificial-image-generator' ),
+				'show_if' => array( 'ai_provider' => array( 'gemini' ) ),
 			),
 			array(
 				'id'      => 'ai_size',
@@ -296,7 +323,7 @@ class Settings {
 				'type'    => 'select',
 				'label'   => __( 'Image quality', 'artificial-image-generator' ),
 				'options' => self::get_qualities(),
-				'help'    => __( 'Higher quality costs more. Extra high and Maximum need GPT Image 2.5; GPT Image 2.6 uses High instead.', 'artificial-image-generator' ),
+				'help'    => __( 'Higher quality costs more. With OpenAI, Extra high and Maximum need GPT Image 2.5 (GPT Image 2.6 uses High). With Gemini, Low is 1K, Medium and High are 2K, Extra high and Maximum are 4K.', 'artificial-image-generator' ),
 			),
 			array(
 				'id'      => 'ai_access',
@@ -408,7 +435,9 @@ class Settings {
 			'ai_prompt_template'  => '',
 			'ai_style'            => 'photo',
 			'ai_negative_prompt'  => PromptBuilder::get_default_negative(),
+			'ai_provider'         => 'openai',
 			'api_model'           => ( new OpenAI() )->get_default_model(),
+			'gemini_model'        => ( new Gemini() )->get_default_model(),
 			'ai_size'             => 'square',
 			'ai_quality'          => 'auto',
 			'ai_access'           => 'authors',
@@ -745,6 +774,21 @@ class Settings {
 	}
 
 	/**
+	 * AI services, as ID => label.
+	 *
+	 * @since 1.9.3
+	 * @return array
+	 */
+	public static function get_providers() {
+		return array_map(
+			function ( $provider ) {
+				return $provider->get_label();
+			},
+			ProviderRegistry::all()
+		);
+	}
+
+	/**
 	 * Image shapes, as key => label.
 	 *
 	 * @since 1.6.0
@@ -811,6 +855,13 @@ class Settings {
 		$model                           = isset( $settings['api_model'] ) ? sanitize_text_field( $settings['api_model'] ) : '';
 		$sanitized_settings['api_model'] = array_key_exists( $model, self::get_models() ) ? $model : ( new OpenAI() )->get_default_model();
 
+		$provider                          = isset( $settings['ai_provider'] ) ? sanitize_key( $settings['ai_provider'] ) : '';
+		$sanitized_settings['ai_provider'] = array_key_exists( $provider, self::get_providers() ) ? $provider : 'openai';
+
+		$gemini                             = new Gemini();
+		$model                              = isset( $settings['gemini_model'] ) ? sanitize_text_field( $settings['gemini_model'] ) : '';
+		$sanitized_settings['gemini_model'] = array_key_exists( $model, $gemini->get_models() ) ? $model : $gemini->get_default_model();
+
 		$access                          = isset( $settings['ai_access'] ) ? sanitize_key( $settings['ai_access'] ) : '';
 		$sanitized_settings['ai_access'] = array_key_exists( $access, aimg_get_ai_access_levels() ) ? $access : 'authors';
 
@@ -854,7 +905,7 @@ class Settings {
 		$sanitized_settings['ai_prompt_template'] = isset( $settings['ai_prompt_template'] ) ? sanitize_textarea_field( $settings['ai_prompt_template'] ) : '';
 		$sanitized_settings['ai_negative_prompt'] = isset( $settings['ai_negative_prompt'] ) ? sanitize_textarea_field( $settings['ai_negative_prompt'] ) : PromptBuilder::get_default_negative();
 
-		foreach ( array_keys( StockRegistry::all() ) as $id ) {
+		foreach ( array_merge( array( 'gemini' ), array_keys( StockRegistry::all() ) ) as $id ) {
 			$key = $id . '_key';
 
 			if ( defined( 'AIMG_' . strtoupper( $key ) ) && constant( 'AIMG_' . strtoupper( $key ) ) ) {

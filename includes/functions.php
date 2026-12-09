@@ -77,7 +77,7 @@ function aimg_get_settings( $option, $default_value = null ) {
  */
 function aimg_get_js_data() {
 	$provider = \ArtificialImageGenerator\Providers\Registry::get();
-	$model    = (string) aimg_get_settings( 'api_model', '' );
+	$model    = $provider ? aimg_get_ai_model( $provider ) : '';
 	$screen   = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 	$rule     = $screen && $screen->post_type ? \ArtificialImageGenerator\Generator::get_post_type_rule( $screen->post_type ) : array( 'method' => '' );
 	$method   = '' !== $rule['method'] ? $rule['method'] : \ArtificialImageGenerator\Generator::get_method();
@@ -249,6 +249,23 @@ function aimg_get_ai_access_levels() {
 		'editors' => 'edit_others_posts',
 		'admins'  => 'manage_options',
 	);
+}
+
+/**
+ * The configured model of an AI provider, or its default when the saved one is not offered.
+ *
+ * OpenAI keeps its 1.x setting key `api_model`; other providers use `{id}_model`.
+ *
+ * @param \ArtificialImageGenerator\Providers\ProviderInterface $provider Provider.
+ *
+ * @since 1.9.3
+ * @return string
+ */
+function aimg_get_ai_model( $provider ) {
+	$key   = 'openai' === $provider->get_id() ? 'api_model' : $provider->get_id() . '_model';
+	$model = (string) aimg_get_settings( $key, '' );
+
+	return isset( $provider->get_models()[ $model ] ) ? $model : $provider->get_default_model();
 }
 
 /**
