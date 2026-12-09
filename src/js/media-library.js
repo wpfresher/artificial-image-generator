@@ -172,7 +172,7 @@ import { AIMGModal, useGenerator } from './components/aimg-modal';
 		);
 		button.addEventListener( 'click', function ( evt ) {
 			evt.preventDefault();
-			onClick();
+			onClick( evt );
 		} );
 
 		if ( headerEnd ) {

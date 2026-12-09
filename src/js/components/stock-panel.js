@@ -18,6 +18,8 @@ const {
 const { __, sprintf } = wp.i18n;
 const apiFetch = wp.apiFetch;
 
+import { radioGridKeyDown, radioTabIndex } from './radio-grid';
+
 const data = () => window.aimgData || {};
 
 const request = ( path, params ) => {
@@ -77,6 +79,7 @@ export function StockPanel( {
 	postTitle,
 	selected,
 	onSelect,
+	onInsert,
 	isLoading,
 } ) {
 	const choices = data().options || {};
@@ -174,6 +177,12 @@ export function StockPanel( {
 		return el( NoKey, { provider } );
 	}
 
+	const pick = ( photo ) => Object.assign( { query }, photo );
+	const hasSelected =
+		!! selected &&
+		!! results &&
+		results.some( ( photo ) => photo.id === selected.id );
+
 	const setFilter = ( key ) => ( value ) => {
 		const next = Object.assign( {}, filters, { [ key ]: value } );
 		setFilters( next );
@@ -263,9 +272,13 @@ export function StockPanel( {
 						__( 'Photos from %s', 'artificial-image-generator' ),
 						provider.label
 					),
+					onKeyDown: radioGridKeyDown(
+						( index ) =>
+							onInsert && onInsert( pick( results[ index ] ) )
+					),
 				},
-				results.map( ( photo ) => {
-					const isSelected = selected && selected.id === photo.id;
+				results.map( ( photo, index ) => {
+					const isSelected = !! selected && selected.id === photo.id;
 					return el(
 						'button',
 						{
@@ -273,12 +286,16 @@ export function StockPanel( {
 							type: 'button',
 							role: 'radio',
 							'aria-checked': isSelected,
+							tabIndex: radioTabIndex(
+								isSelected,
+								hasSelected,
+								index
+							),
 							className:
 								'aimg-stock__photo' +
 								( isSelected ? ' is-selected' : '' ),
 							style: { backgroundColor: photo.color || '#ddd' },
-							onClick: () =>
-								onSelect( Object.assign( { query }, photo ) ),
+							onClick: () => onSelect( pick( photo ) ),
 							disabled: isLoading,
 						},
 						el( 'img', {

@@ -293,10 +293,12 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 * New: **AI agents**: on WordPress 6.9+ the plugin registers abilities to list templates, render a template and generate a featured image, for Claude, ChatGPT or Cursor through the MCP Adapter. Same permissions as the REST API.
 * Enhance: Templates, Bulk Generate and Settings share a sidebar with your numbers at a glance (templates, images made, posts without an image), support links and plugins you may like.
 * Enhance: A short review request once the plugin has made 10 images or a bulk run of 5, never in the first week. "Maybe later" and "I already did" work per user.
+* Enhance: Keyboard and screen reader support in the image modal: arrow keys move through templates and photos, Enter inserts, focus returns to the button that opened it, and generating and bulk progress are announced.
 * Enhance: Tested with WordPress 7.2.
 * Dev: `Providers\Gemini`, `aimg_get_ai_model()`, filter `aimg_gemini_endpoint`; settings `ai_provider`, `gemini_key` and `gemini_model`.
 * Dev: Bulk Generate extension points: JS filter `aimg.bulk.panels`, action `aimg_enqueue_bulk` and filter `aimg_bulk_start_args`.
 * Dev: Abilities `image-generator/list-templates`, `render-template` and `generate-featured-image`; `RestAPI::generate_featured()` and `can_generate_featured()`; filter `aimg_pre_consume_ai_quota` (a refusal with `pause` pauses a bulk run); notices accept `screens`, `condition`, `remind_text`, `dismiss_text`, `dismiss_on_click` and `hide_with_offers`.
+* Dev: Image modal tabs get `confirm( payload )` to insert at once.
 * Dev: The biweekly release stops at x.9.9; the next major is released by hand.
 
 = 1.9.1 =
