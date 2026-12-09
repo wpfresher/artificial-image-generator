@@ -577,6 +577,7 @@ export default function Field( props ) {
 					type="number"
 					min={ field.min }
 					max={ field.max }
+					step={ field.step }
 					value={ value }
 					onChange={ ( next ) =>
 						onChange( next === '' ? '' : Number( next ) )

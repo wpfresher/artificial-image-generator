@@ -129,7 +129,7 @@ class Settings {
 	/**
 	 * Tabs and fields of the settings app.
 	 *
-	 * Field types: toggle, select, text, textarea, number, color and secret (an API key that is
+	 * Field types: toggle, select, text, textarea, number (`min`, `max`, `step`), color and secret (an API key that is
 	 * never sent to the browser). `show_if` ({ setting: [ values ] }) shows a field only while
 	 * every listed setting has one of the values.
 	 *
