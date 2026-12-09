@@ -13,6 +13,67 @@
 
 import { AIMGModal, useGenerator } from './components/aimg-modal';
 
+// "Made by Image Generator" filter in the grid view's toolbar.
+( function () {
+	const media = window.wp && window.wp.media;
+
+	if ( ! media || ! media.view || ! media.view.AttachmentFilters ) {
+		return;
+	}
+
+	const { __ } = wp.i18n;
+
+	const GeneratedFilter = media.view.AttachmentFilters.extend( {
+		id: 'aimg-generated-filter',
+
+		createFilters() {
+			this.filters = {
+				all: {
+					text: __( 'All sources', 'artificial-image-generator' ),
+					props: { aimg_generated: '' },
+					priority: 10,
+				},
+				generated: {
+					text: __(
+						'Made by Image Generator',
+						'artificial-image-generator'
+					),
+					props: { aimg_generated: '1' },
+					priority: 20,
+				},
+			};
+		},
+	} );
+
+	const Browser = media.view.AttachmentsBrowser;
+
+	media.view.AttachmentsBrowser = Browser.extend( {
+		createToolbar() {
+			Browser.prototype.createToolbar.apply( this, arguments );
+
+			this.toolbar.set(
+				'aimgGeneratedLabel',
+				new media.view.Label( {
+					value: __(
+						'Filter by Image Generator',
+						'artificial-image-generator'
+					),
+					attributes: { for: 'aimg-generated-filter' },
+					priority: -76,
+				} ).render()
+			);
+			this.toolbar.set(
+				'aimgGenerated',
+				new GeneratedFilter( {
+					controller: this.controller,
+					model: this.collection.props,
+					priority: -75,
+				} ).render()
+			);
+		},
+	} );
+} )();
+
 ( function () {
 	const {
 		createElement: el,

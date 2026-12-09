@@ -97,6 +97,9 @@ The libraries ask you to credit them where you can. The plugin adds the credit t
 **Does it work with the Classic Editor, Elementor, Divi or Bricks?**
 Automatic featured images work with every editor. The editor buttons are for the block editor, but **Media → Library → Generate Image** opens the same modal for any builder.
 
+**Can AI agents use it (Claude, ChatGPT, Cursor)?**
+Yes, on WordPress 6.9 and later. The plugin registers three abilities with the WordPress Abilities API: list templates, render a template into the Media Library, and generate a post's featured image. Agents connected through the MCP Adapter or a plugin like Sokket can use them, with the same permissions as the user they act for. See the [Developer Reference](https://beautifulplugins.com/docs/image-generator/developers/).
+
 **Does it work with SEO plugins?**
 Yes. Generated images are normal Media Library attachments with alt text, so Yoast SEO, Rank Math and AIOSEO use them in Open Graph tags and sitemaps.
 

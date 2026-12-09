@@ -268,6 +268,7 @@ class Plugin {
 		new Templates\Migrator();
 		new Templates\Installer();
 		new RestAPI();
+		new Abilities();
 		add_action( 'aimg_bulk_finished', array( Admin\ReviewRequest::class, 'record_bulk_run' ) );
 
 		// Load the admin classes if it's an admin area.

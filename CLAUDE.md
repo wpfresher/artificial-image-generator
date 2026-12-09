@@ -69,12 +69,14 @@ for asset-only rebuilds during development use `npx wp-scripts build --webpack-s
 | `GenerateImages` | `includes/GenerateImages.php` | Hooks `wp_after_insert_post`; auto-generates featured images when none exists (per-post opt-out `_aimg_disable_auto`) |
 | `RestAPI` | `includes/RestAPI.php` | `aimg/v1/generate`, `/templates`, `/templates/{id}/preview`, `/prompt`, `/status/{post}`, `/featured/{post}` |
 | `Templates\RestController` | `includes/Templates/RestController.php` | Template CRUD (`POST /templates`, `GET/PUT/PATCH/DELETE /templates/{id}`), `POST /templates/preview` (unsaved document → data URI, 60/min per user), `GET /capabilities`; capability filter `aimg_manage_templates_capability` (default `manage_options`) |
-| `Admin\Admin` | `includes/Admin/Admin.php` | Admin menu, page routing (list / add / edit), script enqueuing |
+| `Admin\Admin` | `includes/Admin/Admin.php` | Admin menu, page routing (list / add / edit), script enqueuing; `sidebar()` prints `views/sidebar.php` (layout `.aimg-layout` in `admin.scss`) on Templates, Bulk and Settings; `sidebar_counts()` (transient `aimg_sidebar_counts`) |
+| `Admin\Notices` / `Admin\ReviewRequest` | `includes/Admin/` | Notice framework (filter `aimg_admin_notices`; keys `screens`, `condition`, `hide_with_offers`…; per-user dismissal in user meta `aimg_notice_*`); review request after 10 generated images or a bulk run of 5, not in the first 7 days (`aimg_installed_time`) |
+| `Abilities` | `includes/Abilities.php` | WP 6.9+ Abilities API: `image-generator/list-templates`, `render-template`, `generate-featured-image` (shares `RestAPI::generate_featured()` / `can_generate_featured()`) |
 | `Admin\Settings` | `includes/Admin/Settings.php` | Settings app: `schema()` (tabs + fields, `show_if`, filter `aimg_settings_schema`), `values()` (API keys never included), `save()`, `sanitize_settings()` (still the `register_setting` sanitizer) |
 | `Admin\SettingsController` | `includes/Admin/SettingsController.php` | `GET/POST aimg/v1/settings` (`manage_options`); empty API key fields keep the key, `remove_{id}` clears it |
 | `Admin\Actions` | `includes/Admin/Actions.php` | Template list actions (duplicate, set default, export, delete) via `admin_post_aimg_template_action` |
 | `Admin\Editor` | `includes/Admin/Editor.php` | Enqueues the block editor integration |
-| `Admin\MediaLibrary` | `includes/Admin/MediaLibrary.php` | Enqueues the generator modal on `upload.php` / `media-new.php` |
+| `Admin\MediaLibrary` | `includes/Admin/MediaLibrary.php` | Enqueues the generator modal on `upload.php` / `media-new.php`; "Made by Image Generator" filter (`aimg_generated`, list + grid) and Made by field |
 | `Templates\Starters` | `includes/Templates/Starters.php` | Starter designs for new templates (`aimg_template_starters`) |
 | `Templates\Schema` | `includes/Templates/Schema.php` | Template document v2 and its sanitizer; layer type registry (`aimg_template_layers`) |
 | `Templates\Repository` | `includes/Templates/Repository.php` | v2 document in `_aimg_template_data`; falls back to `Migration::from_template()` (never writes on read) |
@@ -188,6 +190,8 @@ Webpack is configured in `webpack.config.js` extending `@wordpress/scripts`:
   filter `aimg.settings.tab` from a script enqueued on `aimg_enqueue_settings`.
 - **Header**: `views/header.php`, printed on `in_admin_header` for every plugin page (`Admin::current_page()`),
   nav filter `aimg_admin_nav`; styles in `admin.scss`.
+
+Built assets are versioned with `aimg_asset_version()` (file time), so a rebuilt file is never served from cache.
 
 The `assets/` directory is **built output** — do not edit files there directly.
 

@@ -2,6 +2,8 @@
 
 namespace ArtificialImageGenerator\Admin;
 
+use ArtificialImageGenerator\Generator;
+
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
 /**
@@ -17,10 +19,21 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 class MediaLibrary {
 
 	/**
+	 * Query variable of the "Made by Image Generator" filter.
+	 *
+	 * @var string
+	 */
+	const QUERY_VAR = 'aimg_generated';
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
+		add_action( 'restrict_manage_posts', array( $this, 'list_filter' ) );
+		add_action( 'pre_get_posts', array( $this, 'filter_list_query' ) );
+		add_filter( 'ajax_query_attachments_args', array( $this, 'filter_grid_query' ) );
+		add_filter( 'attachment_fields_to_edit', array( $this, 'source_field' ), 10, 2 );
 	}
 
 	/**
@@ -44,7 +57,7 @@ class MediaLibrary {
 			'aimg-media-library',
 			AIMG_URL . 'assets/css/media-library.css',
 			array( 'wp-components' ),
-			AIMG_VERSION
+			aimg_asset_version( 'css/media-library.css' )
 		);
 
 		wp_enqueue_script(
@@ -58,8 +71,9 @@ class MediaLibrary {
 				'wp-i18n',
 				'wp-data',
 				'wp-html-entities',
+				'media-views',
 			),
-			AIMG_VERSION,
+			aimg_asset_version( 'js/media-library.js' ),
 			true
 		);
 
@@ -79,5 +93,85 @@ class MediaLibrary {
 		 * @since 1.8.0
 		 */
 		do_action( 'aimg_enqueue_modal', 'aimg-media-library' );
+	}
+
+	/**
+	 * "Made by Image Generator" filter in the list view.
+	 *
+	 * @param string $post_type Post type of the list.
+	 *
+	 * @since 1.9.3
+	 * @return void
+	 */
+	public function list_filter( $post_type ) {
+		if ( 'attachment' !== $post_type ) {
+			return;
+		}
+
+		$current = isset( $_GET[ self::QUERY_VAR ] ) ? sanitize_key( wp_unslash( $_GET[ self::QUERY_VAR ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- A list filter.
+		?>
+		<label for="aimg-generated-filter" class="screen-reader-text"><?php esc_html_e( 'Filter by Image Generator', 'artificial-image-generator' ); ?></label>
+		<select name="<?php echo esc_attr( self::QUERY_VAR ); ?>" id="aimg-generated-filter">
+			<option value=""><?php esc_html_e( 'All sources', 'artificial-image-generator' ); ?></option>
+			<option value="1" <?php selected( '1', $current ); ?>><?php esc_html_e( 'Made by Image Generator', 'artificial-image-generator' ); ?></option>
+		</select>
+		<?php
+	}
+
+	/**
+	 * Apply the filter to the list view's query.
+	 *
+	 * @param \WP_Query $query Query.
+	 *
+	 * @since 1.9.3
+	 * @return void
+	 */
+	public function filter_list_query( $query ) {
+		if ( ! is_admin() || ! $query->is_main_query() || 'attachment' !== $query->get( 'post_type' ) || empty( $_GET[ self::QUERY_VAR ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- A list filter.
+			return;
+		}
+
+		$query->set( 'meta_key', Generator::GENERATED_META ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+	}
+
+	/**
+	 * Apply the filter to the grid view's AJAX query.
+	 *
+	 * @param array $args Query arguments.
+	 *
+	 * @since 1.9.3
+	 * @return array
+	 */
+	public function filter_grid_query( $args ) {
+		$query = isset( $_REQUEST['query'] ) ? (array) wp_unslash( $_REQUEST['query'] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Core checks the request; only one key is read.
+
+		if ( ! empty( $query[ self::QUERY_VAR ] ) ) {
+			$args['meta_key'] = Generator::GENERATED_META; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+		}
+
+		return $args;
+	}
+
+	/**
+	 * Show where a generated image came from in the attachment details.
+	 *
+	 * @param array    $fields Attachment fields.
+	 * @param \WP_Post $post   Attachment.
+	 *
+	 * @since 1.9.3
+	 * @return array
+	 */
+	public function source_field( $fields, $post ) {
+		if ( ! get_post_meta( $post->ID, Generator::GENERATED_META, true ) ) {
+			return $fields;
+		}
+
+		$fields['aimg_source'] = array(
+			'label' => __( 'Made by', 'artificial-image-generator' ),
+			'input' => 'html',
+			'html'  => '<span class="aimg-badge">' . esc_html( sprintf( /* translators: %s: Template, AI or Stock */ __( 'Image Generator: %s', 'artificial-image-generator' ), PostList::source_label( $post->ID ) ) ) . '</span>',
+		);
+
+		return $fields;
 	}
 }

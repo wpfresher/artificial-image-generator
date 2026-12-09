@@ -114,6 +114,14 @@ add_filter( 'aimg_merge_tag_names', function ( $names ) {
 
 Add a tab with the JS filter `aimgModal.tabs`, from a script enqueued on the `aimg_enqueue_modal` action. A tab provides a payload `{ endpoint, data }`; the modal POSTs `data` to `endpoint`, which must return `{ id, url, alt }`.
 
+## Abilities (WordPress 6.9+)
+
+Registered in the `image-generator` category and shown in the REST API (`/wp-abilities/v1`), so MCP clients can use them:
+
+- `image-generator/list-templates` — published templates (`Api::templates()`). Needs `upload_files`.
+- `image-generator/render-template` — `{ template_id, post_id, tags }` → `{ attachment_id, url, template_id }`. Draws on the server and adds the image to the Media Library; never calls out. Needs `upload_files` (and `edit_post` with a `post_id`).
+- `image-generator/generate-featured-image` — `{ post_id }` → `{ status, error, attachment_id, url }`, like `POST aimg/v1/featured/{post}`: templates finish at once, remote methods return `queued`. Same permission checks as REST.
+
 ## Bulk Generate
 
 - `aimg_bulk_start_args` *(filter, since 1.9.3)* — the sanitized arguments of a run before it starts, plus the raw ones; keys you add are kept in the run.

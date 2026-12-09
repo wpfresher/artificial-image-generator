@@ -6,6 +6,7 @@ const { applyFilters } = wp.hooks;
 
 import Filters from './Filters';
 import Progress from './Progress';
+import ProTeaser from './ProTeaser';
 
 import { PATH } from '../path';
 
@@ -66,7 +67,12 @@ export default function BulkPage() {
 	} else if ( run && run.status !== 'idle' ) {
 		body = <Progress run={ run } onChange={ setRun } />;
 	} else {
-		body = <Filters data={ data } onStart={ setRun } />;
+		body = (
+			<>
+				<Filters data={ data } onStart={ setRun } />
+				<ProTeaser />
+			</>
+		);
 	}
 
 	return (

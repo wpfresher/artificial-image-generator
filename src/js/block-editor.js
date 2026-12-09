@@ -443,6 +443,67 @@ import {
 		);
 	}
 
+	// ── Generate button in the core Featured image panel ──────────────────────
+	const withGenerateFeatured = createHigherOrderComponent(
+		( PostFeaturedImage ) => ( props ) => {
+			const { editPost } = useDispatch( 'core/editor' );
+			const generator = useGenerator( {
+				onSuccess: async ( image ) => {
+					if ( ! image.id ) {
+						throw new Error(
+							__(
+								'The generated image could not be added to the Media Library — a featured image needs an attachment ID.',
+								'artificial-image-generator'
+							)
+						);
+					}
+					await editPost( { featured_media: image.id } );
+				},
+			} );
+
+			if ( ! CAN_UPLOAD ) {
+				return el( PostFeaturedImage, props );
+			}
+
+			return el(
+				Fragment,
+				null,
+				el( PostFeaturedImage, props ),
+				el(
+					Button,
+					{
+						variant: 'secondary',
+						icon: AIG_ICON,
+						onClick: generator.open,
+						className: 'aimg-featured__core-btn',
+						__next40pxDefaultSize: true,
+					},
+					__( 'Generate image', 'artificial-image-generator' )
+				),
+				generator.isModalOpen &&
+					el( AIMGModal, {
+						onClose: generator.close,
+						onConfirm: generator.confirm,
+						isLoading: generator.isLoading,
+						error: generator.errorMsg,
+						choices: generator.choices,
+						onPick: generator.pick,
+						modalTitle: __(
+							'Generate Featured Image',
+							'artificial-image-generator'
+						),
+					} )
+			);
+		},
+		'withGenerateFeatured'
+	);
+
+	addFilter(
+		'editor.PostFeaturedImage',
+		'aimg/generate-featured',
+		withGenerateFeatured
+	);
+
 	registerPlugin( 'aimg-featured-image-panel', {
 		render: FeaturedImagePanelSlot,
 	} );
