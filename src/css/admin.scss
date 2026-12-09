@@ -120,17 +120,32 @@ $aimg-accent: #6d3df5;
 	}
 }
 
+.aimg-header .aimg-header__icon,
+.aimg-header .aimg-header__pro .aimg-header__icon {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 1;
+}
+
 .aimg-header .button.aimg-header__pro {
 	display: inline-flex;
 	align-items: center;
-	gap: 4px;
-	background: #00a32a;
-	border-color: #00a32a;
+	gap: 6px;
+	min-height: 32px;
+	padding: 0 14px;
+	font-weight: 600;
+	line-height: 1;
+	background: $aimg-accent;
+	border-color: $aimg-accent;
+	border-radius: 6px;
+	box-shadow: none;
+
 
 	&:hover,
 	&:focus {
-		background: #008a20;
-		border-color: #008a20;
+		background: #5a2fd6;
+		border-color: #5a2fd6;
 	}
 }
 

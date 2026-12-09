@@ -18,7 +18,7 @@ $aimg_active = 'studio' === $page && Admin::is_edit_screen() ? 'templates' : $pa
 ?>
 <div class="aimg-header">
 	<a class="aimg-header__brand" href="<?php echo esc_url( admin_url( 'admin.php?page=image-generator' ) ); ?>">
-		<span class="aimg-header__logo" aria-hidden="true"><span class="dashicons dashicons-format-image"></span></span>
+		<span class="aimg-header__logo" aria-hidden="true"><span class="aimg-header__icon dashicons dashicons-format-image"></span></span>
 		<span class="aimg-header__name"><?php esc_html_e( 'Image Generator', 'artificial-image-generator' ); ?></span>
 		<span class="aimg-header__version"><?php echo esc_html( AIMG_VERSION ); ?></span>
 	</a>
@@ -29,14 +29,14 @@ $aimg_active = 'studio' === $page && Admin::is_edit_screen() ? 'templates' : $pa
 	</nav>
 	<div class="aimg-header__actions">
 		<a class="aimg-header__link" href="<?php echo esc_url( $links['docs'] ); ?>" target="_blank" rel="noopener noreferrer">
-			<span class="dashicons dashicons-media-document" aria-hidden="true"></span><?php esc_html_e( 'Docs', 'artificial-image-generator' ); ?>
+			<span class="aimg-header__icon dashicons dashicons-media-document" aria-hidden="true"></span><?php esc_html_e( 'Docs', 'artificial-image-generator' ); ?>
 		</a>
 		<a class="aimg-header__link" href="<?php echo esc_url( $links['support'] ); ?>" target="_blank" rel="noopener noreferrer">
-			<span class="dashicons dashicons-sos" aria-hidden="true"></span><?php esc_html_e( 'Support', 'artificial-image-generator' ); ?>
+			<span class="aimg-header__icon dashicons dashicons-sos" aria-hidden="true"></span><?php esc_html_e( 'Support', 'artificial-image-generator' ); ?>
 		</a>
 		<?php if ( ! defined( 'AIMG_PRO_VERSION' ) ) : ?>
 			<a class="button button-primary aimg-header__pro" href="<?php echo esc_url( $links['pro'] ); ?>" target="_blank" rel="noopener noreferrer">
-				<span class="dashicons dashicons-star-filled" aria-hidden="true"></span><?php esc_html_e( 'Get Pro', 'artificial-image-generator' ); ?>
+				<span class="aimg-header__icon dashicons dashicons-star-filled" aria-hidden="true"></span><?php esc_html_e( 'Get Pro', 'artificial-image-generator' ); ?>
 			</a>
 		<?php endif; ?>
 	</div>
