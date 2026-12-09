@@ -96,6 +96,12 @@ You pay OpenAI or Google directly, per image, at their current prices ([OpenAI](
 - **Hourly Limit per User** — default 20 AI images per user per hour; 0 for no limit. Automatic AI images count against the post author's limit.
 - **Drafts are free** — automatic AI images are only created once a post is published or scheduled, and a failed image isn't retried on every save.
 
+With [Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/), three more controls appear on **Settings → AI Service**:
+
+- **Monthly AI image limit** — no more AI images for the rest of the month once it's reached. A bulk run pauses and resumes by itself next month or when you raise the limit.
+- **Hourly limit per role** — a separate hourly limit for administrators, editors, authors and contributors (empty uses the limit above, 0 means no limit).
+- **Usage report** — images per month by source, AI service and user, with an estimated cost (from **Estimated cost per AI image**) and CSV export.
+
 > **Tip:** Use templates for everyday posts and save AI for standout articles — or use **Image template, AI if no template is available** as your automatic method.
 
 ## Privacy

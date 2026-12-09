@@ -109,10 +109,10 @@ Versions before 1.4.9 saved the full file path on Windows. Back up your database
 ## Pro
 
 **Do I need the free plugin?**
-Yes — Pro is an add-on. Run free v1.8.0+ and Pro together.
+Yes — Pro is an add-on. Run free v1.9.3+ and Pro 1.1 together (Pro 1.0 needs v1.8.0+).
 
 **What happens to my templates if my license expires?**
-They keep working. Pro layers and tags still render; editing Pro layers in the Studio, the premium designs, updates and support need an active license.
+They keep working. Pro layers and tags still render, and the monthly AI limit stays in force. Scheduled runs pause; editing Pro layers in the Studio, the premium designs, title-change and import images, updates and support need an active license.
 
 **My license won't activate.**
 See [License Activation](https://beautifulplugins.com/docs/image-generator/license-activation/) — the common causes are copy/paste whitespace and used-up site activations.

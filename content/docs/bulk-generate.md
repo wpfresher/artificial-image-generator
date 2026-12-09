@@ -49,6 +49,10 @@ Each AI image counts against its post author's [hourly limit](https://beautifulp
 
 On any post list, select posts and choose **Regenerate featured images** from **Bulk actions**. This starts a Bulk Generate run for just those posts, replacing their images with new ones (the old ones stay in the Media Library).
 
+## Schedules (Pro)
+
+With [Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/), click **Save as schedule** next to **Preview** to run the same filters and method daily or weekly, at an hour you pick (site time zone). Schedules only fill in posts without a featured image unless you turned on **Replace existing featured images**. They never start while another run is going, and can email a summary to the site admin after each run. The **Schedules** panel below the filters has **Run now**, **Pause** and **Delete**. Hosts can also use `wp aimg schedule list|run|pause|resume`.
+
 ## For developers
 
 Filters `aimg_bulk_post_types`, `aimg_bulk_query_args`, `aimg_bulk_capability` and `aimg_bulk_start_args`, the action `aimg_bulk_finished`, and the REST endpoints under `aimg/v1/bulk`. See the [Developer Reference](https://beautifulplugins.com/docs/image-generator/developers/).

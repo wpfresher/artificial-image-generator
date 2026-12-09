@@ -40,7 +40,7 @@ After activation you'll find an **Image Generator** menu in your admin sidebar w
 
 The Pro add-on extends the free plugin — you need **both** active:
 
-1. Make sure the free **Image Generator** plugin (v1.8.0 or later) is installed and active.
+1. Make sure the free **Image Generator** plugin (v1.9.3 or later) is installed and active.
 2. Download the Pro ZIP from your [BeautifulPlugins account](https://beautifulplugins.com/account/).
 3. Go to **Plugins → Add New → Upload Plugin**, upload the ZIP, and activate it.
 4. [Activate your license](https://beautifulplugins.com/docs/image-generator/license-activation/) to unlock the Pro features and automatic updates.

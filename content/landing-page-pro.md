@@ -42,16 +42,16 @@ The free plugin makes featured images from templates, AI and stock photos, and f
 |---|---|---|
 | `calendar-clock` | Scheduled bulk runs | Save Bulk Generate filters and a method as a schedule that runs daily or weekly in the background, with an optional email summary. |
 | `refresh-cw` | Regenerate on title change | When you edit a post's title, its generated featured image is made again with the new title. Turn it on per post type; the old image is kept. |
-| `download` | Images after imports | After WP All Import, WPeMatico or FeedWordPress finish, the imported posts get their images in one background run instead of hundreds of single jobs. |
-| `terminal` | WP-CLI commands | `wp aimg schedule list`, `run` and `pause`, so your host's cron can trigger schedules. |
+| `download` | Images after imports | When a WP All Import run finishes, the imported posts get their images in one background run instead of hundreds of single jobs. Other importers can hook in with two actions. |
+| `terminal` | WP-CLI commands | `wp aimg schedule list`, `run`, `pause` and `resume`, so your host's cron can trigger schedules. |
 
 ### Cost control
 
 | Icon | Feature | Description |
 |---|---|---|
-| `piggy-bank` | Monthly AI spend cap | Set a cap in AI requests or estimated dollars. Runs pause at the cap with a notice, and continue next month or when you raise it. |
+| `piggy-bank` | Monthly AI spend cap | Set a monthly limit of AI images. Bulk runs pause at the limit with a notice, and continue next month or when you raise it. |
 | `users` | Limits per role | Hourly AI limits for each role, so authors and editors can each have their own allowance. |
-| `bar-chart-3` | Usage report | AI images per month by user, service and method, with a date filter and CSV export. |
+| `bar-chart-3` | Usage report | Images per month by source (AI, template, stock), AI service and user, with an estimated cost and CSV export. |
 
 ### Design
 
@@ -172,7 +172,7 @@ Yes. Image Generator Pro is an add-on for the free Image Generator (version 1.9.
 Templates that use Pro layers and tags keep rendering, and your images stay. Schedules pause, and you stop getting Pro updates and support until you renew.
 
 **Does the spend cap know my real bill?**
-The cap counts AI requests, or estimates dollars from a price table per model. It is an estimate: your provider's invoice is the final word.
+The cap counts AI images. Enter what one image costs you and the usage report shows an estimate in dollars; your provider's invoice is the final word.
 
 **Will scheduled runs replace images I chose myself?**
 No. Schedules only fill in posts without a featured image, unless you tell them to replace images. Old images are never deleted.

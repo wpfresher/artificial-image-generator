@@ -3,14 +3,36 @@ Title: Pro Features
 Slug: pro-features
 Parent: Image Generator Documentation (https://beautifulplugins.com/docs/image-generator/)
 Permalink: https://beautifulplugins.com/docs/image-generator/pro-features/
-SEO Title: Image Generator Pro Features — Rating, Badge & Progress Layers, WooCommerce Tags
-Meta Description: Everything in Image Generator Pro — Rating, Progress bar and Badge template layers, WooCommerce price, discount and rating tags, and premium starter designs for product, sale, course and recipe images.
+SEO Title: Image Generator Pro Features — Scheduled Runs, AI Spend Cap, Rating & Badge Layers
+Meta Description: Everything in Image Generator Pro — scheduled bulk runs, regeneration on title change, images after imports, a monthly AI limit and usage report, Rating, Progress bar and Badge layers, WooCommerce tags and premium designs.
 Focus Keyword: Image Generator Pro
 -->
 
 # Pro Features
 
-[Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/) is an add-on that extends the free plugin (v1.8.0+ required, both plugins active). It adds new building blocks to the [Template Studio](https://beautifulplugins.com/docs/image-generator/template-studio/) — everything in the free plugin stays free.
+[Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/) is an add-on that extends the free plugin (v1.9.3+ required, both plugins active). It runs the free plugin for you, keeps AI costs in check, and adds new building blocks to the [Template Studio](https://beautifulplugins.com/docs/image-generator/template-studio/). Everything in the free plugin stays free.
+
+## Scheduled bulk runs
+
+Save [Bulk Generate](https://beautifulplugins.com/docs/image-generator/bulk-generate/) filters and a method as a daily or weekly schedule, with an optional email summary after each run. Schedules never start on top of a run in progress. WP-CLI: `wp aimg schedule list`, `run <id>`, `pause <id>` and `resume <id>`.
+
+## Regenerate on title change
+
+Per post type: when a post's title changes, the image the plugin made for it is made again with the new title. Template images by default; AI and stock images only if you allow it. The old image stays in the Media Library. See [Automatic Featured Images](https://beautifulplugins.com/docs/image-generator/automatic-featured-images/).
+
+## Images after imports
+
+Opt-in: during a WP All Import run, automatic images are held back, and the imported posts get theirs in one background bulk run when the import ends. Other importers can call the `aimgp_import_started` and `aimgp_import_finished` actions.
+
+## Cost control
+
+On **Settings → AI Service**:
+
+- **Monthly AI image limit** — AI images stop for the rest of the month at this number; a bulk run pauses and resumes by itself next month or when you raise the limit.
+- **Hourly limit per role** — administrators, editors, authors and contributors each get their own hourly limit.
+- **Usage report** — images per month by source (AI, template, stock), AI service and user, with an estimated cost and CSV export. Counting starts when Pro 1.1 is installed.
+
+See [AI Images](https://beautifulplugins.com/docs/image-generator/ai-images/).
 
 ## Rating layer
 
@@ -50,17 +72,22 @@ Combine them with **Show only when**: show a sale badge only when `{sale_percent
 
 ## Premium starter designs
 
-Five more ready-made designs appear under **Start from a design**:
+Ten more ready-made designs appear under **Start from a design**:
 
 - **Product review with rating**
 - **Sale announcement**
 - **Course or series part**
 - **Recipe card**
 - **Product price tag**
+- **Event announcement** — date and location from `{custom_field:event_date}` and `{custom_field:event_location}`
+- **Podcast episode** — episode number from `{custom_field:episode}`
+- **Quote with author** — the excerpt as the quote
+- **Listicle with big number** — the number from `{custom_field:list_count}`
+- **Product spotlight** — product image, rating and price
 
 ## Templates never break
 
-Pro layers and tags keep rendering even when your license expires or isn't active — templates that use them keep producing the same images. Only the Studio tools, the premium designs and updates need an active license. If you deactivate Pro, its layers are kept in your templates (shown as unavailable in the Studio) and come back when you reactivate it.
+Pro layers and tags keep rendering even when your license expires or isn't active — templates that use them keep producing the same images. The monthly AI limit and role limits keep working too, so a lapse never lifts a cap. Scheduled runs pause; the Studio tools, premium designs, title-change and import images, and updates need an active license. If you deactivate Pro, its layers are kept in your templates (shown as unavailable in the Studio) and come back when you reactivate it.
 
 ## Related
 

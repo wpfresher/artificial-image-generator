@@ -63,6 +63,14 @@ A failed AI image is **not retried on every save** (each retry would be a paid r
 
 If you remove a generated featured image from a post, the plugin remembers that and won't add a new one on the next save. You can still generate one on demand from the AI Featured Image panel.
 
+## When the title changes (Pro)
+
+With [Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/), turn on **Regenerate the featured image when the title changes** per post type under **Settings → Automatic Images**. Only images the plugin made for that post are replaced, and the old image stays in the Media Library. Template images are remade by default; AI images and stock photos only when you also turn on **Also replace AI images and stock photos on a title change**, because each AI image is a paid request.
+
+## Imported posts (Pro)
+
+Pro's **Make featured images after an import finishes** holds back the automatic image while a WP All Import run imports posts, then gives all imported posts their images in one background [Bulk Generate](https://beautifulplugins.com/docs/image-generator/bulk-generate/) run. Developers can do the same for other importers with the `aimgp_import_started` and `aimgp_import_finished` actions.
+
 ## Existing posts
 
 Automatic generation runs when a post is saved. For posts you already have, use [Bulk Generate](https://beautifulplugins.com/docs/image-generator/bulk-generate/), or the post list (below).
