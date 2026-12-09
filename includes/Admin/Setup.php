@@ -193,8 +193,8 @@ class Setup {
 
 		wp_enqueue_script( 'aimg-setup', AIMG_ASSETS_URL . 'js/setup.js', array_merge( $asset['dependencies'], array( 'wp-element', 'wp-components', 'wp-api-fetch', 'wp-i18n', 'wp-dom-ready' ) ), $asset['version'], true );
 		wp_set_script_translations( 'aimg-setup', 'artificial-image-generator', AIMG_PATH . 'languages' );
-		wp_enqueue_style( 'aimg-setup', AIMG_ASSETS_URL . 'css/setup.css', array( 'wp-components' ), $asset['version'] );
-		wp_enqueue_style( 'aimg-admin', AIMG_ASSETS_URL . 'css/admin.css', array(), AIMG_VERSION );
+		wp_enqueue_style( 'aimg-setup', AIMG_ASSETS_URL . 'css/setup.css', array( 'wp-components' ), aimg_asset_version( 'css/setup.css' ) );
+		wp_enqueue_style( 'aimg-admin', AIMG_ASSETS_URL . 'css/admin.css', array(), aimg_asset_version( 'css/admin.css' ) );
 
 		wp_add_inline_script( 'aimg-setup', 'window.aimgSetup = ' . wp_json_encode( self::data() ) . ';', 'before' );
 	}

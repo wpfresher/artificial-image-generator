@@ -23,6 +23,12 @@ class Admin {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 		add_action( 'in_admin_header', array( $this, 'render_header' ) );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
+		add_action(
+			'aimg_generated_image',
+			function () {
+				delete_transient( 'aimg_sidebar_counts' );
+			}
+		);
 	}
 
 	/**
@@ -111,6 +117,52 @@ class Admin {
 			'support' => 'https://beautifulplugins.com/support/',
 			'review'  => 'https://wordpress.org/support/plugin/artificial-image-generator/reviews/#new-post',
 		);
+	}
+
+	/**
+	 * Print the sidebar of the plugin pages.
+	 *
+	 * @since 1.9.3
+	 * @return void
+	 */
+	public static function sidebar() {
+		include __DIR__ . '/views/sidebar.php';
+	}
+
+	/**
+	 * Numbers for the sidebar: templates, generated images and published posts without a
+	 * featured image (the default Bulk Generate filters). Cached for five minutes.
+	 *
+	 * @since 1.9.3
+	 * @return array{templates:int, images:int, missing:int}
+	 */
+	public static function sidebar_counts() {
+		$counts = get_transient( 'aimg_sidebar_counts' );
+
+		if ( is_array( $counts ) ) {
+			return $counts;
+		}
+
+		$templates = wp_count_posts( 'aimg_template' );
+		$images    = new \WP_Query(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'meta_key'       => '_aimg_generated', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'fields'         => 'ids',
+				'posts_per_page' => 1,
+			)
+		);
+		$missing   = new \WP_Query( array_merge( \ArtificialImageGenerator\Bulk\Runner::query_args( \ArtificialImageGenerator\Bulk\Runner::sanitize_args( array() ) ), array( 'posts_per_page' => 1 ) ) );
+		$counts    = array(
+			'templates' => (int) $templates->publish + (int) $templates->draft,
+			'images'    => (int) $images->found_posts,
+			'missing'   => (int) $missing->found_posts,
+		);
+
+		set_transient( 'aimg_sidebar_counts', $counts, 5 * MINUTE_IN_SECONDS );
+
+		return $counts;
 	}
 
 	/**
@@ -328,7 +380,7 @@ class Admin {
 			return;
 		}
 
-		wp_enqueue_style( 'aimg-admin', AIMG_URL . 'assets/css/admin.css', array(), AIMG_VERSION );
+		wp_enqueue_style( 'aimg-admin', AIMG_ASSETS_URL . 'css/admin.css', array(), aimg_asset_version( 'css/admin.css' ) );
 
 		if ( self::is_add_screen() || self::is_edit_screen() ) {
 			wp_enqueue_media();

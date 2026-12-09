@@ -2,6 +2,7 @@ const { __ } = wp.i18n;
 const { useEffect, useState } = wp.element;
 const apiFetch = wp.apiFetch;
 const { Notice, Spinner } = wp.components;
+const { applyFilters } = wp.hooks;
 
 import Filters from './Filters';
 import Progress from './Progress';
@@ -9,6 +10,16 @@ import Progress from './Progress';
 import { PATH } from '../path';
 
 const ACTIVE = [ 'running', 'paused' ];
+
+function panels( context ) {
+	try {
+		return applyFilters( 'aimg.bulk.panels', null, context );
+	} catch ( e ) {
+		// eslint-disable-next-line no-console
+		console.error( e );
+		return null;
+	}
+}
 
 export default function BulkPage() {
 	const [ data, setData ] = useState( null );
@@ -74,6 +85,7 @@ export default function BulkPage() {
 				</div>
 			</div>
 			{ body }
+			{ data && panels( { data, run, active, setRun } ) }
 		</div>
 	);
 }

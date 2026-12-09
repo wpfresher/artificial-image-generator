@@ -1,0 +1,204 @@
+<!--
+  Image Generator Pro — Pro sales page (EDD download 1228)
+  Page: https://beautifulplugins.com/plugins/image-generator-pro/
+  Free landing page: content/landing-page.md. Docs (free and Pro): content/docs/
+  Section order: Hero → Pro Features → Plugin Features → What You Gain →
+  Why Choose → How It Works → Pricing → Guarantee → Testimonials → FAQ → Final CTA
+  Icon names use the Lucide icon set (swap for Dashicons if the theme uses them).
+
+  SEO Title: Image Generator Pro — Scheduled Featured Images, AI Spend Cap & Premium Template Layers
+  Meta Description: Image Generator Pro adds scheduled bulk runs, regeneration on title change, a monthly AI spend cap, usage reports, rating, badge and progress layers, WooCommerce tags and premium designs.
+  Focus Keyword: Image Generator Pro
+
+  Every fact here comes from Image Generator Pro 1.1.0 (P-001 to P-019 in the roadmap). Publish with v1.1.0,
+  and remove any feature that did not ship.
+-->
+
+# Hero
+
+<!-- TODO: Add a rating badge only once there are real reviews. -->
+
+## Image Generator Pro
+
+### Featured images that look after themselves — on a schedule, within budget, with premium designs
+
+Image Generator Pro adds automation, cost control and premium design pieces to the free Image Generator. Fill in new and imported posts on a schedule, refresh images when a title changes, cap what AI can spend each month, and make product, review, sale and course images with rating, badge and progress layers.
+
+[Get Image Generator Pro](#pricing) · [Read the Docs](https://beautifulplugins.com/docs/image-generator/pro-features/)
+
+✔ Built on the free Image Generator · ✔ Templates keep working if your license lapses · ✔ 14-day money-back guarantee
+
+---
+
+# PRO FEATURES
+
+**Everything Image Generator Pro adds**
+
+The free plugin makes featured images from templates, AI and stock photos, and fills in old posts with Bulk Generate. Pro runs it for you, keeps the cost in check, and gives your templates more to work with.
+
+### Automation
+
+| Icon | Feature | Description |
+|---|---|---|
+| `calendar-clock` | Scheduled bulk runs | Save Bulk Generate filters and a method as a schedule that runs daily or weekly in the background, with an optional email summary. |
+| `refresh-cw` | Regenerate on title change | When you edit a post's title, its generated featured image is made again with the new title. Turn it on per post type; the old image is kept. |
+| `download` | Images after imports | After WP All Import, WPeMatico or FeedWordPress finish, the imported posts get their images in one background run instead of hundreds of single jobs. |
+| `terminal` | WP-CLI commands | `wp aimg schedule list`, `run` and `pause`, so your host's cron can trigger schedules. |
+
+### Cost control
+
+| Icon | Feature | Description |
+|---|---|---|
+| `piggy-bank` | Monthly AI spend cap | Set a cap in AI requests or estimated dollars. Runs pause at the cap with a notice, and continue next month or when you raise it. |
+| `users` | Limits per role | Hourly AI limits for each role, so authors and editors can each have their own allowance. |
+| `bar-chart-3` | Usage report | AI images per month by user, service and method, with a date filter and CSV export. |
+
+### Design
+
+| Icon | Feature | Description |
+|---|---|---|
+| `star` | Rating layer | Star or dot ratings, up to 10, with the value typed in or read from a tag such as `{rating}`, so every product or review shows its own score. |
+| `gauge` | Progress bar layer | Progress for courses, series and challenges, filled from tags such as `{custom_field:part}`. |
+| `badge-percent` | Badge layer | Circle, starburst, pill or rectangle badges for "NEW", "-30%" or "Best pick", with text that sizes itself to the badge. |
+| `shopping-cart` | WooCommerce tags | `{price}`, `{regular_price}`, `{sale_percent}` and `{rating}` put live product data on your images. |
+| `layout-template` | 10 premium designs | Product review, sale announcement, course part, recipe card, product price tag, event, podcast episode, quote, listicle and product spotlight. |
+| `shield-check` | Templates keep working | Pro layers and tags keep rendering if your license lapses, so existing images never break. |
+| `key-round` | Automatic updates | Activate your license once and get Pro updates on the Plugins screen. |
+
+---
+
+# PLUGIN FEATURES
+
+**Included in the free Image Generator**
+
+Pro runs on top of the free plugin from WordPress.org, which you keep active.
+
+- **Template Studio**: a visual canvas with seven layer types, text that fits itself, 11 fonts and 10 ready-made designs.
+- **AI images**: OpenAI GPT Image or Google Gemini (Nano Banana) with your own key.
+- **Free stock photos**: Unsplash, Pexels and Pixabay, imported with credit and alt text.
+- **Automatic featured images**: for any post type, with template rules by category, tag or author.
+- **Bulk Generate**: images for the posts you already have, in the background.
+- **Editor and Media Library**: a Generate Image modal in the block editor and the Media Library.
+
+---
+
+# WHAT YOU GAIN
+
+**What changes from day one**
+
+| Icon | Benefit |
+|---|---|
+| `bot` | New and imported posts get their images without anyone opening a page |
+| `type` | Images always show the current title, not the one you started with |
+| `wallet` | AI spending stays within the budget you set, even for runs nobody watches |
+| `eye` | You see who used AI, on which service, and what it cost |
+| `trending-up` | Product, sale and review images that show the price, the discount and the score |
+
+---
+
+# WHY CHOOSE IMAGE GENERATOR PRO
+
+**Why site owners upgrade**
+
+| Icon | Reason |
+|---|---|
+| `server` | Your server, your keys: templates are drawn on your site and you pay AI providers directly, with no markup |
+| `shield-check` | Nothing breaks if your license lapses: Pro layers keep rendering and existing images stay |
+| `history` | Safe automation: old images are never deleted, and schedules never run on top of a run in progress |
+| `code-2` | Built on the free plugin's public hooks, with WP-CLI for hosts and agencies |
+
+---
+
+# HOW IT WORKS
+
+1. **Install both plugins**: keep the free Image Generator active, install Image Generator Pro and activate your license.
+2. **Set a budget**: under Settings → AI Service, set a monthly cap and the hourly limit for each role.
+3. **Schedule it**: on the Bulk Generate page, save your filters as a daily or weekly schedule.
+4. **Design with Pro layers**: add a rating, badge or progress bar in the Template Studio, or start from a premium design.
+
+---
+
+# PRICING
+
+**Simple, honest pricing**
+
+Every plan includes all Pro features. Yearly plans renew each year; lifetime plans are paid once.
+
+### PERSONAL — $29/year or $59 lifetime
+- 1 site
+- All Pro features
+- 1 year of updates and support (lifetime: updates and support for life)
+- **[Buy Personal](#pricing)**
+
+### PROFESSIONAL — $79/year or $149 lifetime · *Most Popular*
+- 5 sites
+- All Pro features
+- Priority support
+- **[Buy Professional](#pricing)**
+
+### AGENCY — $199/year or $299 lifetime
+- Unlimited sites
+- All Pro features
+- Premium support
+- **[Buy Agency](#pricing)**
+
+Also in the All Access Bundle.
+
+---
+
+# 100% Money-Back Guarantee
+
+Every Image Generator Pro plan comes with a **14-day money-back guarantee**: if it is not right for your site, ask within 14 days for a **100% refund**.
+
+---
+
+# TESTIMONIALS
+
+**What site owners say about Image Generator Pro**
+
+<!--
+  TODO: Add real customer quotes (with permission) or reviews before publishing this section.
+  Do not publish invented testimonials.
+-->
+
+---
+
+# FAQ
+
+**Do I need the free plugin?**
+Yes. Image Generator Pro is an add-on for the free Image Generator (version 1.9.3 or later). Keep both active.
+
+**What happens if my license expires?**
+Templates that use Pro layers and tags keep rendering, and your images stay. Schedules pause, and you stop getting Pro updates and support until you renew.
+
+**Does the spend cap know my real bill?**
+The cap counts AI requests, or estimates dollars from a price table per model. It is an estimate: your provider's invoice is the final word.
+
+**Will scheduled runs replace images I chose myself?**
+No. Schedules only fill in posts without a featured image, unless you tell them to replace images. Old images are never deleted.
+
+**Does Pro add AI services?**
+Google Gemini and OpenAI are both in the free plugin. Pro adds the spend cap, role limits and usage report for whichever you use.
+
+**Can I use Pro on client sites?**
+Yes. The Agency plan covers unlimited sites, and WP-CLI commands let you run schedules from your own cron.
+
+---
+
+# Let your featured images look after themselves
+
+Schedule it, cap it, and design images that sell. Image Generator Pro takes care of the work the free plugin leaves to you.
+
+[Get Image Generator Pro](#pricing) · [Read the Documentation](https://beautifulplugins.com/docs/image-generator/pro-features/)
+
+---
+
+## Requirements
+
+- Image Generator **1.9.3+** (free, from WordPress.org)
+- WordPress **6.0+** (tested up to 7.2)
+- PHP **7.4+** with the **GD** extension and **FreeType** support
+
+---
+
+*Image Generator Pro is developed by [BeautifulPlugins](https://beautifulplugins.com/) and released under the GPL license.*

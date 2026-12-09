@@ -290,6 +290,7 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 * New: **Google Gemini** as a second AI service, free: choose OpenAI or Gemini under **Settings → AI Service** or in the setup screen, with the Nano Banana 3, Nano Banana 2.1, Nano Banana 2 Lite and Nano Banana Pro models. Key in the settings or the `AIMG_GEMINI_KEY` constant.
 * Enhance: Tested with WordPress 7.2.
 * Dev: `Providers\Gemini`, `aimg_get_ai_model()`, filter `aimg_gemini_endpoint`; settings `ai_provider`, `gemini_key` and `gemini_model`.
+* Dev: Bulk Generate extension points: JS filter `aimg.bulk.panels`, action `aimg_enqueue_bulk` and filter `aimg_bulk_start_args`.
 
 = 1.9.1 =
 * New: **Bulk Generate** page for featured images on existing posts, pages and other post types: filter by status, category and date, pick the method, preview the matching posts (with the number of paid AI requests), then let it run in the background with pause, resume and cancel. Only posts without a featured image are included unless you choose to replace them; old images are never deleted. AI runs wait when the hourly AI limit is reached.

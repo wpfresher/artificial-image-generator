@@ -54,16 +54,14 @@ class Settings {
 
 		wp_enqueue_script( 'aimg-settings', AIMG_ASSETS_URL . 'js/settings.js', array_merge( $asset['dependencies'], array( 'wp-element', 'wp-components', 'wp-api-fetch', 'wp-i18n', 'wp-hooks', 'wp-url', 'wp-dom-ready' ) ), $asset['version'], true );
 		wp_set_script_translations( 'aimg-settings', 'artificial-image-generator', AIMG_PATH . 'languages' );
-		wp_enqueue_style( 'aimg-settings', AIMG_ASSETS_URL . 'css/settings.css', array( 'wp-components' ), $asset['version'] );
-		wp_enqueue_style( 'aimg-admin', AIMG_ASSETS_URL . 'css/admin.css', array(), AIMG_VERSION );
+		wp_enqueue_style( 'aimg-settings', AIMG_ASSETS_URL . 'css/settings.css', array( 'wp-components' ), aimg_asset_version( 'css/settings.css' ) );
+		wp_enqueue_style( 'aimg-admin', AIMG_ASSETS_URL . 'css/admin.css', array(), aimg_asset_version( 'css/admin.css' ) );
 
 		wp_add_inline_script(
 			'aimg-settings',
 			'window.aimgSettings = ' . wp_json_encode(
 				array(
-					'proActive' => defined( 'AIMG_PRO_VERSION' ),
-					'links'     => Admin::links( 'sidebar' ),
-					'setupUrl'  => Setup::url(),
+					'setupUrl' => Setup::url(),
 				)
 			) . ';',
 			'before'
@@ -104,11 +102,14 @@ class Settings {
 	public function settings_page() {
 		?>
 		<div class="wrap aimg-page">
-			<div id="aimg-settings">
+			<div class="aimg-layout">
+			<div id="aimg-settings" class="aimg-layout__main">
 				<h1><?php esc_html_e( 'Settings', 'artificial-image-generator' ); ?></h1>
 				<div class="notice notice-info inline">
 					<p><?php esc_html_e( 'Loading the settings… If this message does not go away, make sure JavaScript is enabled and reload the page.', 'artificial-image-generator' ); ?></p>
 				</div>
+			</div>
+			<?php Admin::sidebar(); ?>
 			</div>
 		</div>
 		<?php

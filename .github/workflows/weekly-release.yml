@@ -55,6 +55,13 @@ jobs:
           CURRENT="${{ steps.current.outputs.version }}"
           IFS='.' read -r MAJOR MINOR PATCH <<< "$CURRENT"
 
+          # There is no x.10.0: after x.9.9 the next major is released by hand.
+          if [ "$PATCH" -ge 9 ] && [ "$MINOR" -ge 9 ]; then
+            echo "tag_exists=true" >> $GITHUB_OUTPUT
+            echo "⚠ ${CURRENT} is the last automatic release of ${MAJOR}.x; release $((MAJOR + 1)).0.0 by hand"
+            exit 0
+          fi
+
           if [ "$PATCH" -ge 9 ]; then
             NEXT_PATCH=0
             NEXT_MINOR=$((MINOR + 1))

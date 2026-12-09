@@ -8,9 +8,9 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
  * Handles the plugin admin notices, including promotional notices, offers,
  * important announcements and other admin notifications.
  *
- * Notices are shown on every admin screen (no screen limitation) to users who
+ * Notices are shown on every admin screen (unless `screens` limits them) to users who
  * can manage options, and never on the frontend. Promotional notices are hidden
- * while Image Generator Pro is active.
+ * while Image Generator Pro is active. Dismissing or snoozing is per user.
  *
  * Notice array structure:
  * - id (required)          : Unique identifier for the notice.
@@ -22,6 +22,11 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
  * - start_date (optional)  : Start date in Y-m-d format (site timezone).
  * - end_date (optional)    : End date in Y-m-d format (site timezone).
  * - remind_days (optional) : Days to remind later (default: 2).
+ * - screens (optional)     : Screen IDs the notice may appear on (since 1.9.3).
+ * - condition (optional)   : Callable that must return true (since 1.9.3).
+ * - remind_text, dismiss_text (optional): Button labels (since 1.9.3).
+ * - dismiss_on_click (optional): Dismiss when the primary button is clicked (since 1.9.3).
+ * - hide_with_offers (optional): Hide while a promotional notice shows (since 1.9.3).
  *
  * @since 1.8.2
  * @package ArtificialImageGenerator\Admin
@@ -137,14 +142,26 @@ class Notices {
 			return false;
 		}
 
-		// Dismissed permanently.
-		if ( get_option( self::OPTION_PREFIX . $notice['id'] . '_dismissed', false ) ) {
+		if ( ! empty( $notice['screens'] ) ) {
+			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+			if ( ! $screen || ! in_array( $screen->id, (array) $notice['screens'], true ) ) {
+				return false;
+			}
+		}
+
+		// Dismissed permanently: site-wide (before 1.9.3) or by this user.
+		if ( get_option( self::OPTION_PREFIX . $notice['id'] . '_dismissed', false ) || get_user_meta( get_current_user_id(), self::OPTION_PREFIX . $notice['id'] . '_dismissed', true ) ) {
 			return false;
 		}
 
 		// Snoozed with "Remind me later".
-		$reminded_until = (int) get_option( self::OPTION_PREFIX . $notice['id'] . '_reminded_until', 0 );
+		$reminded_until = max( (int) get_option( self::OPTION_PREFIX . $notice['id'] . '_reminded_until', 0 ), (int) get_user_meta( get_current_user_id(), self::OPTION_PREFIX . $notice['id'] . '_reminded_until', true ) );
 		if ( $reminded_until && time() < $reminded_until ) {
+			return false;
+		}
+
+		if ( isset( $notice['condition'] ) && is_callable( $notice['condition'] ) && ! call_user_func( $notice['condition'] ) ) {
 			return false;
 		}
 
@@ -167,7 +184,25 @@ class Notices {
 	 * @return array Array of notices.
 	 */
 	public function get_displayable_notices() {
-		return array_filter( $this->get_notices(), array( $this, 'should_display_notice' ) );
+		$notices = array_filter( $this->get_notices(), array( $this, 'should_display_notice' ) );
+		$offer   = (bool) array_filter(
+			$notices,
+			function ( $notice ) {
+				return 'promotional' === ( $notice['type'] ?? '' );
+			}
+		);
+
+		if ( ! $offer ) {
+			return $notices;
+		}
+
+		// Notices with `hide_with_offers` never appear next to a sale.
+		return array_filter(
+			$notices,
+			function ( $notice ) {
+				return empty( $notice['hide_with_offers'] );
+			}
+		);
 	}
 
 	/**
@@ -210,17 +245,17 @@ class Notices {
 
 				<div class="aimg-notice-actions">
 					<?php if ( ! empty( $button_url ) ) : ?>
-						<a href="<?php echo esc_url( $button_url ); ?>" class="button button-primary aimg-notice-button" target="_blank" rel="noopener noreferrer">
+						<a href="<?php echo esc_url( $button_url ); ?>" class="button button-primary aimg-notice-button" target="_blank" rel="noopener noreferrer"<?php echo ! empty( $notice['dismiss_on_click'] ) ? ' data-notice-id="' . esc_attr( $notice_id ) . '" data-dismiss="1"' : ''; ?>>
 							<?php echo esc_html( $button_text ); ?>
 						</a>
 					<?php endif; ?>
 
 					<button type="button" class="button aimg-notice-remind-later" data-notice-id="<?php echo esc_attr( $notice_id ); ?>">
-						<?php esc_html_e( 'Remind Me Later', 'artificial-image-generator' ); ?>
+						<?php echo esc_html( ! empty( $notice['remind_text'] ) ? $notice['remind_text'] : __( 'Remind Me Later', 'artificial-image-generator' ) ); ?>
 					</button>
 
 					<button type="button" class="button aimg-notice-dismiss" data-notice-id="<?php echo esc_attr( $notice_id ); ?>">
-						<?php esc_html_e( 'Dismiss (Never Show Again)', 'artificial-image-generator' ); ?>
+						<?php echo esc_html( ! empty( $notice['dismiss_text'] ) ? $notice['dismiss_text'] : __( 'Dismiss (Never Show Again)', 'artificial-image-generator' ) ); ?>
 					</button>
 				</div>
 			</div>
@@ -344,8 +379,8 @@ class Notices {
 	public function ajax_dismiss_notice() {
 		$notice = $this->get_requested_notice();
 
-		update_option( self::OPTION_PREFIX . $notice['id'] . '_dismissed', 'yes', false );
-		delete_option( self::OPTION_PREFIX . $notice['id'] . '_reminded_until' );
+		update_user_meta( get_current_user_id(), self::OPTION_PREFIX . $notice['id'] . '_dismissed', 'yes' );
+		delete_user_meta( get_current_user_id(), self::OPTION_PREFIX . $notice['id'] . '_reminded_until' );
 
 		wp_send_json_success( array( 'message' => __( 'Notice dismissed successfully.', 'artificial-image-generator' ) ) );
 	}
@@ -362,7 +397,7 @@ class Notices {
 		$remind_days  = isset( $notice['remind_days'] ) ? absint( $notice['remind_days'] ) : 2;
 		$remind_until = time() + ( max( 1, $remind_days ) * DAY_IN_SECONDS );
 
-		update_option( self::OPTION_PREFIX . $notice['id'] . '_reminded_until', $remind_until, false );
+		update_user_meta( get_current_user_id(), self::OPTION_PREFIX . $notice['id'] . '_reminded_until', $remind_until );
 
 		wp_send_json_success( array( 'message' => __( 'You will be reminded later.', 'artificial-image-generator' ) ) );
 	}

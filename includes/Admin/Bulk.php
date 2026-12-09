@@ -58,16 +58,24 @@ class Bulk {
 
 		$asset = include AIMG_ASSETS_PATH . 'js/bulk.asset.php';
 
-		wp_enqueue_script( 'aimg-bulk', AIMG_ASSETS_URL . 'js/bulk.js', array_merge( $asset['dependencies'], array( 'wp-element', 'wp-components', 'wp-api-fetch', 'wp-i18n', 'wp-dom-ready' ) ), $asset['version'], true );
+		wp_enqueue_script( 'aimg-bulk', AIMG_ASSETS_URL . 'js/bulk.js', array_merge( $asset['dependencies'], array( 'wp-element', 'wp-components', 'wp-api-fetch', 'wp-i18n', 'wp-dom-ready', 'wp-hooks' ) ), $asset['version'], true );
 		wp_set_script_translations( 'aimg-bulk', 'artificial-image-generator', AIMG_PATH . 'languages' );
-		wp_enqueue_style( 'aimg-bulk', AIMG_ASSETS_URL . 'css/bulk.css', array( 'wp-components' ), $asset['version'] );
-		wp_enqueue_style( 'aimg-admin', AIMG_ASSETS_URL . 'css/admin.css', array(), AIMG_VERSION );
+		wp_enqueue_style( 'aimg-bulk', AIMG_ASSETS_URL . 'css/bulk.css', array( 'wp-components' ), aimg_asset_version( 'css/bulk.css' ) );
+		wp_enqueue_style( 'aimg-admin', AIMG_ASSETS_URL . 'css/admin.css', array(), aimg_asset_version( 'css/admin.css' ) );
 
 		wp_add_inline_script(
 			'aimg-bulk',
 			'window.aimgBulk = ' . wp_json_encode( array( 'settingsUrl' => admin_url( 'admin.php?page=aimg-settings' ) ) ) . ';',
 			'before'
 		);
+
+		/**
+		 * Fires after the Bulk Generate app is enqueued, to enqueue scripts that use its JS filter
+		 * (`aimg.bulk.panels`). Make them depend on `aimg-bulk`.
+		 *
+		 * @since 1.9.3
+		 */
+		do_action( 'aimg_enqueue_bulk' );
 	}
 
 	/**
@@ -78,11 +86,14 @@ class Bulk {
 	public function render() {
 		?>
 		<div class="wrap aimg-page">
-			<div id="aimg-bulk">
+			<div class="aimg-layout">
+			<div id="aimg-bulk" class="aimg-layout__main">
 				<h1><?php esc_html_e( 'Bulk Generate', 'artificial-image-generator' ); ?></h1>
 				<div class="notice notice-info inline">
 					<p><?php esc_html_e( 'Loading… If this message does not go away, make sure JavaScript is enabled and reload the page.', 'artificial-image-generator' ); ?></p>
 				</div>
+			</div>
+			<?php Admin::sidebar(); ?>
 			</div>
 		</div>
 		<?php

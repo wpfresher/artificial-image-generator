@@ -39,11 +39,17 @@ if ( ! preg_match( $header_pattern, $plugin_content, $matches ) ) {
 $current = $matches[2];
 echo "Current version: {$current}\n";
 
-// Bump patch version, rolling over to next minor after patch 9.
+// Bump patch version, rolling over to next minor after patch 9. There is no x.10.0: after x.9.9
+// comes the next major, which is released by hand.
 $parts = explode( '.', $current );
 $major = (int) $parts[0];
 $minor = (int) $parts[1];
 $patch = (int) $parts[2];
+
+if ( $patch >= 9 && $minor >= 9 ) {
+	echo "Error: {$current} is the last automatic release of {$major}.x. Release " . ( $major + 1 ) . ".0.0 by hand.\n";
+	exit( 1 );
+}
 
 if ( $patch >= 9 ) {
 	$patch = 0;

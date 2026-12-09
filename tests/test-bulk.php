@@ -227,4 +227,41 @@ class Test_Bulk extends AIMG_TestCase {
 		$this->assertSame( 'running', $start->get_data()['status'] );
 		$this->assertArrayNotHasKey( 'queue', $start->get_data() );
 	}
+	public function test_add_ons_can_add_their_own_start_args() {
+		$this->create_template();
+		$this->post();
+		$seen = null;
+
+		add_filter(
+			'aimg_bulk_start_args',
+			function ( $args, $raw ) use ( &$seen ) {
+				$seen             = $raw;
+				$args['schedule'] = 7;
+				return $args;
+			},
+			10,
+			2
+		);
+
+		Runner::start(
+			array(
+				'method'   => 'template',
+				'schedule' => 'ignored-before-the-filter',
+			)
+		);
+
+		$this->assertSame( 'ignored-before-the-filter', $seen['schedule'] );
+		$this->assertSame( 7, Runner::get()['args']['schedule'] );
+		$this->assertSame( 'template', Runner::get()['args']['method'] );
+	}
+
+	public function test_the_bulk_page_lets_add_ons_enqueue_scripts() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$fired = did_action( 'aimg_enqueue_bulk' );
+
+		( new ArtificialImageGenerator\Admin\Bulk() )->enqueue_scripts( ArtificialImageGenerator\Admin\Bulk::HOOK );
+
+		$this->assertSame( $fired + 1, did_action( 'aimg_enqueue_bulk' ) );
+		$this->assertContains( 'wp-hooks', wp_scripts()->registered['aimg-bulk']->deps );
+	}
 }

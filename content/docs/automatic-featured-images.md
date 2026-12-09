@@ -10,32 +10,40 @@ Focus Keyword: automatically generate featured images WordPress
 
 # Automatic Featured Images
 
-When a post or page is saved without a featured image, Image Generator creates one, saves it to your Media Library and sets it as the featured image. Posts that already have a featured image are never touched.
+When a post, page, product or any other item of a turned-on post type is saved without a featured image, Image Generator creates one, saves it to your Media Library and sets it as the featured image. Posts that already have a featured image are never touched.
 
 ## Turning it on
 
 Go to **Image Generator → Settings → Automatic Featured Images**:
 
-1. Tick **Enable Post Thumbnails** and/or **Enable Page Thumbnails**.
-2. Choose how images are made with **Generate With** (below).
-3. Click **Save Changes**.
+1. Under **Post types**, turn on each type that should get images: posts, pages, WooCommerce products and any custom post type with featured images.
+2. Leave a type's method and template on **Default method** and **Default template**, or give it its own.
+3. Choose the **Default method** (below) and **Default template**.
+4. Click **Save settings**.
+
+New installs can do this from the setup screen too: **Settings → Run setup**.
 
 It works with every editor — block editor, Classic Editor, Elementor, Divi, Beaver Builder, Bricks — and with posts created by other plugins, the REST API or WP-CLI, because it runs whenever WordPress saves a post.
 
 ## Methods
 
-| Generate With | What happens | Cost |
+| Method | What happens | Cost |
 |---|---|---|
 | **Image template** (default) | The post is drawn with a template, right away. | Free |
-| **AI image** | An AI image is made from your **AI Prompt** in the background. | OpenAI usage |
-| **Image template, AI if no template is available** | Template; AI only when you have no active template. | Free / OpenAI usage |
-| **AI image, template if AI fails** | AI first; if it fails (no key, an error, the hourly limit), a template is used. | OpenAI usage |
+| **AI image** | An AI image is made from your **AI prompt** in the background. | AI service usage |
+| **Image template, AI if no template is available** | Template; AI only when you have no active template. | Free / AI service usage |
+| **AI image, template if AI fails** | AI first; if it fails (no key, an error, the hourly limit), a template is used. | AI service usage |
 | **Stock photo (Unsplash, Pexels or Pixabay)** | A stock photo is found with keywords from the post title, in the background. | Free |
 | **Stock photo, template if none is found** | Stock photo; a template when no photo matches. | Free |
 
 ### Which template is used?
 
-The one chosen under **Image Template** (or marked **Default** on the templates list). With **A random template**, each post gets one of your active templates at random — build a few so your archive has variety.
+The first of these that applies:
+
+1. **Template rules**: the first rule the post matches. A rule matches a category, a tag, a term of any other taxonomy, or an author, and picks a template. Drag rules to change their order.
+2. The template set for the post's type under **Post types**.
+3. The **Default template** (also marked **Default** on the templates list).
+4. With **A random template**, one of your published templates at random. Build a few so your archive has variety.
 
 ## Background generation
 
@@ -57,11 +65,16 @@ If you remove a generated featured image from a post, the plugin remembers that 
 
 ## Existing posts
 
-Automatic generation runs when a post is saved. For posts published before you installed the plugin, open them in the block editor and click **Generate** in the AI Featured Image panel — or simply update them.
+Automatic generation runs when a post is saved. For posts you already have, use [Bulk Generate](https://beautifulplugins.com/docs/image-generator/bulk-generate/), or the post list (below).
 
-## Which post types?
+## The post list
 
-Automatic generation covers **posts** and **pages**. For other post types that support featured images — WooCommerce products, courses, custom post types — generate on demand from the [block editor or the Media Library](https://beautifulplugins.com/docs/image-generator/editor-integration/).
+On the list of every post type with featured images:
+
+- The **Image** column shows the featured image, with a **Template**, **AI** or **Stock** badge when the plugin made it, or *Generating…* / *Failed* while a background job runs.
+- Hover a row and click **Generate image** (or **Regenerate image**) to make one for that post with its method and template.
+- Select posts and choose **Regenerate featured images** from **Bulk actions** to start a Bulk Generate run for them. The old images stay in the Media Library.
+
 
 ## What's saved
 
@@ -70,5 +83,6 @@ Each generated image is a normal Media Library attachment, attached to its post,
 ## Related
 
 - [Settings](https://beautifulplugins.com/docs/image-generator/settings/)
+- [Bulk Generate](https://beautifulplugins.com/docs/image-generator/bulk-generate/)
 - [AI Images](https://beautifulplugins.com/docs/image-generator/ai-images/)
 - [Stock Photos](https://beautifulplugins.com/docs/image-generator/stock-photos/)

@@ -120,6 +120,20 @@ function aimg_get_js_data() {
 }
 
 /**
+ * Version string of a built asset: its modification time, so a rebuilt file is never served from cache.
+ *
+ * @param string $path Path inside assets/.
+ *
+ * @since 1.9.3
+ * @return string
+ */
+function aimg_asset_version( $path ) {
+	$file = AIMG_ASSETS_PATH . ltrim( $path, '/' );
+
+	return file_exists( $file ) ? AIMG_VERSION . '.' . filemtime( $file ) : AIMG_VERSION;
+}
+
+/**
  * URL of a file inside the uploads directory.
  *
  * Paths are compared on normalized copies, so a Windows upload path, which mixes
