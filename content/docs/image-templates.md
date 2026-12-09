@@ -43,7 +43,7 @@ Click **Add New**. The Studio opens with **Start from a design**, a choice of 10
 | Stock photo with headline | A stock photo for each post, headline on top |
 | Stock photo with card | A stock photo for each post, title on a card |
 
-Each design is a normal template — change anything. Prefer a blank canvas? Skip the designs and start empty. [Pro](https://beautifulplugins.com/docs/image-generator/pro-features/) adds five more designs: Product review with rating, Sale announcement, Course or series part, Recipe card and Product price tag.
+Each design is a normal template — change anything. Prefer a blank canvas? Skip the designs and start empty. [Pro](https://beautifulplugins.com/docs/image-generator/pro-features/) adds ten more designs: Product review with rating, Sale announcement, Course or series part, Recipe card, Product price tag, Event announcement, Podcast episode, Quote with author, Listicle with big number and Product spotlight.
 
 ## Draft and active templates
 
