@@ -102,6 +102,12 @@ export default function Progress( { run, onChange } ) {
 				</Notice>
 			) }
 
+			{ run.status === 'paused' && run.message && (
+				<Notice status="warning" isDismissible={ false }>
+					{ run.message }
+				</Notice>
+			) }
+
 			{ error && (
 				<Notice status="error" onRemove={ () => setError( null ) }>
 					{ error }

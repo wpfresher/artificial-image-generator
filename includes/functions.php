@@ -322,6 +322,23 @@ function aimg_consume_ai_quota( $user_id = 0, $count = 1 ) {
 	$count   = max( 1, (int) $count );
 
 	/**
+	 * Filter whether an AI request may go ahead, before the hourly limit is counted. Return a
+	 * WP_Error to refuse it, e.g. at a monthly budget; give it the data `pause` => true to pause
+	 * a Bulk Generate run instead of failing its posts one by one.
+	 *
+	 * @param true|\WP_Error $allowed True to go ahead.
+	 * @param int            $user_id User ID.
+	 * @param int            $count   Number of images requested.
+	 *
+	 * @since 1.9.3
+	 */
+	$allowed = apply_filters( 'aimg_pre_consume_ai_quota', true, $user_id, $count );
+
+	if ( is_wp_error( $allowed ) ) {
+		return $allowed;
+	}
+
+	/**
 	 * Filter how many AI images a user may generate per hour. 0 means no limit.
 	 *
 	 * @param int $limit   Hourly limit from the settings.

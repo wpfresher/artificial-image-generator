@@ -431,6 +431,14 @@ class Runner {
 				break;
 			}
 
+			if ( is_wp_error( $result ) && ! empty( $result->get_error_data()['pause'] ) && 'running' === $run['status'] ) {
+				array_unshift( $run['queue'], $post_id );
+				$run['status']  = 'paused';
+				$run['message'] = $result->get_error_message();
+				self::save( $run );
+				break;
+			}
+
 			$run['wait_until'] = 0;
 			$run['message']    = '';
 

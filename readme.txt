@@ -296,7 +296,7 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 * Enhance: Tested with WordPress 7.2.
 * Dev: `Providers\Gemini`, `aimg_get_ai_model()`, filter `aimg_gemini_endpoint`; settings `ai_provider`, `gemini_key` and `gemini_model`.
 * Dev: Bulk Generate extension points: JS filter `aimg.bulk.panels`, action `aimg_enqueue_bulk` and filter `aimg_bulk_start_args`.
-* Dev: Abilities `image-generator/list-templates`, `render-template` and `generate-featured-image`; `RestAPI::generate_featured()` and `can_generate_featured()`; notices accept `screens`, `condition`, `remind_text`, `dismiss_text`, `dismiss_on_click` and `hide_with_offers`.
+* Dev: Abilities `image-generator/list-templates`, `render-template` and `generate-featured-image`; `RestAPI::generate_featured()` and `can_generate_featured()`; filter `aimg_pre_consume_ai_quota` (a refusal with `pause` pauses a bulk run); notices accept `screens`, `condition`, `remind_text`, `dismiss_text`, `dismiss_on_click` and `hide_with_offers`.
 * Dev: The biweekly release stops at x.9.9; the next major is released by hand.
 
 = 1.9.1 =

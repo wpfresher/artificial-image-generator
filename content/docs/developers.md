@@ -70,6 +70,7 @@ add_filter( 'aimg_template_for_post', function ( $template_id, $post_id ) {
 - `aimg_style_presets` *(filter)* — add styles, as ID => `array( label, prompt suffix )`.
 - `aimg_generate_endpoint` / `aimg_generate_request_body` *(filters)* — point the OpenAI provider at a compatible service or change the request (`aimg_generate_request_body` also receives the Gemini body).
 - `aimg_gemini_endpoint` *(filter)* — the Gemini Interactions API URL.
+- `aimg_pre_consume_ai_quota` *(filter, since 1.9.3)* — return a `WP_Error` to refuse an AI request before the hourly limit is counted (e.g. a monthly budget). With the error data `pause => true`, a Bulk Generate run pauses and shows the message.
 - `aimg_get_ai_model( $provider )` — the saved model of a provider, or its default when the saved one is no longer offered.
 - `aimg_generate_timeout` *(filter)* — request timeout (receives the model and quality).
 - `aimg_can_generate_from_prompt` / `aimg_ai_hourly_limit` *(filters)* — AI access and the per-user hourly limit.

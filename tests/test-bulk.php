@@ -193,6 +193,33 @@ class Test_Bulk extends AIMG_TestCase {
 		$this->assertNotSame( '', $state['message'] );
 	}
 
+	public function test_a_refusal_with_pause_pauses_the_run() {
+		$this->set_settings(
+			array(
+				'is_post_thumbnail' => 'no',
+				'api_key'           => 'sk-test',
+			)
+		);
+		$this->stub_openai();
+		$this->post();
+		$this->post();
+		add_filter(
+			'aimg_pre_consume_ai_quota',
+			function () {
+				return new WP_Error( 'aimg_budget_reached', 'Monthly budget reached.', array( 'pause' => true ) );
+			}
+		);
+
+		Runner::start( array( 'method' => 'ai' ) );
+		Runner::run_batch();
+
+		$state = Runner::state();
+		$this->assertSame( 'paused', $state['status'] );
+		$this->assertSame( 2, $state['remaining'] );
+		$this->assertSame( 0, $state['failed'] );
+		$this->assertSame( 'Monthly budget reached.', $state['message'] );
+	}
+
 	public function test_a_held_lock_stops_a_second_batch() {
 		$this->create_template();
 		$post_id = $this->post();
