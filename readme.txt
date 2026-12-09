@@ -299,6 +299,7 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 * Dev: `Providers\Gemini`, `aimg_get_ai_model()`, filter `aimg_gemini_endpoint`; settings `ai_provider`, `gemini_key` and `gemini_model`.
 * Dev: Bulk Generate extension points: JS filters `aimg.bulk.panels` and `aimg.bulk.filterActions`, action `aimg_enqueue_bulk` and filter `aimg_bulk_start_args`.
 * Dev: Abilities `image-generator/list-templates`, `render-template` and `generate-featured-image`; `RestAPI::generate_featured()` and `can_generate_featured()`; filter `aimg_pre_consume_ai_quota` (a refusal with `pause` pauses a bulk run); notices accept `screens`, `condition`, `remind_text`, `dismiss_text`, `dismiss_on_click` and `hide_with_offers`.
+* Dev: Filter `aimg_auto_generate` to skip the automatic image for a saved post.
 * Dev: Image modal tabs get `confirm( payload )` to insert at once. `Admin::pro_prompt_url()`; Studio and notice scripts are versioned by file time.
 * Dev: The biweekly release stops at x.9.9; the next major is released by hand.
 

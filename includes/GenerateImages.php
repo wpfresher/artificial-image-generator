@@ -85,6 +85,18 @@ class GenerateImages {
 		if ( ! $post_type || ! Generator::get_post_type_rule( $post_type )['enabled'] ) {
 			return;
 		}
+		/**
+		 * Filter whether a saved post gets an automatic featured image now. Return false to skip it,
+		 * e.g. to make images for an import in one bulk run afterwards.
+		 *
+		 * @param bool $generate Whether to generate.
+		 * @param int  $post_id  Post ID.
+		 *
+		 * @since 1.9.3
+		 */
+		if ( ! apply_filters( 'aimg_auto_generate', true, $post_id ) ) {
+			return;
+		}
 
 		// Check autosave.
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
