@@ -129,6 +129,11 @@ Registered in the `image-generator` category and shown in the REST API (`/wp-abi
 - `aimg_bulk_post_types`, `aimg_bulk_query_args`, `aimg_bulk_capability` *(filters)*, `aimg_bulk_finished` *(action)*.
 - Add a panel below the page with the JS filter `aimg.bulk.panels` `( panel, { data, run, active, setRun } )`, from a script enqueued on the `aimg_enqueue_bulk` action (depend on `aimg-bulk`). A panel that throws is logged and skipped.
 
+## Admin pages
+
+- `aimg_current_page` *(filter, since 1.9.3)* — give an add-on screen a page slug so it gets the plugin header and styles; `aimg_admin_nav` adds it to the header navigation.
+- `ArtificialImageGenerator\Admin\Admin::sidebar()` prints the plugin sidebar; wrap the page in `.aimg-layout` with the content in `.aimg-layout__main`.
+
 ## Settings
 
 - `aimg_sanitize_settings` *(filter)* — sanitize extra settings saved with `aimg_settings`.

@@ -53,7 +53,19 @@ class Admin {
 			return 'setup';
 		}
 
-		return Settings::HOOK === $id ? 'settings' : '';
+		if ( Settings::HOOK === $id ) {
+			return 'settings';
+		}
+
+		/**
+		 * Filter the plugin page of an admin screen, so add-on pages get the plugin header and styles.
+		 *
+		 * @param string $page      Page slug, or '' for screens outside the plugin.
+		 * @param string $screen_id Screen ID.
+		 *
+		 * @since 1.9.3
+		 */
+		return (string) apply_filters( 'aimg_current_page', '', $id );
 	}
 
 	/**
@@ -377,6 +389,10 @@ class Admin {
 	 */
 	public function enqueue_scripts( $hook ) {
 		if ( 'toplevel_page_image-generator' !== $hook ) {
+			if ( self::current_page() ) {
+				wp_enqueue_style( 'aimg-admin', AIMG_ASSETS_URL . 'css/admin.css', array(), aimg_asset_version( 'css/admin.css' ) );
+			}
+
 			return;
 		}
 
