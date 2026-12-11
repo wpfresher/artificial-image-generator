@@ -77,7 +77,7 @@ function aimg_get_settings( $option, $default_value = null ) {
  */
 function aimg_get_js_data() {
 	$provider = \ArtificialImageGenerator\Providers\Registry::get();
-	$model    = (string) aimg_get_settings( 'api_model', '' );
+	$model    = $provider ? aimg_get_ai_model( $provider ) : '';
 	$screen   = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 	$rule     = $screen && $screen->post_type ? \ArtificialImageGenerator\Generator::get_post_type_rule( $screen->post_type ) : array( 'method' => '' );
 	$method   = '' !== $rule['method'] ? $rule['method'] : \ArtificialImageGenerator\Generator::get_method();
@@ -117,6 +117,20 @@ function aimg_get_js_data() {
 			'colors'       => \ArtificialImageGenerator\Stock\Registry::colors(),
 		),
 	);
+}
+
+/**
+ * Version string of a built asset: its modification time, so a rebuilt file is never served from cache.
+ *
+ * @param string $path Path inside assets/.
+ *
+ * @since 1.9.3
+ * @return string
+ */
+function aimg_asset_version( $path ) {
+	$file = AIMG_ASSETS_PATH . ltrim( $path, '/' );
+
+	return file_exists( $file ) ? AIMG_VERSION . '.' . filemtime( $file ) : AIMG_VERSION;
 }
 
 /**
@@ -252,6 +266,23 @@ function aimg_get_ai_access_levels() {
 }
 
 /**
+ * The configured model of an AI provider, or its default when the saved one is not offered.
+ *
+ * OpenAI keeps its 1.x setting key `api_model`; other providers use `{id}_model`.
+ *
+ * @param \ArtificialImageGenerator\Providers\ProviderInterface $provider Provider.
+ *
+ * @since 1.9.3
+ * @return string
+ */
+function aimg_get_ai_model( $provider ) {
+	$key   = 'openai' === $provider->get_id() ? 'api_model' : $provider->get_id() . '_model';
+	$model = (string) aimg_get_settings( $key, '' );
+
+	return isset( $provider->get_models()[ $model ] ) ? $model : $provider->get_default_model();
+}
+
+/**
  * Whether a user may generate images from an AI prompt (which spends the site's API credit).
  *
  * @param int $user_id User ID. Defaults to the current user.
@@ -289,6 +320,23 @@ function aimg_user_can_use_ai( $user_id = 0 ) {
 function aimg_consume_ai_quota( $user_id = 0, $count = 1 ) {
 	$user_id = $user_id ? $user_id : get_current_user_id();
 	$count   = max( 1, (int) $count );
+
+	/**
+	 * Filter whether an AI request may go ahead, before the hourly limit is counted. Return a
+	 * WP_Error to refuse it, e.g. at a monthly budget; give it the data `pause` => true to pause
+	 * a Bulk Generate run instead of failing its posts one by one.
+	 *
+	 * @param true|\WP_Error $allowed True to go ahead.
+	 * @param int            $user_id User ID.
+	 * @param int            $count   Number of images requested.
+	 *
+	 * @since 1.9.3
+	 */
+	$allowed = apply_filters( 'aimg_pre_consume_ai_quota', true, $user_id, $count );
+
+	if ( is_wp_error( $allowed ) ) {
+		return $allowed;
+	}
 
 	/**
 	 * Filter how many AI images a user may generate per hour. 0 means no limit.

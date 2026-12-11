@@ -14,7 +14,7 @@ Your license key unlocks the Pro features, updates and support. You'll find it i
 
 ## Activating
 
-1. Install and activate both plugins — free **Image Generator** (v1.8.0+) and **Image Generator Pro**. See [Installation](https://beautifulplugins.com/docs/image-generator/installation/).
+1. Install and activate both plugins — free **Image Generator** (v1.9.3+) and **Image Generator Pro**. See [Installation](https://beautifulplugins.com/docs/image-generator/installation/).
 2. Go to **Plugins → Installed Plugins**. Below the **Image Generator Pro** row you'll find the license box (the **License** link in the plugin's actions takes you there).
 3. Paste your key into **Enter your license key** and click **Activate**.
 4. The status changes to **License is valid.** — Pro features unlock and updates begin appearing on your Plugins screen.
@@ -35,6 +35,6 @@ Licenses are tied to activated sites. Moving from staging to production, or to a
 
 **Updates not showing** — confirm the status is **License is valid.**, then visit **Dashboard → Updates** and click *Check Again*.
 
-**Pro shows a notice about the free plugin** — Pro needs the free **Image Generator** plugin, version 1.8.0 or later, installed and active. Update the free plugin from **Dashboard → Updates**.
+**Pro shows a notice about the free plugin** — Pro needs the free **Image Generator** plugin, version 1.9.3 or later, installed and active. Update the free plugin from **Dashboard → Updates**.
 
 Still stuck? [Open a support ticket](https://beautifulplugins.com/support/) with your license key and site URL.

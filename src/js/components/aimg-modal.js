@@ -14,6 +14,7 @@
  */
 
 import { StockPanel } from './stock-panel';
+import { radioGridKeyDown, radioTabIndex } from './radio-grid';
 
 const { Fragment, createElement: el, useState, useEffect, useRef } = wp.element;
 const {
@@ -194,6 +195,7 @@ function TemplatesPanel( {
 	fetchError,
 	selectedId,
 	onSelect,
+	onActivate,
 	titleText,
 	onTitleChange,
 	isLoading,
@@ -260,8 +262,12 @@ function TemplatesPanel( {
 					'Image templates',
 					'artificial-image-generator'
 				),
+				onKeyDown: radioGridKeyDown(
+					( index ) =>
+						onActivate && onActivate( templates[ index ].id )
+				),
 			},
-			templates.map( ( tpl ) => {
+			templates.map( ( tpl, index ) => {
 				const isSelected = selectedId === tpl.id;
 				return el(
 					'button',
@@ -270,6 +276,11 @@ function TemplatesPanel( {
 						type: 'button',
 						role: 'radio',
 						'aria-checked': isSelected,
+						tabIndex: radioTabIndex(
+							isSelected,
+							!! selected,
+							index
+						),
 						className:
 							'aimg-template-card' +
 							( isSelected ? ' is-selected' : '' ),
@@ -284,7 +295,7 @@ function TemplatesPanel( {
 									src: tpl.preview,
 									alt: tpl.title,
 									loading: 'lazy',
-							  } )
+								} )
 							: el(
 									'span',
 									{
@@ -292,7 +303,7 @@ function TemplatesPanel( {
 											'aimg-template-card__placeholder',
 									},
 									AIG_ICON
-							  )
+								)
 					),
 					el(
 						'div',
@@ -307,7 +318,7 @@ function TemplatesPanel( {
 									'span',
 									{ className: 'aimg-template-card__size' },
 									tpl.width + ' × ' + tpl.height
-							  )
+								)
 							: null
 					)
 				);
@@ -433,7 +444,7 @@ function PromptPanel( {
 					: __(
 							'Write a prompt from this post',
 							'artificial-image-generator'
-					  )
+						)
 			),
 
 		el(
@@ -590,18 +601,24 @@ export function AIMGModal( {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [ postTitle ] );
 
-	const handleConfirm = () => {
+	const handleConfirm = ( templateId ) => {
+		const chosenId = Number.isInteger( templateId )
+			? templateId
+			: selectedId;
+		if ( isLoading ) {
+			return;
+		}
 		if ( activeTab !== 'templates' && activeTab !== 'prompt' ) {
 			if ( tabPayloads[ activeTab ] ) {
 				onConfirm( tabPayloads[ activeTab ] );
 			}
 		} else if ( activeTab === 'templates' ) {
-			if ( ! selectedId ) {
+			if ( ! chosenId ) {
 				return;
 			}
 			onConfirm( {
 				mode: 'template',
-				template_id: selectedId,
+				template_id: chosenId,
 				title: ( titleText || postTitle || '' ).trim(),
 				post_id: postContext ? postContext.postId : 0,
 			} );
@@ -654,29 +671,29 @@ export function AIMGModal( {
 			title: provider.label,
 			className: 'aimg-tab aimg-tab--stock',
 			confirmLabel: __( 'Insert Photo', 'artificial-image-generator' ),
-			render: ( props ) =>
-				el( StockPanel, {
+			render: ( props ) => {
+				const toPayload = ( photo ) => ( {
+					mode: 'stock',
+					endpoint:
+						data().endpoints.stock + '/' + provider.id + '/import',
+					data: {
+						id: photo.id,
+						query: photo.query,
+						post_id: postContext ? postContext.postId : 0,
+					},
+					photo,
+					title: photo.description,
+				} );
+				return el( StockPanel, {
 					provider,
 					postTitle,
 					isLoading: props.isLoading,
 					selected: props.payload ? props.payload.photo : null,
 					onSelect: ( photo ) =>
-						props.setPayload( {
-							mode: 'stock',
-							endpoint:
-								data().endpoints.stock +
-								'/' +
-								provider.id +
-								'/import',
-							data: {
-								id: photo.id,
-								query: photo.query,
-								post_id: postContext ? postContext.postId : 0,
-							},
-							photo,
-							title: photo.description,
-						} ),
-				} ),
+						props.setPayload( toPayload( photo ) ),
+					onInsert: ( photo ) => props.confirm( toPayload( photo ) ),
+				} );
+			},
 		} ) )
 	);
 
@@ -686,7 +703,8 @@ export function AIMGModal( {
 	 * A tab is `{ name, title, className, confirmLabel, render }`. `render( props )`
 	 * gets `{ isLoading, postContext, payload, setPayload }`; call `setPayload()`
 	 * with `{ mode, endpoint, data, title }` to enable the confirm button, which
-	 * POSTs `data` to `endpoint`. The endpoint returns `{ id, url, alt }`.
+	 * POSTs `data` to `endpoint`, or `confirm( payload )` to send it at once.
+	 * The endpoint returns `{ id, url, alt }`.
 	 *
 	 * @param {Array}       tabs        Tabs.
 	 * @param {Object|null} postContext Post being edited, or null.
@@ -723,6 +741,21 @@ export function AIMGModal( {
 			shouldCloseOnClickOutside: ! isLoading,
 		},
 
+		el(
+			'div',
+			{
+				className: 'screen-reader-text',
+				role: 'status',
+				'aria-live': 'polite',
+			},
+			isLoading
+				? __(
+						'Generating image — this can take up to a minute…',
+						'artificial-image-generator'
+					)
+				: ''
+		),
+
 		error &&
 			el(
 				Notice,
@@ -757,6 +790,12 @@ export function AIMGModal( {
 							postContext,
 							payload: tabPayloads[ tab.name ] || null,
 							setPayload: setTabPayload( tab.name ),
+							confirm: ( payload ) => {
+								setTabPayload( tab.name )( payload );
+								if ( payload && ! isLoading ) {
+									onConfirm( payload );
+								}
+							},
 						} );
 					}
 					if ( tab.name === 'templates' ) {
@@ -765,6 +804,7 @@ export function AIMGModal( {
 							fetchError,
 							selectedId,
 							onSelect: setSelectedId,
+							onActivate: handleConfirm,
 							titleText,
 							onTitleChange: setTitleText,
 							isLoading,
@@ -807,7 +847,7 @@ export function AIMGModal( {
 										'artificial-image-generator'
 									)
 								)
-						  )
+							)
 						: ( activeTabDef && activeTabDef.confirmLabel ) ||
 								__(
 									'Generate Image',
@@ -854,6 +894,15 @@ export function useGenerator( { onSuccess } ) {
 	const [ choices, setChoices ] = useState( null );
 	const [ lastPayload, setLastPayload ] = useState( null );
 	const isMounted = useRef( true );
+	const opener = useRef( null );
+
+	const returnFocus = () => {
+		const node = opener.current;
+		opener.current = null;
+		if ( node && node.isConnected ) {
+			window.setTimeout( () => node.focus(), 0 );
+		}
+	};
 
 	useEffect( () => {
 		isMounted.current = true;
@@ -862,7 +911,8 @@ export function useGenerator( { onSuccess } ) {
 		};
 	}, [] );
 
-	const open = () => {
+	const open = ( evt ) => {
+		opener.current = evt && evt.currentTarget ? evt.currentTarget : null;
 		setError( '' );
 		setChoices( null );
 		setModalOpen( true );
@@ -882,6 +932,9 @@ export function useGenerator( { onSuccess } ) {
 
 	const finish = async ( image, payload, discard ) => {
 		await onSuccess( image, payload );
+		if ( wp.a11y && wp.a11y.speak ) {
+			wp.a11y.speak( __( 'Image added.', 'artificial-image-generator' ) );
+		}
 		// Wait, so a page that navigates right after doesn't cancel the requests.
 		await Promise.all(
 			discard.map( ( id ) => deleteMedia( id ).catch( () => {} ) )
@@ -889,6 +942,7 @@ export function useGenerator( { onSuccess } ) {
 		if ( isMounted.current ) {
 			setChoices( null );
 			setModalOpen( false );
+			returnFocus();
 		}
 	};
 
@@ -902,6 +956,7 @@ export function useGenerator( { onSuccess } ) {
 		setError( '' );
 		setChoices( null );
 		setModalOpen( false );
+		returnFocus();
 	};
 
 	const confirm = async ( payload ) => {
@@ -913,7 +968,7 @@ export function useGenerator( { onSuccess } ) {
 				? await apiRequest( payload.endpoint, {
 						method: 'POST',
 						data: payload.data,
-				  } )
+					} )
 				: await generateImage( payload );
 
 			if ( ! res?.url ) {

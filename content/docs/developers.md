@@ -17,6 +17,7 @@ Image Generator is built to be extended — the Pro plugin itself uses only thes
 Define in `wp-config.php` to keep keys out of the database:
 
 - `AIMG_API_KEY` — OpenAI API key.
+- `AIMG_GEMINI_KEY` — Google Gemini API key.
 - `AIMG_UNSPLASH_KEY`, `AIMG_PEXELS_KEY`, `AIMG_PIXABAY_KEY` — stock photo keys.
 
 ## REST API
@@ -67,7 +68,10 @@ add_filter( 'aimg_template_for_post', function ( $template_id, $post_id ) {
 - `aimg_providers` *(filter)* — register a provider implementing `ArtificialImageGenerator\Providers\ProviderInterface` (keyed by ID).
 - `aimg_post_prompt` *(filter)* — `( $prompt, $post_id )`: the final prompt for a post.
 - `aimg_style_presets` *(filter)* — add styles, as ID => `array( label, prompt suffix )`.
-- `aimg_generate_endpoint` / `aimg_generate_request_body` *(filters)* — point the OpenAI provider at a compatible service or change the request.
+- `aimg_generate_endpoint` / `aimg_generate_request_body` *(filters)* — point the OpenAI provider at a compatible service or change the request (`aimg_generate_request_body` also receives the Gemini body).
+- `aimg_gemini_endpoint` *(filter)* — the Gemini Interactions API URL.
+- `aimg_pre_consume_ai_quota` *(filter, since 1.9.3)* — return a `WP_Error` to refuse an AI request before the hourly limit is counted (e.g. a monthly budget). With the error data `pause => true`, a Bulk Generate run pauses and shows the message.
+- `aimg_get_ai_model( $provider )` — the saved model of a provider, or its default when the saved one is no longer offered.
 - `aimg_generate_timeout` *(filter)* — request timeout (receives the model and quality).
 - `aimg_can_generate_from_prompt` / `aimg_ai_hourly_limit` *(filters)* — AI access and the per-user hourly limit.
 
@@ -110,6 +114,27 @@ add_filter( 'aimg_merge_tag_names', function ( $names ) {
 ## Image modal
 
 Add a tab with the JS filter `aimgModal.tabs`, from a script enqueued on the `aimg_enqueue_modal` action. A tab provides a payload `{ endpoint, data }`; the modal POSTs `data` to `endpoint`, which must return `{ id, url, alt }`.
+
+## Abilities (WordPress 6.9+)
+
+Registered in the `image-generator` category and shown in the REST API (`/wp-abilities/v1`), so MCP clients can use them:
+
+- `image-generator/list-templates` — published templates (`Api::templates()`). Needs `upload_files`.
+- `image-generator/render-template` — `{ template_id, post_id, tags }` → `{ attachment_id, url, template_id }`. Draws on the server and adds the image to the Media Library; never calls out. Needs `upload_files` (and `edit_post` with a `post_id`).
+- `image-generator/generate-featured-image` — `{ post_id }` → `{ status, error, attachment_id, url }`, like `POST aimg/v1/featured/{post}`: templates finish at once, remote methods return `queued`. Same permission checks as REST.
+
+## Bulk Generate
+
+- `aimg_bulk_start_args` *(filter, since 1.9.3)* — the sanitized arguments of a run before it starts, plus the raw ones; keys you add are kept in the run.
+- `aimg_auto_generate` *(filter, since 1.9.3)* — return false to skip the automatic featured image for a saved post `( $generate, $post_id )`.
+- `aimg_bulk_post_types`, `aimg_bulk_query_args`, `aimg_bulk_capability` *(filters)*, `aimg_bulk_finished` *(action)*.
+- Add a panel below the page with the JS filter `aimg.bulk.panels` `( panel, { data, run, active, setRun } )`, from a script enqueued on the `aimg_enqueue_bulk` action (depend on `aimg-bulk`). A panel that throws is logged and skipped.
+- Add buttons next to **Preview** with the JS filter `aimg.bulk.filterActions` `( element, { args, preview, busy } )` *(since 1.9.3)*; `args` are the current filters.
+
+## Admin pages
+
+- `aimg_current_page` *(filter, since 1.9.3)* — give an add-on screen a page slug so it gets the plugin header and styles; `aimg_admin_nav` adds it to the header navigation.
+- `ArtificialImageGenerator\Admin\Admin::sidebar()` prints the plugin sidebar; wrap the page in `.aimg-layout` with the content in `.aimg-layout__main`.
 
 ## Settings
 

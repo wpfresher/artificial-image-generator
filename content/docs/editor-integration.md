@@ -12,6 +12,10 @@ Focus Keyword: AI image generator Gutenberg block editor
 
 Image Generator adds its tools where you already work: the block editor and the Media Library. Both open the same image modal.
 
+## Generate image in the Featured image panel
+
+WordPress's own **Featured image** panel in the post sidebar has a **Generate image** button under the image. It opens the image modal; the image you pick becomes the featured image.
+
 ## The AI Featured Image panel
 
 In the block editor, open the document sidebar (**Post** tab) and find the **AI Featured Image** panel:
@@ -53,6 +57,10 @@ One tab per library that has an API key. The search starts with keywords from th
 ## The Media Library
 
 Go to **Media → Library** (or **Media → Add New**) and click **Generate Image**. The same modal opens, so you can create template, AI and stock images without opening a post — and then use them in the Classic Editor, Elementor, Divi, Beaver Builder, Bricks or anywhere else.
+
+### Find generated images
+
+In the grid and list views, the **Made by Image Generator** filter shows only images the plugin made. Open one and **Made by** says where it came from: Template, AI or Stock.
 
 ## Who sees the tools
 

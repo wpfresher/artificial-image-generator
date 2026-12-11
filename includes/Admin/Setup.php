@@ -193,8 +193,8 @@ class Setup {
 
 		wp_enqueue_script( 'aimg-setup', AIMG_ASSETS_URL . 'js/setup.js', array_merge( $asset['dependencies'], array( 'wp-element', 'wp-components', 'wp-api-fetch', 'wp-i18n', 'wp-dom-ready' ) ), $asset['version'], true );
 		wp_set_script_translations( 'aimg-setup', 'artificial-image-generator', AIMG_PATH . 'languages' );
-		wp_enqueue_style( 'aimg-setup', AIMG_ASSETS_URL . 'css/setup.css', array( 'wp-components' ), $asset['version'] );
-		wp_enqueue_style( 'aimg-admin', AIMG_ASSETS_URL . 'css/admin.css', array(), AIMG_VERSION );
+		wp_enqueue_style( 'aimg-setup', AIMG_ASSETS_URL . 'css/setup.css', array( 'wp-components' ), aimg_asset_version( 'css/setup.css' ) );
+		wp_enqueue_style( 'aimg-admin', AIMG_ASSETS_URL . 'css/admin.css', array(), aimg_asset_version( 'css/admin.css' ) );
 
 		wp_add_inline_script( 'aimg-setup', 'window.aimgSetup = ' . wp_json_encode( self::data() ) . ';', 'before' );
 	}
@@ -269,6 +269,7 @@ class Setup {
 				'generation_method'   => in_array( $values['generation_method'], self::METHODS, true ) ? $values['generation_method'] : Generator::METHOD_TEMPLATE,
 				'default_template_id' => (string) $values['default_template_id'],
 				'stock_provider'      => (string) $values['stock_provider'],
+				'ai_provider'         => (string) $values['ai_provider'],
 				'auto_post_types'     => $values['auto_post_types'],
 			),
 			'postTypes'   => Generator::get_post_types(),
@@ -276,6 +277,16 @@ class Setup {
 			'keys'        => $keys,
 			'secrets'     => Settings::secrets(),
 			'stock'       => $stock,
+			'providers'   => array_map(
+				function ( $id, $label ) {
+					return array(
+						'id'    => $id,
+						'label' => $label,
+					);
+				},
+				array_keys( Settings::get_providers() ),
+				Settings::get_providers()
+			),
 			'sampleTitle' => $latest ? aimg_get_plain_title( $latest[0]->ID ) : __( 'How to brew the perfect cup of coffee', 'artificial-image-generator' ),
 			'urls'        => array(
 				'settings'    => admin_url( 'admin.php?page=aimg-settings' ),

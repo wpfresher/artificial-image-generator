@@ -514,7 +514,7 @@ function drawText( layer, ctx ) {
 					lineHeight: layer.lineHeight,
 					maxLines: layer.maxLines,
 					spacing,
-			  } );
+				} );
 
 	const size = layout.fontSize;
 	const lineHeight = size * layer.lineHeight;
@@ -594,13 +594,13 @@ function drawText( layer, ctx ) {
 										),
 										lines[ lines.length - 1 ].y + px * 0.25,
 									],
-							  ]
+								]
 							: lines.map( ( l ) => [
 									l.x,
 									l.y - px * 0.8,
 									l.x + l.width,
 									l.y + px * 0.25,
-							  ] );
+								] );
 					rects.forEach( ( r ) => {
 						roundedPath(
 							c,

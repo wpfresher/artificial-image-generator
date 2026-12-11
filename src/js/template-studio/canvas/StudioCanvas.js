@@ -166,8 +166,9 @@ export default function StudioCanvas( {
 					/\{([a-z_]+)(?::([A-Za-z0-9_\-]+))?\}/g,
 					( match, name, key ) =>
 						name === 'custom_field' && key
-							? tags[ `custom_field:${ key }` ] ?? `[${ key }]`
-							: tags[ name ] ?? ''
+							? ( tags[ `custom_field:${ key }` ] ??
+								`[${ key }]` )
+							: ( tags[ name ] ?? '' )
 				),
 			fontFamily: ( id ) => {
 				ensureFont(
@@ -238,8 +239,8 @@ export default function StudioCanvas( {
 					layer.fill.kind === 'palette'
 						? layer.fill.colors[ 0 ]
 						: layer.fill.color ||
-						  ( layer.fill.stops || [ {} ] )[ 0 ].color ||
-						  background;
+							( layer.fill.stops || [ {} ] )[ 0 ].color ||
+							background;
 			}
 
 			let node = null;

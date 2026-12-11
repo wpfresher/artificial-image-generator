@@ -272,7 +272,18 @@ class Runner {
 			return new \WP_Error( 'aimg_bulk_running', __( 'A bulk run is already in progress.', 'artificial-image-generator' ), array( 'status' => 409 ) );
 		}
 
-		$args   = self::sanitize_args( $args );
+		$raw = is_array( $args ) ? $args : array();
+
+		/**
+		 * Filter the arguments of a bulk run before it starts, e.g. to add an add-on's own keys
+		 * (they are kept in the run's `args`).
+		 *
+		 * @param array $args Sanitized arguments.
+		 * @param array $raw  Arguments as passed to start().
+		 *
+		 * @since 1.9.3
+		 */
+		$args   = (array) apply_filters( 'aimg_bulk_start_args', self::sanitize_args( $raw ), $raw );
 		$method = Generator::get_runnable_method( $args['method'] );
 
 		if ( '' === $method ) {
@@ -416,6 +427,14 @@ class Runner {
 				array_unshift( $run['queue'], $post_id );
 				$run['wait_until'] = time() + self::RATE_LIMIT_WAIT;
 				$run['message']    = $result->get_error_message();
+				self::save( $run );
+				break;
+			}
+
+			if ( is_wp_error( $result ) && ! empty( $result->get_error_data()['pause'] ) && 'running' === $run['status'] ) {
+				array_unshift( $run['queue'], $post_id );
+				$run['status']  = 'paused';
+				$run['message'] = $result->get_error_message();
 				self::save( $run );
 				break;
 			}

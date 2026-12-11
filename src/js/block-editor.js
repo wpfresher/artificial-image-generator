@@ -328,11 +328,11 @@ import {
 							? __(
 									'Featured image queued…',
 									'artificial-image-generator'
-							  )
+								)
 							: __(
 									'Generating featured image…',
 									'artificial-image-generator'
-							  )
+								)
 					),
 
 				job.status === 'failed' &&
@@ -377,7 +377,7 @@ import {
 							? __(
 									'Save the post first; the saved title is used.',
 									'artificial-image-generator'
-							  )
+								)
 							: sprintf(
 									/* translators: %s: generation method, e.g. "Image template" */
 									__(
@@ -385,7 +385,7 @@ import {
 										'artificial-image-generator'
 									),
 									settings.methodLabel
-							  )
+								)
 					),
 
 				el(
@@ -442,6 +442,67 @@ import {
 			el( FeaturedImageAIPanel, { featured } )
 		);
 	}
+
+	// ── Generate button in the core Featured image panel ──────────────────────
+	const withGenerateFeatured = createHigherOrderComponent(
+		( PostFeaturedImage ) => ( props ) => {
+			const { editPost } = useDispatch( 'core/editor' );
+			const generator = useGenerator( {
+				onSuccess: async ( image ) => {
+					if ( ! image.id ) {
+						throw new Error(
+							__(
+								'The generated image could not be added to the Media Library — a featured image needs an attachment ID.',
+								'artificial-image-generator'
+							)
+						);
+					}
+					await editPost( { featured_media: image.id } );
+				},
+			} );
+
+			if ( ! CAN_UPLOAD ) {
+				return el( PostFeaturedImage, props );
+			}
+
+			return el(
+				Fragment,
+				null,
+				el( PostFeaturedImage, props ),
+				el(
+					Button,
+					{
+						variant: 'secondary',
+						icon: AIG_ICON,
+						onClick: generator.open,
+						className: 'aimg-featured__core-btn',
+						__next40pxDefaultSize: true,
+					},
+					__( 'Generate image', 'artificial-image-generator' )
+				),
+				generator.isModalOpen &&
+					el( AIMGModal, {
+						onClose: generator.close,
+						onConfirm: generator.confirm,
+						isLoading: generator.isLoading,
+						error: generator.errorMsg,
+						choices: generator.choices,
+						onPick: generator.pick,
+						modalTitle: __(
+							'Generate Featured Image',
+							'artificial-image-generator'
+						),
+					} )
+			);
+		},
+		'withGenerateFeatured'
+	);
+
+	addFilter(
+		'editor.PostFeaturedImage',
+		'aimg/generate-featured',
+		withGenerateFeatured
+	);
 
 	registerPlugin( 'aimg-featured-image-panel', {
 		render: FeaturedImagePanelSlot,

@@ -29,9 +29,10 @@ New here? Start with [Installation](https://beautifulplugins.com/docs/image-gene
 
 ## Generating Images
 
-- [Automatic Featured Images](https://beautifulplugins.com/docs/image-generator/automatic-featured-images/) — a featured image for every post or page saved without one, from a template, AI or a stock photo.
+- [Automatic Featured Images](https://beautifulplugins.com/docs/image-generator/automatic-featured-images/) — a featured image for every post, page or product saved without one, with template rules and the post list's Image column, from a template, AI or a stock photo.
 - [Block Editor & Media Library](https://beautifulplugins.com/docs/image-generator/editor-integration/) — the ✨ block toolbar button, the AI Featured Image panel, and Generate Image in the Media Library.
-- [AI Images](https://beautifulplugins.com/docs/image-generator/ai-images/) — OpenAI GPT Image: API key, models, prompts, styles, quality, variations and cost control.
+- [Bulk Generate](https://beautifulplugins.com/docs/image-generator/bulk-generate/) — featured images for the posts you already have, in the background.
+- [AI Images](https://beautifulplugins.com/docs/image-generator/ai-images/) — OpenAI GPT Image or Google Gemini: API keys, models, prompts, styles, quality, variations and cost control.
 - [Stock Photos](https://beautifulplugins.com/docs/image-generator/stock-photos/) — free photos from Unsplash, Pexels and Pixabay, with photographer credit.
 
 ## Pro

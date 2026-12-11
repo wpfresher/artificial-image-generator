@@ -55,6 +55,13 @@ jobs:
           CURRENT="${{ steps.current.outputs.version }}"
           IFS='.' read -r MAJOR MINOR PATCH <<< "$CURRENT"
 
+          # There is no x.10.0: after x.9.9 the next major is released by hand.
+          if [ "$PATCH" -ge 9 ] && [ "$MINOR" -ge 9 ]; then
+            echo "tag_exists=true" >> $GITHUB_OUTPUT
+            echo "⚠ ${CURRENT} is the last automatic release of ${MAJOR}.x; release $((MAJOR + 1)).0.0 by hand"
+            exit 0
+          fi
+
           if [ "$PATCH" -ge 9 ]; then
             NEXT_PATCH=0
             NEXT_MINOR=$((MINOR + 1))
@@ -150,7 +157,7 @@ jobs:
 
       - name: Create GitHub Release
         if: steps.biweekly.outputs.run == 'true' && steps.check_tag.outputs.tag_exists == 'false' && steps.check_changes.outputs.has_changes == 'false'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.bump.outputs.version }}
           name: Release v${{ steps.bump.outputs.version }}

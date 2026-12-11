@@ -40,6 +40,12 @@ function aimg_uninstall_site() {
 	delete_option( 'aimg_bulk_lock' );
 	delete_option( 'aimg_install_starter' );
 	delete_option( 'aimg_setup_pending' );
+	delete_option( 'aimg_review_bulk_done' );
+	delete_option( 'aimg_installed_time' );
+	delete_transient( 'aimg_sidebar_counts' );
+	delete_metadata( 'user', 0, 'aimg_notice_review_request_dismissed', '', true );
+	delete_metadata( 'user', 0, 'aimg_notice_review_request_reminded_until', '', true );
+	delete_metadata( 'user', 0, 'aimg_dismissed_prompts', '', true );
 
 	$settings    = get_option( 'aimg_settings', array() );
 	$remove_data = is_array( $settings ) && isset( $settings['remove_data'] ) ? $settings['remove_data'] : 'no';

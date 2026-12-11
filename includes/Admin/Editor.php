@@ -34,7 +34,7 @@ class Editor {
 			'aimg-editor',
 			AIMG_URL . 'assets/css/block-editor.css',
 			array( 'wp-components' ),
-			AIMG_VERSION
+			aimg_asset_version( 'css/block-editor.css' )
 		);
 
 		wp_enqueue_script(
@@ -54,7 +54,7 @@ class Editor {
 				'wp-data',
 				'wp-html-entities',
 			),
-			AIMG_VERSION,
+			aimg_asset_version( 'js/block-editor.js' ),
 			true
 		);
 

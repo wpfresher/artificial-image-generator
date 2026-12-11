@@ -43,6 +43,18 @@ class RestAPI {
 
 		register_rest_route(
 			self::REST_NAMESPACE,
+			'/prompts/(?P<id>bulk_schedule|studio_layers|ai_spend_cap)/dismiss',
+			array(
+				'methods'             => \WP_REST_Server::CREATABLE,
+				'callback'            => array( __CLASS__, 'dismiss_prompt' ),
+				'permission_callback' => function () {
+					return current_user_can( 'edit_posts' );
+				},
+			)
+		);
+
+		register_rest_route(
+			self::REST_NAMESPACE,
 			'/generate',
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
@@ -202,26 +214,50 @@ class RestAPI {
 	 * @return bool|\WP_Error
 	 */
 	public function check_featured_permission( \WP_REST_Request $request ) {
-		$allowed = $this->check_post_permission( $request );
+		$allowed = self::can_generate_featured( absint( $request['post_id'] ) );
 
-		if ( true !== $allowed ) {
-			return $allowed;
+		if ( is_wp_error( $allowed ) ) {
+			$allowed->add_data( array( 'status' => rest_authorization_required_code() ) );
+		}
+
+		return $allowed;
+	}
+
+	/**
+	 * Remember that the current user dismissed a Pro prompt.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 *
+	 * @since 1.9.3
+	 * @return \WP_REST_Response
+	 */
+	public static function dismiss_prompt( \WP_REST_Request $request ) {
+		$dismissed   = array_filter( (array) get_user_meta( get_current_user_id(), Admin\Admin::DISMISSED_PROMPTS, true ) );
+		$dismissed[] = (string) $request['id'];
+		update_user_meta( get_current_user_id(), Admin\Admin::DISMISSED_PROMPTS, array_values( array_unique( $dismissed ) ) );
+
+		return rest_ensure_response( array( 'dismissed' => true ) );
+	}
+
+	/**
+	 * Whether the current user may generate a post's featured image (REST and abilities).
+	 *
+	 * @param int $post_id Post ID.
+	 *
+	 * @since 1.9.3
+	 * @return true|\WP_Error
+	 */
+	public static function can_generate_featured( $post_id ) {
+		if ( ! $post_id || ! get_post( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
+			return new \WP_Error( 'rest_forbidden', __( 'You do not have permission to edit this post.', 'artificial-image-generator' ) );
 		}
 
 		if ( ! current_user_can( 'upload_files' ) ) {
-			return new \WP_Error(
-				'rest_forbidden',
-				__( 'You do not have permission to generate images.', 'artificial-image-generator' ),
-				array( 'status' => rest_authorization_required_code() )
-			);
+			return new \WP_Error( 'rest_forbidden', __( 'You do not have permission to generate images.', 'artificial-image-generator' ) );
 		}
 
-		if ( Generator::method_starts_with_ai( Generator::get_runnable_method( Generator::get_method_for_post( absint( $request['post_id'] ) ) ) ) && ! aimg_user_can_use_ai() ) {
-			return new \WP_Error(
-				'rest_forbidden',
-				__( 'You do not have permission to generate AI images.', 'artificial-image-generator' ),
-				array( 'status' => rest_authorization_required_code() )
-			);
+		if ( Generator::method_starts_with_ai( Generator::get_runnable_method( Generator::get_method_for_post( $post_id ) ) ) && ! aimg_user_can_use_ai() ) {
+			return new \WP_Error( 'rest_forbidden', __( 'You do not have permission to generate AI images.', 'artificial-image-generator' ) );
 		}
 
 		return true;
@@ -286,7 +322,7 @@ class RestAPI {
 	public function handle_status( \WP_REST_Request $request ) {
 		$post_id = absint( $request['post_id'] );
 
-		return rest_ensure_response( $this->status_response( $post_id ) );
+		return rest_ensure_response( self::status_response( $post_id ) );
 	}
 
 	/**
@@ -300,8 +336,21 @@ class RestAPI {
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function handle_featured( \WP_REST_Request $request ) {
-		$post_id = absint( $request['post_id'] );
-		$method  = Generator::get_runnable_method( Generator::get_method_for_post( $post_id ) );
+		$result = self::generate_featured( absint( $request['post_id'] ) );
+
+		return is_wp_error( $result ) ? $result : rest_ensure_response( $result );
+	}
+
+	/**
+	 * Make a post's featured image with its method: inline for templates, queued for remote methods.
+	 *
+	 * @param int $post_id Post ID.
+	 *
+	 * @since 1.9.3
+	 * @return array|\WP_Error Status: `status`, `error`, `attachment_id`, `url`.
+	 */
+	public static function generate_featured( $post_id ) {
+		$method = Generator::get_runnable_method( Generator::get_method_for_post( $post_id ) );
 
 		if ( '' === $method ) {
 			return new \WP_Error( 'aimg_no_api_key', __( 'No API key configured. Please add your API key on the Image Generator settings page.', 'artificial-image-generator' ), array( 'status' => 400 ) );
@@ -314,7 +363,7 @@ class RestAPI {
 		if ( Generator::runs_in_background_for_post( $method, $post_id ) ) {
 			Queue::enqueue( $post_id, $method, true );
 
-			return rest_ensure_response( $this->status_response( $post_id ) );
+			return self::status_response( $post_id );
 		}
 
 		$attachment_id = Generator::generate_for_post( $post_id, $method );
@@ -326,7 +375,7 @@ class RestAPI {
 		set_post_thumbnail( $post_id, $attachment_id );
 		Queue::set_status( $post_id, 'done' );
 
-		return rest_ensure_response( $this->status_response( $post_id ) );
+		return self::status_response( $post_id );
 	}
 
 	/**
@@ -336,7 +385,7 @@ class RestAPI {
 	 *
 	 * @return array
 	 */
-	private function status_response( $post_id ) {
+	private static function status_response( $post_id ) {
 		$status       = Queue::get_status( $post_id );
 		$thumbnail_id = (int) get_post_thumbnail_id( $post_id );
 

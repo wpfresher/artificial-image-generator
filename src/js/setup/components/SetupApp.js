@@ -12,7 +12,7 @@ const DESCRIPTIONS = {
 		'artificial-image-generator'
 	),
 	ai_template: __(
-		'A unique AI image for each post, using your OpenAI key (paid per image). Your template is used when AI is not available.',
+		'A unique AI image for each post, using your OpenAI or Gemini key (paid per image). Your template is used when AI is not available.',
 		'artificial-image-generator'
 	),
 	stock_template: __(
@@ -74,7 +74,7 @@ function KeyField( { id, info, secret, value, onChange } ) {
 						? __(
 								'A key is saved. Leave this empty to keep it.',
 								'artificial-image-generator'
-						  )
+							)
 						: sprintf(
 								/* translators: %s: service name */
 								__(
@@ -82,7 +82,7 @@ function KeyField( { id, info, secret, value, onChange } ) {
 									'artificial-image-generator'
 								),
 								info.service
-						  )
+							)
 				}
 				value={ value || '' }
 				onChange={ onChange }
@@ -141,6 +141,9 @@ export default function SetupApp( { data } ) {
 	const [ stockProvider, setStockProvider ] = useState(
 		data.values.stock_provider || data.stock[ 0 ]?.id || ''
 	);
+	const [ aiProvider, setAiProvider ] = useState(
+		data.values.ai_provider || data.providers[ 0 ]?.id || 'openai'
+	);
 	const [ keys, setKeys ] = useState( {} );
 	const [ template, setTemplate ] = useState(
 		data.templates.find(
@@ -187,7 +190,7 @@ export default function SetupApp( { data } ) {
 
 	let keyId = '';
 	if ( method === 'ai_template' ) {
-		keyId = 'api_key';
+		keyId = aiProvider === 'openai' ? 'api_key' : `${ aiProvider }_key`;
 	} else if ( method === 'stock_template' && stockProvider ) {
 		keyId = `${ stockProvider }_key`;
 	}
@@ -211,6 +214,10 @@ export default function SetupApp( { data } ) {
 				values: {
 					...keys,
 					generation_method: method,
+					ai_provider:
+						method === 'ai_template'
+							? aiProvider
+							: data.values.ai_provider,
 					stock_provider:
 						method === 'stock_template'
 							? stockProvider
@@ -384,6 +391,25 @@ export default function SetupApp( { data } ) {
 								) }
 							</p>
 						) }
+						{ method === 'ai_template' &&
+							data.providers.length > 1 && (
+								<SelectControl
+									__nextHasNoMarginBottom
+									__next40pxDefaultSize
+									label={ __(
+										'AI service',
+										'artificial-image-generator'
+									) }
+									value={ aiProvider }
+									options={ data.providers.map(
+										( item ) => ( {
+											value: item.id,
+											label: item.label,
+										} )
+									) }
+									onChange={ setAiProvider }
+								/>
+							) }
 						{ method === 'stock_template' && (
 							<SelectControl
 								__nextHasNoMarginBottom
@@ -519,11 +545,11 @@ export default function SetupApp( { data } ) {
 											'artificial-image-generator'
 										),
 										data.sampleTitle
-								  )
+									)
 								: __(
 										'This design is used when an AI image or stock photo is not available. Nothing is added to your posts until you finish.',
 										'artificial-image-generator'
-								  ) }
+									) }
 						</p>
 					</div>
 				) }

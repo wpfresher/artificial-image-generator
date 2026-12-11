@@ -11,6 +11,7 @@
  */
 
 use ArtificialImageGenerator\Admin\Actions;
+use ArtificialImageGenerator\Admin\Admin;
 use ArtificialImageGenerator\Templates\Repository;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
@@ -18,6 +19,8 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 $aimg_default = absint( aimg_get_settings( 'default_template_id', 0 ) );
 ?>
 <div class="wrap aimg-page aimg-templates">
+<div class="aimg-layout">
+<div class="aimg-layout__main">
 	<div class="aimg-page__header">
 		<div>
 			<h1 class="aimg-page__title"><?php esc_html_e( 'Image Templates', 'artificial-image-generator' ); ?></h1>
@@ -111,4 +114,7 @@ $aimg_default = absint( aimg_get_settings( 'default_template_id', 0 ) );
 			</ul>
 		<?php endif; ?>
 	</form>
+</div>
+<?php Admin::sidebar(); ?>
+</div>
 </div>

@@ -97,6 +97,9 @@ The libraries ask you to credit them where you can. The plugin adds the credit t
 **Does it work with the Classic Editor, Elementor, Divi or Bricks?**
 Automatic featured images work with every editor. The editor buttons are for the block editor, but **Media → Library → Generate Image** opens the same modal for any builder.
 
+**Can AI agents use it (Claude, ChatGPT, Cursor)?**
+Yes, on WordPress 6.9 and later. The plugin registers three abilities with the WordPress Abilities API: list templates, render a template into the Media Library, and generate a post's featured image. Agents connected through the MCP Adapter or a plugin like Sokket can use them, with the same permissions as the user they act for. See the [Developer Reference](https://beautifulplugins.com/docs/image-generator/developers/).
+
 **Does it work with SEO plugins?**
 Yes. Generated images are normal Media Library attachments with alt text, so Yoast SEO, Rank Math and AIOSEO use them in Open Graph tags and sitemaps.
 
@@ -106,10 +109,10 @@ Versions before 1.4.9 saved the full file path on Windows. Back up your database
 ## Pro
 
 **Do I need the free plugin?**
-Yes — Pro is an add-on. Run free v1.8.0+ and Pro together.
+Yes — Pro is an add-on. Run free v1.9.3+ and Pro 1.1 together (Pro 1.0 needs v1.8.0+).
 
 **What happens to my templates if my license expires?**
-They keep working. Pro layers and tags still render; editing Pro layers in the Studio, the premium designs, updates and support need an active license.
+They keep working. Pro layers and tags still render, and the monthly AI limit stays in force. Scheduled runs pause; editing Pro layers in the Studio, the premium designs, title-change and import images, updates and support need an active license.
 
 **My license won't activate.**
 See [License Activation](https://beautifulplugins.com/docs/image-generator/license-activation/) — the common causes are copy/paste whitespace and used-up site activations.

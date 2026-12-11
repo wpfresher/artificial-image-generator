@@ -64,6 +64,16 @@ const handleButton = ( button, action ) => {
 };
 
 document.addEventListener( 'click', ( event ) => {
+	const link = event.target.closest( '.aimg-notice-button[data-dismiss]' );
+
+	if ( link ) {
+		sendNoticeAction( 'aimg_dismiss_notice', link.dataset.noticeId ).catch(
+			() => {}
+		);
+		link.closest( '.aimg-admin-notice' )?.remove();
+		return;
+	}
+
 	const button = event.target.closest( 'button' );
 	const notice = button?.closest( '.aimg-admin-notice' );
 

@@ -12,6 +12,12 @@ Focus Keyword: automatic featured images WordPress
 
 This guide takes you from a fresh install to a featured image on every new post. If you haven't installed the plugin yet, start with the [Installation page](https://beautifulplugins.com/docs/image-generator/installation/).
 
+## Quick start: the setup screen
+
+Right after activation, a notice offers to **Run setup**. In four steps you choose where images come from (a template, an AI image or a stock photo), add a key if needed, pick a design and see it on your latest post. A ready-made *Classic centered* template is already installed, so automatic images work even if you skip setup. You can open it again any time from **Image Generator → Settings → Run setup**.
+
+The steps below do the same by hand, with more options.
+
 ## Step 1 — Create your first template
 
 1. Go to **Image Generator → Image Templates → Add New**. The **Template Studio** opens with a choice of ready-made designs.
@@ -28,12 +34,12 @@ Everything about the Studio is on the [Template Studio page](https://beautifulpl
 
 Go to **Image Generator → Settings → Automatic Featured Images**:
 
-1. Tick **Enable Post Thumbnails** (and **Enable Page Thumbnails** if you want pages covered too).
-2. Leave **Generate With** on **Image template**.
-3. Under **Image Template**, pick the template you just made, or leave **A random template** to rotate through all your published templates.
-4. Click **Save Changes**.
+1. Under **Post types**, turn on **Posts** (and **Pages**, **Products** or any other type you want covered).
+2. Leave **Default method** on **Image template**.
+3. Under **Default template**, pick the template you just made, or leave **A random template** to rotate through all your published templates.
+4. Click **Save settings**.
 
-Now write a post, leave the featured image empty and click **Publish**. Reload the editor — the post has a featured image with its title on it, saved in your Media Library. Posts that already have a featured image are never touched. Details on the [Automatic Featured Images page](https://beautifulplugins.com/docs/image-generator/automatic-featured-images/).
+Now write a post, leave the featured image empty and click **Publish**. Reload the editor — the post has a featured image with its title on it, saved in your Media Library. Posts that already have a featured image are never touched. Details on the [Automatic Featured Images page](https://beautifulplugins.com/docs/image-generator/automatic-featured-images/). For the posts you already have, run [Bulk Generate](https://beautifulplugins.com/docs/image-generator/bulk-generate/) once.
 
 ## Step 3 — Try the block editor tools
 
@@ -53,8 +59,8 @@ A tab for that library appears in the image modal. You can also use stock photos
 
 ## Step 5 — Add AI images (optional)
 
-1. Create an API key at [OpenAI](https://platform.openai.com/api-keys) and make sure billing is set up on your OpenAI account.
-2. Paste it under **Image Generator → Settings → AI Service → API Key** and save.
+1. Create an API key at [OpenAI](https://platform.openai.com/api-keys) (with billing set up) or at [Google AI Studio](https://aistudio.google.com/apikey) for Gemini.
+2. Under **Image Generator → Settings → AI Service**, choose the service, paste the key and save.
 3. In the editor, open the image modal's **Custom Prompt** tab, describe an image, and click **Generate**.
 
 AI images are paid for with your key, so the plugin lets you decide who can use them and how many each user may create per hour. See [AI Images](https://beautifulplugins.com/docs/image-generator/ai-images/).

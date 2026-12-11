@@ -1,5 +1,5 @@
 const { __, _n, sprintf } = wp.i18n;
-const { useState } = wp.element;
+const { useState, useEffect, useRef } = wp.element;
 const apiFetch = wp.apiFetch;
 const { Button, Notice } = wp.components;
 
@@ -39,6 +39,30 @@ export default function Progress( { run, onChange } ) {
 		: 0;
 	const active = run.status === 'running' || run.status === 'paused';
 
+	// Announce status changes and every quarter of the run to screen readers.
+	const spoken = useRef( null );
+	const step = run.status === 'running' ? Math.floor( percent / 25 ) : 0;
+	useEffect( () => {
+		const marker = `${ run.status }:${ run.waiting ? 1 : 0 }:${ step }`;
+		if ( spoken.current === null ) {
+			spoken.current = marker;
+			return;
+		}
+		if ( spoken.current === marker || ! wp.a11y?.speak ) {
+			return;
+		}
+		spoken.current = marker;
+		wp.a11y.speak(
+			sprintf(
+				/* translators: 1: run status, 2: posts processed, 3: total posts */
+				__( '%1$s: %2$d of %3$d posts', 'artificial-image-generator' ),
+				statusText( run ),
+				run.processed,
+				run.total
+			)
+		);
+	}, [ run.status, run.waiting, step ] ); // eslint-disable-line react-hooks/exhaustive-deps
+
 	return (
 		<div className="aimg-bulk__card">
 			<div className="aimg-bulk__status">
@@ -59,6 +83,10 @@ export default function Progress( { run, onChange } ) {
 			<div
 				className={ `aimg-bulk__bar is-${ run.status }` }
 				role="progressbar"
+				aria-label={ __(
+					'Bulk run progress',
+					'artificial-image-generator'
+				) }
 				aria-valuemin={ 0 }
 				aria-valuemax={ 100 }
 				aria-valuenow={ percent }
@@ -99,6 +127,12 @@ export default function Progress( { run, onChange } ) {
 						'The run continues automatically.',
 						'artificial-image-generator'
 					) }
+				</Notice>
+			) }
+
+			{ run.status === 'paused' && run.message && (
+				<Notice status="warning" isDismissible={ false }>
+					{ run.message }
 				</Notice>
 			) }
 

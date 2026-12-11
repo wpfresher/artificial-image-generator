@@ -2,9 +2,9 @@
 Contributors: beautifulplugins
 Tags: featured image, auto featured image, ai image generator, thumbnail, stock photos
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.2
+Stable tag: 1.9.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ Auto featured images for any post type from your own templates, AI or free stock
 Stop switching between design tools, AI apps and stock photo sites. Stop publishing posts with broken thumbnail spots. With **Image Generator** you can:
 
 - **Design your own image templates** in a visual **Template Studio** and turn every post title into an on-brand image — free, rendered on your own server.
-- **Generate AI images** from a custom prompt using **OpenAI GPT Image** (your own API key) — right inside the block editor.
+- **Generate AI images** from a custom prompt using **OpenAI GPT Image** or **Google Gemini (Nano Banana)** with your own API key — right inside the block editor.
 - **Search free stock photos** from **Unsplash, Pexels and Pixabay** without leaving WordPress, imported with the photographer's credit.
 - **Combine them**: put a stock photo or an AI image under your own template design, so each post gets a different picture with your logo, colors and title.
 - **Auto-generate featured images** whenever a post or page is saved without one — from a template, AI or a stock photo.
@@ -28,7 +28,7 @@ Stop switching between design tools, AI apps and stock photo sites. Stop publish
 = Where Your Images Come From =
 
 1. **Your own image templates** — designs you build in the Template Studio (or start from 10 ready-made ones). The post title and other details are filled in and the image is drawn on your server with PHP's GD library. No API key, no cost, nothing leaves your site (unless a layer uses a stock photo or AI image).
-2. **AI images** — unique images from OpenAI GPT Image, written from your prompt or from the post's title and excerpt. Needs your own OpenAI API key.
+2. **AI images** — unique images from OpenAI GPT Image or Google Gemini (Nano Banana), written from your prompt or from the post's title and excerpt. Needs your own OpenAI or Gemini API key.
 3. **Free stock photos** — **Unsplash**, **Pexels** and **Pixabay**. Needs a free API key from the library you use.
 4. **Templates over photos** — any template's background or image layer can show a stock photo or an AI image picked for each post.
 
@@ -54,8 +54,8 @@ Whether you run a blog, news site, magazine, portfolio, affiliate site, online s
 
 == Key Features ==
 
-✅ **AI Image Generation with OpenAI**
-Plug in your **OpenAI API key** (or define the `AIMG_API_KEY` constant in `wp-config.php`) and generate unique images from natural-language prompts *"a sunlit forest path in autumn, photorealistic, soft lighting"*, without leaving WordPress.
+✅ **AI Image Generation with OpenAI or Google Gemini**
+Plug in your **OpenAI API key** or **Gemini API key** (or define `AIMG_API_KEY` / `AIMG_GEMINI_KEY` in `wp-config.php`) and generate unique images from natural-language prompts *"a sunlit forest path in autumn, photorealistic, soft lighting"*, without leaving WordPress.
 
 ✅ **Block Editor (Gutenberg) Integration**
 Adds an **"AI Generate" sparkle button** to the toolbar of core Image and Media & Text blocks, plus a dedicated **AI Featured Image panel** in the document sidebar. No setup, no shortcodes, it just shows up.
@@ -152,7 +152,7 @@ The **AI Featured Image** panel can also (re)generate the featured image in one 
 A fresh install starts with a ready-made template, so new posts get a featured image right away. A notice links to a short setup screen (also under **Settings → Run setup**) that walks through the steps below.
 
 1. Go to **Image Generator → Image Templates → Add New**, pick one of the ready-made designs (or start blank) and adjust it in the Template Studio.
-2. (Optional) Open **Image Generator → Settings** and add your **OpenAI API key** to enable AI images.
+2. (Optional) Open **Image Generator → Settings → AI Service**, choose OpenAI or Google Gemini and add its API key to enable AI images.
 3. (Optional) Under **Settings → Stock Photos**, add a free key from Unsplash, Pexels or Pixabay and click **Test Connection**.
 4. (Optional, more secure) Define the keys in `wp-config.php` instead:
    `define( 'AIMG_API_KEY', 'sk-your-key-here' );` (and `AIMG_UNSPLASH_KEY`, `AIMG_PEXELS_KEY` or `AIMG_PIXABAY_KEY`)
@@ -176,13 +176,13 @@ Background and image layers can show an image from your **Media Library**, the *
 Unsplash, Pexels and Pixabay photos are free to use, and the libraries ask you to credit photographers where you can. The plugin adds a credit with links to the image caption (you can turn this off under Settings → Stock Photos) and always saves it with the image.
 
 = Which AI image generation service is supported? =
-Out of the box, the plugin calls **OpenAI's Images API** using **GPT Image 2.5 Flare** by default — you can switch to GPT Image 2.5 Sunburst or GPT Image 2 under **Image Generator → Settings**. Models OpenAI has retired (GPT Image 1, DALL·E 2 and DALL·E 3) are no longer offered; sites that used them switch to GPT Image 2.5 Flare automatically. Developers can swap the endpoint, model, or request body via the `aimg_generate_endpoint` and `aimg_generate_request_body` filters — so you can point it at compatible services (Stability AI, self-hosted SDXL via a compatible proxy, etc.).
+Choose the service under **Image Generator → Settings → AI Service**: **OpenAI** or **Google Gemini**. With Gemini you can pick Nano Banana 3 (default), Nano Banana 2.1, Nano Banana 2 Lite or Nano Banana Pro; every Gemini image carries Google's invisible SynthID watermark. With OpenAI the plugin calls **OpenAI's Images API** using **GPT Image 2.5 Flare** by default — you can switch to GPT Image 2.5 Sunburst or GPT Image 2 under **Image Generator → Settings**. Models OpenAI has retired (GPT Image 1, DALL·E 2 and DALL·E 3) are no longer offered; sites that used them switch to GPT Image 2.5 Flare automatically. Developers can swap the endpoint, model, or request body via the `aimg_generate_endpoint` and `aimg_generate_request_body` filters — so you can point it at compatible services (Stability AI, self-hosted SDXL via a compatible proxy, etc.).
 
 = How much does AI image generation cost? =
-You pay OpenAI directly for usage, based on the model, image size and quality; see OpenAI's pricing page for current rates. Larger shapes, higher quality and more variations cost more. The plugin itself is free; you only pay your AI provider for the images it creates. To keep costs predictable, limit AI to certain roles, set an hourly limit per user, and use templates for everyday posts. Automatic AI images are only created when a post is published or scheduled, not for drafts.
+You pay OpenAI or Google directly for usage, based on the model, image size and quality; see the provider's pricing page for current rates. Larger shapes, higher quality and more variations cost more. The plugin itself is free; you only pay your AI provider for the images it creates. To keep costs predictable, limit AI to certain roles, set an hourly limit per user, and use templates for everyday posts. Automatic AI images are only created when a post is published or scheduled, not for drafts.
 
-= Where is my OpenAI API key stored? =
-By default, it's stored in the `aimg_settings` option in the WordPress database. **For maximum security**, define `AIMG_API_KEY` in `wp-config.php` instead — the settings UI will detect the constant and disable the input field, so the key never sits in the database.
+= Where is my API key stored? =
+By default, it's stored in the `aimg_settings` option in the WordPress database. **For maximum security**, define `AIMG_API_KEY` (OpenAI) or `AIMG_GEMINI_KEY` (Gemini) in `wp-config.php` instead — the settings UI will detect the constant and disable the input field, so the key never sits in the database.
 
 = Will this plugin generate featured images for existing posts? =
 Yes. Go to **Image Generator → Bulk Generate**, choose which posts (post type, status, category, date range) and the method, preview the list, and start. By default only posts without a featured image are included. Single posts can still get one from the **AI Featured Image** panel in the block editor.
@@ -215,7 +215,7 @@ On Windows, versions before 1.4.9 saved the full file path of generated images (
 Yes. Each site on the network can configure its own templates and API keys.
 
 = Is the plugin GDPR-friendly? =
-Template-based generation runs entirely on your server, nothing leaves your site (except for templates with a stock photo or AI image layer). Stock photo searches send only search terms (what you type, or keywords from the post title) to the library you use. AI generation sends only a prompt to OpenAI: the text you type, or — for automatic AI images and the *Write a prompt from this post* button — a prompt built from your prompt template, which by default contains the post's title and excerpt. No visitor data is ever sent. If your posts contain personal information, edit the prompt template so it doesn't include it.
+Template-based generation runs entirely on your server, nothing leaves your site (except for templates with a stock photo or AI image layer). Stock photo searches send only search terms (what you type, or keywords from the post title) to the library you use. AI generation sends only a prompt to the AI service you chose (OpenAI or Google Gemini): the text you type, or — for automatic AI images and the *Write a prompt from this post* button — a prompt built from your prompt template, which by default contains the post's title and excerpt. No visitor data is ever sent. If your posts contain personal information, edit the prompt template so it doesn't include it.
 
 = Can I translate the plugin? =
 **Yes.** The plugin is fully translation-ready with a bundled `.pot` file. Both PHP and JavaScript strings are translatable.
@@ -251,7 +251,7 @@ Source: https://fonts.google.com
 Each font's license, with its copyright notice, ships in `assets/fonts/licenses/`.
 
 = AI Image Generation =
-AI image generation calls a third-party API (**OpenAI** by default, `https://api.openai.com/v1/images/generations`). You are responsible for the API key, usage costs, and compliance with the provider's [terms of use](https://openai.com/policies/terms-of-use) and [privacy policy](https://openai.com/policies/privacy-policy). **Nothing is sent to an external service unless you add an API key and either generate from a prompt, click *Write a prompt from this post*, choose an AI method for automatic featured images, or use a template with an AI image layer.** Other template-based generation never leaves your server.
+AI image generation calls the third-party API you choose: **OpenAI** (default, `https://api.openai.com/v1/images/generations`, [terms of use](https://openai.com/policies/terms-of-use), [privacy policy](https://openai.com/policies/privacy-policy)) or **Google Gemini** (`https://generativelanguage.googleapis.com/v1beta/interactions`, [Gemini API terms](https://ai.google.dev/gemini-api/terms), [Google privacy policy](https://policies.google.com/privacy)). You are responsible for the API key, usage costs, and compliance with the provider's [terms of use](https://openai.com/policies/terms-of-use) and [privacy policy](https://openai.com/policies/privacy-policy). **Nothing is sent to an external service unless you add an API key and either generate from a prompt, click *Write a prompt from this post*, choose an AI method for automatic featured images, or use a template with an AI image layer.** Other template-based generation never leaves your server.
 
 = Stock Photos =
 Searching or importing stock photos calls the library you choose: **Unsplash** (`api.unsplash.com`, images from `images.unsplash.com`), **Pexels** (`api.pexels.com`, images from `images.pexels.com`) or **Pixabay** (`pixabay.com/api`, images from `pixabay.com`). The plugin sends your API key and the search terms — what you type, or keywords from the post title (or the template's search text) for automatic images. **Nothing is sent unless you add a key and search, test the key, choose a stock method for automatic featured images, or use a template with a stock photo layer.** Thumbnails in search results are loaded from the library in the editor, as the libraries require; the photo you pick is downloaded to your Media Library. Unsplash: [terms](https://unsplash.com/terms), [API guidelines](https://help.unsplash.com/en/articles/2511245-unsplash-api-guidelines), [privacy](https://unsplash.com/privacy). Pexels: [terms](https://www.pexels.com/terms-of-service/), [license](https://www.pexels.com/license/), [privacy](https://www.pexels.com/privacy-policy/). Pixabay: [terms](https://pixabay.com/service/terms/), [license](https://pixabay.com/service/license-summary/), [privacy](https://pixabay.com/service/privacy/).
@@ -259,7 +259,7 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 == Privacy ==
 
 - **Template-based generation** runs entirely on your server. No data is sent to third parties, unless a template has a stock photo or AI image layer (then the same rules as below apply).
-- **AI generation** sends a prompt to OpenAI (or your configured endpoint): the prompt you type, or — for automatic AI images — one built from your prompt template, which by default includes the post's title and excerpt. No user or visitor data is transmitted.
+- **AI generation** sends a prompt to OpenAI or Google Gemini, whichever you chose (or your configured endpoint): the prompt you type, or — for automatic AI images — one built from your prompt template, which by default includes the post's title and excerpt. No user or visitor data is transmitted.
 - **Stock photo searches** send search terms to the library you use (Unsplash, Pexels or Pixabay). No user or visitor data is transmitted.
 - The plugin does not set cookies, track users, or load any external scripts on the frontend.
 
@@ -286,6 +286,23 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 16. Settings — stock photo API keys with Test Connection, and the library, orientation, size and credit options.
 
 == Changelog ==
+= 1.9.3 =
+* New: **Google Gemini** as a second AI service, free: choose OpenAI or Gemini under **Settings → AI Service** or in the setup screen, with the Nano Banana 3, Nano Banana 2.1, Nano Banana 2 Lite and Nano Banana Pro models. Key in the settings or the `AIMG_GEMINI_KEY` constant.
+* New: **Generate image** button in WordPress's own Featured image panel.
+* New: **Made by Image Generator** filter in the Media Library (grid and list), and where each generated image came from in its details.
+* New: **AI agents**: on WordPress 6.9+ the plugin registers abilities to list templates, render a template and generate a featured image, for Claude, ChatGPT or Cursor through the MCP Adapter. Same permissions as the REST API.
+* Enhance: Templates, Bulk Generate and Settings share a sidebar with your numbers at a glance (templates, images made, posts without an image), support links and plugins you may like.
+* Enhance: A short review request once the plugin has made 10 images or a bulk run of 5, never in the first week. "Maybe later" and "I already did" work per user.
+* Enhance: Small, dismissible Pro tips on the Bulk Generate page, in the Template Studio's Add layer menu and on the AI Service settings tab. Hidden while Pro is active; nothing in the free plugin is locked.
+* Enhance: Keyboard and screen reader support in the image modal: arrow keys move through templates and photos, Enter inserts, focus returns to the button that opened it, and generating and bulk progress are announced.
+* Enhance: Tested with WordPress 7.2.
+* Dev: `Providers\Gemini`, `aimg_get_ai_model()`, filter `aimg_gemini_endpoint`; settings `ai_provider`, `gemini_key` and `gemini_model`.
+* Dev: Bulk Generate extension points: JS filters `aimg.bulk.panels` and `aimg.bulk.filterActions`, action `aimg_enqueue_bulk` and filter `aimg_bulk_start_args`.
+* Dev: Abilities `image-generator/list-templates`, `render-template` and `generate-featured-image`; `RestAPI::generate_featured()` and `can_generate_featured()`; filter `aimg_pre_consume_ai_quota` (a refusal with `pause` pauses a bulk run); notices accept `screens`, `condition`, `remind_text`, `dismiss_text`, `dismiss_on_click` and `hide_with_offers`.
+* Dev: Filter `aimg_auto_generate` to skip the automatic image for a saved post.
+* Dev: Image modal tabs get `confirm( payload )` to insert at once. `Admin::pro_prompt_url()`; Studio and notice scripts are versioned by file time.
+* Dev: The biweekly release stops at x.9.9; the next major is released by hand.
+
 = 1.9.1 =
 * New: **Bulk Generate** page for featured images on existing posts, pages and other post types: filter by status, category and date, pick the method, preview the matching posts (with the number of paid AI requests), then let it run in the background with pause, resume and cancel. Only posts without a featured image are included unless you choose to replace them; old images are never deleted. AI runs wait when the hourly AI limit is reached.
 * New: **Image** column on post lists with the featured image and where a generated one came from (Template, AI or Stock), or "Generating…" / "Failed" for background jobs.
@@ -436,3 +453,9 @@ Adds Bulk Generate for existing posts and automatic images for any post type. He
 
 = 1.8.0 =
 Adds free stock photos from Unsplash, Pexels and Pixabay and photo templates. Older templates are converted to the Template Studio format in the background only when they look exactly the same. Removes aimg_generate_preview().
+
+== Source Code ==
+
+The plugin's JavaScript and CSS are compiled. The full, uncompiled source code (React apps, SCSS) and the build tools are public on GitHub: [github.com/wpfresher/artificial-image-generator](https://github.com/wpfresher/artificial-image-generator).
+
+To build it yourself, run `composer install`, `npm install` and `npm run build`; the compiled files go to `assets/`. Bug reports and pull requests are welcome there too.

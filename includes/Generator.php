@@ -593,8 +593,7 @@ class Generator {
 			return new \WP_Error( 'aimg_no_provider', __( 'No AI image provider is available.', 'artificial-image-generator' ), array( 'status' => 500 ) );
 		}
 
-		$model = (string) aimg_get_settings( 'api_model', '' );
-		$model = isset( $provider->get_models()[ $model ] ) ? $model : $provider->get_default_model();
+		$model = aimg_get_ai_model( $provider );
 
 		$results = $provider->generate(
 			$prompt,

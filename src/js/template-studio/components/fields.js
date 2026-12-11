@@ -126,9 +126,9 @@ export const NumberField = ( { label, value, onChange, min = 0 } ) =>
 /**
  * Gradient: kind, angle or center, and up to eight color stops.
  *
- * @param {Object}   props          Props.
- * @param {Object}   props.value    Gradient.
- * @param {Function} props.onChange Called with the new gradient.
+ * @param {Object}                     props          Props.
+ * @param {Object}                     props.value    Gradient.
+ * @param {(gradient: Object) => void} props.onChange Called with the new gradient.
  * @return {Element} Element.
  */
 export function GradientField( { value, onChange } ) {
@@ -178,14 +178,14 @@ export function GradientField( { value, onChange } ) {
 						step: 0.05,
 						onChange: ( cy ) => set( { cy } ),
 					} )
-			  )
+				)
 			: el( Range, {
 					label: __( 'Angle', 'artificial-image-generator' ),
 					value: value.angle,
 					min: 0,
 					max: 360,
 					onChange: ( angle ) => set( { angle } ),
-			  } ),
+				} ),
 		value.stops.map( ( stop, index ) =>
 			el(
 				'div',
@@ -272,10 +272,10 @@ function Thumb( { id } ) {
 /**
  * Pick images from the Media Library.
  *
- * @param {Object}   props          Props.
- * @param {number[]} props.value    Attachment IDs.
- * @param {Function} props.onChange Called with the new IDs.
- * @param {boolean}  props.multiple Allow several images.
+ * @param {Object}                  props          Props.
+ * @param {number[]}                props.value    Attachment IDs.
+ * @param {(ids: number[]) => void} props.onChange Called with the new IDs.
+ * @param {boolean}                 props.multiple Allow several images.
  * @return {Element} Element.
  */
 export function MediaField( { value, onChange, multiple = true } ) {

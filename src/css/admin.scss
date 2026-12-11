@@ -120,17 +120,32 @@ $aimg-accent: #6d3df5;
 	}
 }
 
+.aimg-header .aimg-header__icon,
+.aimg-header .aimg-header__pro .aimg-header__icon {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 1;
+}
+
 .aimg-header .button.aimg-header__pro {
 	display: inline-flex;
 	align-items: center;
-	gap: 4px;
-	background: #00a32a;
-	border-color: #00a32a;
+	gap: 6px;
+	min-height: 32px;
+	padding: 0 14px;
+	font-weight: 600;
+	line-height: 1;
+	background: $aimg-accent;
+	border-color: $aimg-accent;
+	border-radius: 6px;
+	box-shadow: none;
+
 
 	&:hover,
 	&:focus {
-		background: #008a20;
-		border-color: #008a20;
+		background: #5a2fd6;
+		border-color: #5a2fd6;
 	}
 }
 
@@ -154,20 +169,6 @@ $aimg-accent: #6d3df5;
 .aimg-page__subtitle {
 	margin: 4px 0 0;
 	color: #757575;
-}
-
-.aimg-page .button.aimg-page__action {
-	display: inline-flex;
-	align-items: center;
-	gap: 4px;
-	min-height: 36px;
-	padding: 0 14px;
-
-	.dashicons {
-		font-size: 16px;
-		width: 16px;
-		height: 16px;
-	}
 }
 
 @media (max-width: 782px) {
@@ -200,7 +201,11 @@ $aimg-accent: #6d3df5;
 	gap: 12px;
 	align-items: center;
 	justify-content: space-between;
-	margin: 12px 0;
+	margin: 12px 0 16px;
+	padding: 12px 16px;
+	background: #fff;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
 
 	.search-box {
 		position: static;
@@ -318,3 +323,239 @@ $aimg-accent: #6d3df5;
 		color: #b32d2e;
 	}
 }
+
+// Layout of the plugin pages: content and sidebar.
+.aimg-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 300px;
+	gap: 24px;
+	align-items: start;
+	margin-bottom: 48px;
+}
+
+.aimg-aside {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	position: sticky;
+	top: 48px;
+
+	&__card {
+		padding: 20px;
+		background: #fff;
+		border: 1px solid #e0e0e0;
+		border-radius: 8px;
+
+		h3 {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			margin: 0 0 8px;
+			font-size: 14px;
+		}
+
+		p {
+			margin: 0 0 12px;
+			color: #50575e;
+		}
+
+		&__-pro {
+			background: linear-gradient(160deg, #f4efff 0%, #fff 60%);
+			border-color: #d9cbff;
+
+			h3 {
+				font-size: 16px;
+			}
+		}
+	}
+
+	&__badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		margin-bottom: 10px;
+		padding: 2px 8px;
+		font-size: 12px;
+		font-weight: 600;
+		color: $aimg-accent;
+		background: #ede7ff;
+		border-radius: 999px;
+
+		.dashicons {
+			font-size: 14px;
+			width: 14px;
+			height: 14px;
+		}
+	}
+
+	&__list {
+		margin: 0 0 16px;
+
+		li {
+			display: flex;
+			gap: 4px;
+			margin-bottom: 6px;
+		}
+
+		.dashicons {
+			flex: none;
+			color: #00a32a;
+		}
+	}
+
+	&__button.button.button-primary {
+		display: block;
+		width: 100%;
+		text-align: center;
+		background: $aimg-accent;
+		border-color: $aimg-accent;
+
+		&:hover:not(:disabled),
+		&:focus:not(:disabled) {
+			color: #fff;
+			background: #5a2ee0;
+		}
+	}
+
+	&__links {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+
+		a {
+			text-decoration: none;
+		}
+	}
+
+	&__stats {
+		margin: 0;
+
+		li {
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 8px;
+			margin: 0;
+			padding: 8px 0;
+			border-top: 1px solid #f0f0f0;
+
+			&:first-child {
+				border-top: 0;
+			}
+		}
+
+		strong {
+			order: 2;
+			font-size: 18px;
+			line-height: 1.2;
+		}
+
+		span {
+			color: #50575e;
+		}
+	}
+
+	// Sibling lists of the aside, not nested: no specificity conflict.
+	/* stylelint-disable no-descending-specificity */
+	&__plugins {
+		margin: 0;
+
+		li {
+			margin: 0;
+		}
+
+		li + li {
+			border-top: 1px solid #f0f0f0;
+		}
+		/* stylelint-enable no-descending-specificity */
+
+		a {
+			display: flex;
+			flex-direction: column;
+			padding: 8px 0;
+			text-decoration: none;
+		}
+
+		span {
+			font-size: 12px;
+			color: #757575;
+		}
+	}
+
+	&__more {
+		display: inline-block;
+		margin-top: 10px;
+		text-decoration: none;
+	}
+}
+
+@media (max-width: 1100px) {
+
+	.aimg-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.aimg-aside {
+		position: static;
+	}
+}
+
+// Contextual Pro prompt (Bulk Generate, Settings).
+.aimg-pro-tip {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin-top: 16px;
+	padding: 14px 16px;
+	background: linear-gradient(160deg, #f4efff 0%, #fff 70%);
+	border: 1px solid #d9cbff;
+	border-radius: 8px;
+
+	> .dashicons {
+		flex: none;
+		color: $aimg-accent;
+	}
+}
+
+.aimg-pro-tip__icon {
+	flex: none;
+	color: $aimg-accent;
+}
+
+.aimg-pro-tip__text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2px;
+
+	span {
+		color: #50575e;
+	}
+}
+
+.aimg-pro-tip__badge {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 0 6px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	color: #fff !important;
+	background: $aimg-accent;
+	border-radius: 999px;
+}
+
+.aimg-page .button.aimg-page__action {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	min-height: 36px;
+	padding: 0 14px;
+
+	.dashicons {
+		font-size: 16px;
+		width: 16px;
+		height: 16px;
+	}
+}
+

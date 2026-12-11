@@ -10,3 +10,13 @@
 		color: $aimg-accent;
 	}
 }
+
+.attachment-details .aimg-badge,
+.compat-attachment-fields .aimg-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	font-size: 12px;
+	color: #6d3df5;
+	background: #ede7ff;
+	border-radius: 999px;
+}

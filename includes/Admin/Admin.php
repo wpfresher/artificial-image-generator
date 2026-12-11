@@ -23,6 +23,12 @@ class Admin {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 		add_action( 'in_admin_header', array( $this, 'render_header' ) );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
+		add_action(
+			'aimg_generated_image',
+			function () {
+				delete_transient( 'aimg_sidebar_counts' );
+			}
+		);
 	}
 
 	/**
@@ -47,7 +53,19 @@ class Admin {
 			return 'setup';
 		}
 
-		return Settings::HOOK === $id ? 'settings' : '';
+		if ( Settings::HOOK === $id ) {
+			return 'settings';
+		}
+
+		/**
+		 * Filter the plugin page of an admin screen, so add-on pages get the plugin header and styles.
+		 *
+		 * @param string $page      Page slug, or '' for screens outside the plugin.
+		 * @param string $screen_id Screen ID.
+		 *
+		 * @since 1.9.3
+		 */
+		return (string) apply_filters( 'aimg_current_page', '', $id );
 	}
 
 	/**
@@ -111,6 +129,52 @@ class Admin {
 			'support' => 'https://beautifulplugins.com/support/',
 			'review'  => 'https://wordpress.org/support/plugin/artificial-image-generator/reviews/#new-post',
 		);
+	}
+
+	/**
+	 * Print the sidebar of the plugin pages.
+	 *
+	 * @since 1.9.3
+	 * @return void
+	 */
+	public static function sidebar() {
+		include __DIR__ . '/views/sidebar.php';
+	}
+
+	/**
+	 * Numbers for the sidebar: templates, generated images and published posts without a
+	 * featured image (the default Bulk Generate filters). Cached for five minutes.
+	 *
+	 * @since 1.9.3
+	 * @return array{templates:int, images:int, missing:int}
+	 */
+	public static function sidebar_counts() {
+		$counts = get_transient( 'aimg_sidebar_counts' );
+
+		if ( is_array( $counts ) ) {
+			return $counts;
+		}
+
+		$templates = wp_count_posts( 'aimg_template' );
+		$images    = new \WP_Query(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'meta_key'       => '_aimg_generated', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'fields'         => 'ids',
+				'posts_per_page' => 1,
+			)
+		);
+		$missing   = new \WP_Query( array_merge( \ArtificialImageGenerator\Bulk\Runner::query_args( \ArtificialImageGenerator\Bulk\Runner::sanitize_args( array() ) ), array( 'posts_per_page' => 1 ) ) );
+		$counts    = array(
+			'templates' => (int) $templates->publish + (int) $templates->draft,
+			'images'    => (int) $images->found_posts,
+			'missing'   => (int) $missing->found_posts,
+		);
+
+		set_transient( 'aimg_sidebar_counts', $counts, 5 * MINUTE_IN_SECONDS );
+
+		return $counts;
 	}
 
 	/**
@@ -178,6 +242,43 @@ class Admin {
 		}
 
 		return array_merge( $own, $links );
+	}
+
+	/**
+	 * User meta with the Pro prompts a user dismissed.
+	 *
+	 * @var string
+	 */
+	const DISMISSED_PROMPTS = 'aimg_dismissed_prompts';
+
+	/**
+	 * Contextual Pro prompts: id => link campaign.
+	 *
+	 * @var array
+	 */
+	const PRO_PROMPTS = array(
+		'bulk_schedule' => 'bulk-schedule',
+		'studio_layers' => 'studio-layers',
+		'ai_spend_cap'  => 'ai-spend-cap',
+	);
+
+	/**
+	 * Link for a Pro prompt, or '' when Pro is active or the user dismissed it.
+	 *
+	 * @param string $id Prompt ID from PRO_PROMPTS.
+	 *
+	 * @since 1.9.3
+	 * @return string
+	 */
+	public static function pro_prompt_url( $id ) {
+		if ( defined( 'AIMG_PRO_VERSION' ) || ! isset( self::PRO_PROMPTS[ $id ] ) ) {
+			return '';
+		}
+		if ( in_array( $id, (array) get_user_meta( get_current_user_id(), self::DISMISSED_PROMPTS, true ), true ) ) {
+			return '';
+		}
+
+		return self::pro_url( self::PRO_PROMPTS[ $id ] );
 	}
 
 	/**
@@ -325,10 +426,14 @@ class Admin {
 	 */
 	public function enqueue_scripts( $hook ) {
 		if ( 'toplevel_page_image-generator' !== $hook ) {
+			if ( self::current_page() ) {
+				wp_enqueue_style( 'aimg-admin', AIMG_ASSETS_URL . 'css/admin.css', array(), aimg_asset_version( 'css/admin.css' ) );
+			}
+
 			return;
 		}
 
-		wp_enqueue_style( 'aimg-admin', AIMG_URL . 'assets/css/admin.css', array(), AIMG_VERSION );
+		wp_enqueue_style( 'aimg-admin', AIMG_ASSETS_URL . 'css/admin.css', array(), aimg_asset_version( 'css/admin.css' ) );
 
 		if ( self::is_add_screen() || self::is_edit_screen() ) {
 			wp_enqueue_media();
@@ -369,12 +474,12 @@ class Admin {
 	 * @return void
 	 */
 	private function enqueue_studio() {
-		wp_enqueue_style( 'aimg-template-studio', AIMG_URL . 'assets/css/template-studio.css', array( 'wp-components' ), AIMG_VERSION );
+		wp_enqueue_style( 'aimg-template-studio', AIMG_URL . 'assets/css/template-studio.css', array( 'wp-components' ), aimg_asset_version( 'css/template-studio.css' ) );
 		wp_enqueue_script(
 			'aimg-template-studio',
 			AIMG_URL . 'assets/js/template-studio.js',
 			array( 'wp-element', 'wp-components', 'wp-data', 'wp-api-fetch', 'wp-i18n', 'wp-hooks', 'wp-dom-ready' ),
-			AIMG_VERSION,
+			aimg_asset_version( 'js/template-studio.js' ),
 			true
 		);
 		wp_set_script_translations( 'aimg-template-studio', 'artificial-image-generator', AIMG_PATH . 'languages' );
@@ -419,6 +524,7 @@ class Admin {
 				'ai'        => \ArtificialImageGenerator\Rendering\Hybrid::sample_url(),
 			),
 			'sampleTags'    => \ArtificialImageGenerator\Templates\MergeTags::samples(),
+			'proLayersUrl'  => self::pro_prompt_url( 'studio_layers' ),
 		);
 
 		wp_add_inline_script( 'aimg-template-studio', 'window.aimgStudio = ' . wp_json_encode( $data ) . ';', 'before' );

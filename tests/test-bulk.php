@@ -193,6 +193,33 @@ class Test_Bulk extends AIMG_TestCase {
 		$this->assertNotSame( '', $state['message'] );
 	}
 
+	public function test_a_refusal_with_pause_pauses_the_run() {
+		$this->set_settings(
+			array(
+				'is_post_thumbnail' => 'no',
+				'api_key'           => 'sk-test',
+			)
+		);
+		$this->stub_openai();
+		$this->post();
+		$this->post();
+		add_filter(
+			'aimg_pre_consume_ai_quota',
+			function () {
+				return new WP_Error( 'aimg_budget_reached', 'Monthly budget reached.', array( 'pause' => true ) );
+			}
+		);
+
+		Runner::start( array( 'method' => 'ai' ) );
+		Runner::run_batch();
+
+		$state = Runner::state();
+		$this->assertSame( 'paused', $state['status'] );
+		$this->assertSame( 2, $state['remaining'] );
+		$this->assertSame( 0, $state['failed'] );
+		$this->assertSame( 'Monthly budget reached.', $state['message'] );
+	}
+
 	public function test_a_held_lock_stops_a_second_batch() {
 		$this->create_template();
 		$post_id = $this->post();
@@ -226,5 +253,54 @@ class Test_Bulk extends AIMG_TestCase {
 		$start = $this->rest( 'POST', '/aimg/v1/bulk', array( 'args' => array( 'method' => 'template' ) ) );
 		$this->assertSame( 'running', $start->get_data()['status'] );
 		$this->assertArrayNotHasKey( 'queue', $start->get_data() );
+	}
+	public function test_add_ons_can_add_their_own_start_args() {
+		$this->create_template();
+		$this->post();
+		$seen = null;
+
+		add_filter(
+			'aimg_bulk_start_args',
+			function ( $args, $raw ) use ( &$seen ) {
+				$seen             = $raw;
+				$args['schedule'] = 7;
+				return $args;
+			},
+			10,
+			2
+		);
+
+		Runner::start(
+			array(
+				'method'   => 'template',
+				'schedule' => 'ignored-before-the-filter',
+			)
+		);
+
+		$this->assertSame( 'ignored-before-the-filter', $seen['schedule'] );
+		$this->assertSame( 7, Runner::get()['args']['schedule'] );
+		$this->assertSame( 'template', Runner::get()['args']['method'] );
+	}
+
+	public function test_the_bulk_page_lets_add_ons_enqueue_scripts() {
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$fired = did_action( 'aimg_enqueue_bulk' );
+
+		// CI runs PHPUnit without building assets.
+		$asset = AIMG_ASSETS_PATH . 'js/bulk.asset.php';
+		$stub  = ! file_exists( $asset );
+		if ( $stub ) {
+			wp_mkdir_p( dirname( $asset ) );
+			file_put_contents( $asset, "<?php return array( 'dependencies' => array(), 'version' => 'test' );" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		}
+
+		( new ArtificialImageGenerator\Admin\Bulk() )->enqueue_scripts( ArtificialImageGenerator\Admin\Bulk::HOOK );
+
+		if ( $stub ) {
+			wp_delete_file( $asset );
+		}
+
+		$this->assertSame( $fired + 1, did_action( 'aimg_enqueue_bulk' ) );
+		$this->assertContains( 'wp-hooks', wp_scripts()->registered['aimg-bulk']->deps );
 	}
 }

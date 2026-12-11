@@ -105,7 +105,7 @@ export default function StarterGallery( { data, onDone } ) {
 									'span',
 									{ className: 'aimg-studio__starter-wait' },
 									el( Spinner )
-							  ),
+								),
 						el( 'span', null, item.label )
 					)
 				)

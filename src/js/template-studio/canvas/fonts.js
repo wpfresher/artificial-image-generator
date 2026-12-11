@@ -40,8 +40,8 @@ export function loadFont( font ) {
 /**
  * Start loading a font and call back when it is ready (only the first time).
  *
- * @param {Object}   font     Font { id, url }.
- * @param {Function} onLoaded Called once the font can be drawn.
+ * @param {Object}     font     Font { id, url }.
+ * @param {() => void} onLoaded Called once the font can be drawn.
  */
 export function ensureFont( font, onLoaded ) {
 	if ( font && ! loading.has( font.id ) ) {

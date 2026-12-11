@@ -1,6 +1,7 @@
 const { __, _n, sprintf } = wp.i18n;
 const { useState } = wp.element;
 const apiFetch = wp.apiFetch;
+const { applyFilters } = wp.hooks;
 const {
 	Button,
 	CheckboxControl,
@@ -16,6 +17,17 @@ function toggle( list, value, checked ) {
 	return checked
 		? [ ...list, value ]
 		: list.filter( ( item ) => item !== value );
+}
+
+// Extra buttons next to Preview, e.g. Pro's Save as schedule. One that throws is skipped.
+function filterActions( context ) {
+	try {
+		return applyFilters( 'aimg.bulk.filterActions', null, context );
+	} catch ( e ) {
+		// eslint-disable-next-line no-console
+		console.error( e );
+		return null;
+	}
 }
 
 export default function Filters( { data, onStart } ) {
@@ -111,7 +123,7 @@ export default function Filters( { data, onStart } ) {
 										'artificial-image-generator'
 									),
 									method.label
-							  ),
+								),
 						disabled: ! method.runnable,
 					} ) ) }
 					onChange={ ( value ) => update( 'method', value ) }
@@ -131,7 +143,7 @@ export default function Filters( { data, onStart } ) {
 									? __(
 											'Only posts have categories; other post types are left out while one is chosen.',
 											'artificial-image-generator'
-									  )
+										)
 									: undefined
 							}
 							value={ String( args.category ) }
@@ -192,11 +204,11 @@ export default function Filters( { data, onStart } ) {
 						? __(
 								'Every matching post gets a new image. The old images stay in the Media Library.',
 								'artificial-image-generator'
-						  )
+							)
 						: __(
 								'Only posts without a featured image. Posts where an author removed a generated image are left out.',
 								'artificial-image-generator'
-						  )
+							)
 				}
 				checked={ args.replace }
 				onChange={ ( value ) => update( 'replace', value ) }
@@ -222,11 +234,11 @@ export default function Filters( { data, onStart } ) {
 										'artificial-image-generator'
 									),
 									preview.count
-							  )
+								)
 							: __(
 									'No posts match these filters.',
 									'artificial-image-generator'
-							  ) }
+								) }
 					</p>
 					{ preview.more && (
 						<p>
@@ -340,6 +352,7 @@ export default function Filters( { data, onStart } ) {
 						) }
 					</Button>
 				) }
+				{ filterActions( { args, preview, busy } ) }
 			</div>
 		</div>
 	);
