@@ -453,3 +453,9 @@ Adds Bulk Generate for existing posts and automatic images for any post type. He
 
 = 1.8.0 =
 Adds free stock photos from Unsplash, Pexels and Pixabay and photo templates. Older templates are converted to the Template Studio format in the background only when they look exactly the same. Removes aimg_generate_preview().
+
+== Source Code ==
+
+The plugin's JavaScript and CSS are compiled. The full, uncompiled source code (React apps, SCSS) and the build tools are public on GitHub: [github.com/wpfresher/artificial-image-generator](https://github.com/wpfresher/artificial-image-generator).
+
+To build it yourself, run `composer install`, `npm install` and `npm run build`; the compiled files go to `assets/`. Bug reports and pull requests are welcome there too.
