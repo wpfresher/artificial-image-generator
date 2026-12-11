@@ -15,8 +15,8 @@ const columns = ( items ) => {
 /**
  * Key handler for the radiogroup element.
  *
- * @param {Function} onActivate Called with the focused radio's index on Enter.
- * @return {Function} onKeyDown handler.
+ * @param {(index: number) => void} onActivate Called with the focused radio's index on Enter.
+ * @return {(event: KeyboardEvent) => void} onKeyDown handler.
  */
 export function radioGridKeyDown( onActivate ) {
 	return ( evt ) => {

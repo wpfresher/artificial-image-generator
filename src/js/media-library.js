@@ -87,8 +87,8 @@ import { AIMGModal, useGenerator } from './components/aimg-modal';
 	/**
 	 * React app: owns the modal state and exposes an `open()` handle so the
 	 * plain DOM button (rendered next to the page title) can trigger it.
-	 * @param {Object}   props
-	 * @param {Function} props.onReady Receives the `open()` handle.
+	 * @param {Object}                     props
+	 * @param {(open: () => void) => void} props.onReady Receives the `open()` handle.
 	 */
 	function MediaLibraryApp( { onReady } ) {
 		const [ successUrl, setSuccessUrl ] = useState( '' );
@@ -149,7 +149,7 @@ import { AIMGModal, useGenerator } from './components/aimg-modal';
 	/**
 	 * Insert the "Generate Image" button next to the page title.
 	 *
-	 * @param {Function} onClick Handler invoked when the button is clicked.
+	 * @param {() => void} onClick Handler invoked when the button is clicked.
 	 */
 	function injectButton( onClick ) {
 		// Avoid double-inserting.

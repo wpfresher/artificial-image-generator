@@ -142,7 +142,7 @@ export function typeLabel( type ) {
 				/* translators: %s: layer type */
 				__( '%s (unavailable)', 'artificial-image-generator' ),
 				type
-		  );
+			);
 }
 
 /**

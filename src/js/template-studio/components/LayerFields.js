@@ -428,7 +428,7 @@ function OverlayFields( { layer, update, data } ) {
 										},
 									],
 								},
-						  }
+							}
 						: { kind }
 				),
 		} ),
@@ -826,7 +826,7 @@ function ShapeFields( { layer, update } ) {
 					min: 1,
 					max: 100,
 					onChange: ( thickness ) => update( { thickness } ),
-			  } )
+				} )
 			: el(
 					Fragment,
 					null,
@@ -866,7 +866,7 @@ function ShapeFields( { layer, update } ) {
 									border: { ...layer.border, color },
 								} ),
 						} )
-			  )
+				)
 	);
 }
 

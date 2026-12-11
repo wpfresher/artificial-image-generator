@@ -295,7 +295,7 @@ function TemplatesPanel( {
 									src: tpl.preview,
 									alt: tpl.title,
 									loading: 'lazy',
-							  } )
+								} )
 							: el(
 									'span',
 									{
@@ -303,7 +303,7 @@ function TemplatesPanel( {
 											'aimg-template-card__placeholder',
 									},
 									AIG_ICON
-							  )
+								)
 					),
 					el(
 						'div',
@@ -318,7 +318,7 @@ function TemplatesPanel( {
 									'span',
 									{ className: 'aimg-template-card__size' },
 									tpl.width + ' × ' + tpl.height
-							  )
+								)
 							: null
 					)
 				);
@@ -444,7 +444,7 @@ function PromptPanel( {
 					: __(
 							'Write a prompt from this post',
 							'artificial-image-generator'
-					  )
+						)
 			),
 
 		el(
@@ -752,7 +752,7 @@ export function AIMGModal( {
 				? __(
 						'Generating image — this can take up to a minute…',
 						'artificial-image-generator'
-				  )
+					)
 				: ''
 		),
 
@@ -847,7 +847,7 @@ export function AIMGModal( {
 										'artificial-image-generator'
 									)
 								)
-						  )
+							)
 						: ( activeTabDef && activeTabDef.confirmLabel ) ||
 								__(
 									'Generate Image',
@@ -968,7 +968,7 @@ export function useGenerator( { onSuccess } ) {
 				? await apiRequest( payload.endpoint, {
 						method: 'POST',
 						data: payload.data,
-				  } )
+					} )
 				: await generateImage( payload );
 
 			if ( ! res?.url ) {

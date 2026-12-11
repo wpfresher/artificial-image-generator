@@ -123,7 +123,7 @@ export default function Filters( { data, onStart } ) {
 										'artificial-image-generator'
 									),
 									method.label
-							  ),
+								),
 						disabled: ! method.runnable,
 					} ) ) }
 					onChange={ ( value ) => update( 'method', value ) }
@@ -143,7 +143,7 @@ export default function Filters( { data, onStart } ) {
 									? __(
 											'Only posts have categories; other post types are left out while one is chosen.',
 											'artificial-image-generator'
-									  )
+										)
 									: undefined
 							}
 							value={ String( args.category ) }
@@ -204,11 +204,11 @@ export default function Filters( { data, onStart } ) {
 						? __(
 								'Every matching post gets a new image. The old images stay in the Media Library.',
 								'artificial-image-generator'
-						  )
+							)
 						: __(
 								'Only posts without a featured image. Posts where an author removed a generated image are left out.',
 								'artificial-image-generator'
-						  )
+							)
 				}
 				checked={ args.replace }
 				onChange={ ( value ) => update( 'replace', value ) }
@@ -234,11 +234,11 @@ export default function Filters( { data, onStart } ) {
 										'artificial-image-generator'
 									),
 									preview.count
-							  )
+								)
 							: __(
 									'No posts match these filters.',
 									'artificial-image-generator'
-							  ) }
+								) }
 					</p>
 					{ preview.more && (
 						<p>

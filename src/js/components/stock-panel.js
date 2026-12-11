@@ -315,7 +315,7 @@ export function StockPanel( {
 											'artificial-image-generator'
 										),
 										photo.photographer
-								  )
+									)
 								: provider.label
 						),
 						photo.imported > 0 &&

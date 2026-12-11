@@ -74,7 +74,7 @@ function KeyField( { id, info, secret, value, onChange } ) {
 						? __(
 								'A key is saved. Leave this empty to keep it.',
 								'artificial-image-generator'
-						  )
+							)
 						: sprintf(
 								/* translators: %s: service name */
 								__(
@@ -82,7 +82,7 @@ function KeyField( { id, info, secret, value, onChange } ) {
 									'artificial-image-generator'
 								),
 								info.service
-						  )
+							)
 				}
 				value={ value || '' }
 				onChange={ onChange }
@@ -545,11 +545,11 @@ export default function SetupApp( { data } ) {
 											'artificial-image-generator'
 										),
 										data.sampleTitle
-								  )
+									)
 								: __(
 										'This design is used when an AI image or stock photo is not available. Nothing is added to your posts until you finish.',
 										'artificial-image-generator'
-								  ) }
+									) }
 						</p>
 					</div>
 				) }

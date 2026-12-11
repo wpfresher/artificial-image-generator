@@ -27,8 +27,7 @@
     },
     "devDependencies": {
         "@babel/runtime": "^8.0.5",
-        "@wordpress/scripts": "^34.2.0",
-        "clean-webpack-plugin": "^4.0.0",
+        "@wordpress/scripts": "^37.3.0",
         "copy-webpack-plugin": "^14.0.0",
         "webpack-remove-empty-scripts": "^1.1.1"
     },
@@ -38,5 +37,11 @@
     ],
     "dependencies": {
         "konva": "^10.7.1"
+    },
+    "overrides": {
+        "markdownlint-cli": {
+            "js-yaml": "^5.6.0"
+        },
+        "smol-toml": "^1.9.1"
     }
 }

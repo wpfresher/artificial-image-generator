@@ -328,11 +328,11 @@ import {
 							? __(
 									'Featured image queued…',
 									'artificial-image-generator'
-							  )
+								)
 							: __(
 									'Generating featured image…',
 									'artificial-image-generator'
-							  )
+								)
 					),
 
 				job.status === 'failed' &&
@@ -377,7 +377,7 @@ import {
 							? __(
 									'Save the post first; the saved title is used.',
 									'artificial-image-generator'
-							  )
+								)
 							: sprintf(
 									/* translators: %s: generation method, e.g. "Image template" */
 									__(
@@ -385,7 +385,7 @@ import {
 										'artificial-image-generator'
 									),
 									settings.methodLabel
-							  )
+								)
 					),
 
 				el(

@@ -153,7 +153,7 @@ function reducer( state = DEFAULT_STATE, action ) {
 								document: state.document,
 								selectedId: state.selectedId,
 							},
-					  ].slice( -HISTORY_LIMIT ),
+						].slice( -HISTORY_LIMIT ),
 				future: [],
 				lastKey: key,
 				lastTime: action.time || 0,
@@ -288,7 +288,7 @@ const selectors = {
 		state.document
 			? state.document.layers.find(
 					( l ) => l.id === state.selectedId
-			  ) || null
+				) || null
 			: null,
 };
 

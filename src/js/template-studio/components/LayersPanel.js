@@ -59,7 +59,7 @@ export default function LayersPanel( { data } ) {
 						} ).catch( () => {} );
 					},
 				},
-		  ]
+			]
 		: [];
 
 	return el(
