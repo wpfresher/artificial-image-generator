@@ -1,4 +1,5 @@
 const { test, expect } = require( '@playwright/test' );
+const fs = require( 'fs' );
 const { rest } = require( './helpers' );
 
 test.describe( 'Template Studio', () => {
@@ -133,11 +134,18 @@ test.describe( 'Template Studio', () => {
 		for ( const name of labels ) {
 			if ( diffs[ name ].diff >= 6 ) {
 				for ( const side of [ 'canvas', 'server' ] ) {
-					await testInfo.attach( `${ name } (${ side })`, {
-						body: Buffer.from(
+					const file = testInfo.outputPath(
+						`${ name }-${ side }.png`
+					);
+					fs.writeFileSync(
+						file,
+						Buffer.from(
 							diffs[ name ][ side ].split( ',' )[ 1 ],
 							'base64'
-						),
+						)
+					);
+					await testInfo.attach( `${ name } (${ side })`, {
+						path: file,
 						contentType: 'image/png',
 					} );
 				}
