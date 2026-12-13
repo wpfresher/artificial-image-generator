@@ -97,3 +97,77 @@ jobs:
 
       - name: Run PHPUnit
         run: vendor/bin/phpunit
+
+  e2e:
+    name: End-to-end (Playwright)
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
+
+    env:
+      AIMG_E2E_URL: http://127.0.0.1:9400
+      AIMG_E2E_USER: admin
+      AIMG_E2E_PASSWORD: password
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          extensions: gd, mysqli
+          tools: composer, wp-cli
+
+      - name: Install Composer packages
+        run: composer install --no-interaction --no-progress --no-dev
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install npm packages
+        run: npm ci
+
+      - name: Build assets
+        run: npx wp-scripts build --webpack-src-dir=src
+
+      # A real site, so GD draws text (WordPress Playground's FreeType does not).
+      - name: Install WordPress and start PHP's server
+        run: |
+          mkdir -p /tmp/wp && cd /tmp/wp
+          wp core download --version=latest
+          wp config create --dbname=wordpress_e2e --dbuser=root --dbpass=root --dbhost=127.0.0.1
+          wp db create
+          wp core install --url="$AIMG_E2E_URL" --title=E2E --admin_user="$AIMG_E2E_USER" --admin_password="$AIMG_E2E_PASSWORD" --admin_email=e2e@example.com --skip-email
+          ln -s "$GITHUB_WORKSPACE" wp-content/plugins/artificial-image-generator
+          wp plugin activate artificial-image-generator
+          PHP_CLI_SERVER_WORKERS=4 nohup php -S 127.0.0.1:9400 -t /tmp/wp > /tmp/php-server.log 2>&1 &
+          timeout 30 bash -c 'until curl -s -o /dev/null "$AIMG_E2E_URL/wp-login.php"; do sleep 1; done'
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run the end-to-end tests
+        run: npm run test:e2e
+
+      - name: Keep traces of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: |
+            tests/e2e/test-results/
+            /tmp/php-server.log
+          retention-days: 7

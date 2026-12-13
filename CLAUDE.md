@@ -33,10 +33,16 @@ composer run makepot   # Regenerate languages/artificial-image-generator.pot
 ```bash
 bin/install-wp-tests.sh <db-name> <db-user> <db-pass> [db-host] [wp-version]   # once; use a dedicated DB, it gets emptied
 composer test                                                                 # PHPUnit (tests/test-*.php)
+npm run test:e2e                                                              # Playwright (tests/e2e), see below
 ```
 
+End-to-end tests start a throwaway WordPress Playground site with the plugin mounted (no Docker;
+`AIMG_E2E_CHANNEL=chrome` uses an installed Chrome). Playground's FreeType draws no text, so the
+canvas/GD parity spec only runs against a real site: CI sets `AIMG_E2E_URL` to WordPress on PHP's built-in
+server. Never point `AIMG_E2E_URL` at a site with real data: the specs create posts, templates and images.
+
 **CI** (`.github/workflows/ci.yml`) runs phpcs, `wp-scripts lint-js src/js`, `wp-scripts lint-style`,
-the asset build and PHPUnit (PHP 7.4 + 8.3) on every PR. `npm run build` also regenerates the `.pot`;
+the asset build, PHPUnit (PHP 7.4, 8.3, 8.4) and the Playwright suite on every PR. `npm run build` also regenerates the `.pot`;
 for asset-only rebuilds during development use `npx wp-scripts build --webpack-src-dir=src`.
 
 ## Architecture
