@@ -194,7 +194,10 @@ Yes. A bulk run never deletes images. When you choose to replace existing featur
 Yes. Under **Settings → Automatic Images → Template rules**, pick a template for a category, a tag, a product category or an author. The first rule a post matches decides; posts that match no rule use their post type's template, then the default template.
 
 = Does it work with the Gutenberg block editor? =
-**Yes.** The block editor integration is the plugin's flagship feature. You'll find the ✨ button on Image and Media & Text block toolbars and a dedicated **AI Featured Image** panel in the document sidebar.
+**Yes.** The block editor integration is the plugin's flagship feature. You'll find a **Generate image** button in the Featured image panel, the ✨ button on Image and Media & Text block toolbars and a dedicated **AI Featured Image** panel in the document sidebar.
+
+= Can AI agents like Claude or ChatGPT use it? =
+Yes. On WordPress 6.9 or later the plugin registers abilities to list templates, render a template and generate a featured image. Connect an agent through the WordPress MCP Adapter; it gets the same permissions as the REST API, so it can only do what the connected user may do.
 
 = Does it work with the Classic Editor, Elementor, Divi, Beaver Builder, or Bricks? =
 The editor buttons are built for Gutenberg, but the same modal is available in **Media → Library → Generate Image**, so you can create template, AI and stock images there and use them in any builder. **Automatic featured image generation works with every editor**, because it runs whenever WordPress saves a post — so Classic Editor, Elementor, Divi, Beaver Builder, Bricks, and any other builder all benefit from auto-generated thumbnails.
