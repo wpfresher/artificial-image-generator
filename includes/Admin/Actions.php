@@ -24,7 +24,7 @@ class Actions {
 	}
 
 	/**
-	 * URL that downloads a template as JSON.
+	 * URL that downloads a template as JSON, not HTML-escaped.
 	 *
 	 * @param int $template_id Template ID.
 	 *
@@ -32,15 +32,13 @@ class Actions {
 	 * @return string
 	 */
 	public static function export_url( $template_id ) {
-		return wp_nonce_url(
-			add_query_arg(
-				array(
-					'action'   => 'aimg_export_template',
-					'template' => (int) $template_id,
-				),
-				admin_url( 'admin-post.php' )
+		return add_query_arg(
+			array(
+				'action'   => 'aimg_export_template',
+				'template' => (int) $template_id,
+				'_wpnonce' => wp_create_nonce( 'aimg_export_template_' . (int) $template_id ),
 			),
-			'aimg_export_template_' . (int) $template_id
+			admin_url( 'admin-post.php' )
 		);
 	}
 

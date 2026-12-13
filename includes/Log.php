@@ -325,7 +325,7 @@ class Log {
 
 		return array(
 			'id'          => (int) $row['id'],
-			'date'        => mysql_to_rfc3339( $row['created'] ),
+			'date'        => gmdate( 'c', (int) strtotime( $row['created'] . ' UTC' ) ),
 			'post'        => $post_id ? array(
 				'id'    => $post_id,
 				'title' => aimg_get_plain_title( $post_id ),

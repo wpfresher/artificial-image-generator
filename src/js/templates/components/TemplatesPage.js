@@ -267,10 +267,15 @@ export default function TemplatesPage() {
 					size="small"
 				>
 					<p>
-						{ __(
-							'Images already made with them stay in the Media Library.',
-							'artificial-image-generator'
-						) }
+						{ 1 === confirm.length
+							? __(
+									'Images already made with it stay in the Media Library.',
+									'artificial-image-generator'
+								)
+							: __(
+									'Images already made with them stay in the Media Library.',
+									'artificial-image-generator'
+								) }
 					</p>
 					<div className="aimg-templates__confirm">
 						<Button

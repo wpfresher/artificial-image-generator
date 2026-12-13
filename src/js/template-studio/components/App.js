@@ -10,6 +10,7 @@ import PreviewData from './PreviewData';
 import useShortcuts from '../shortcuts';
 import StarterGallery from './StarterGallery';
 import TemplateMenu from './TemplateMenu';
+import useAutosave, { clearDraft } from '../autosave';
 
 const { createElement: el, useEffect, useMemo, useState } = wp.element;
 const { Button, Notice, SelectControl, Spinner, TextControl } = wp.components;
@@ -160,7 +161,12 @@ export default function App( { data } ) {
 		setSaving,
 		setNotice,
 		setPreview,
+		setDocument,
+		setTitle,
+		setStatus,
 	} = useDispatch( STORE );
+	const draft = useAutosave( state );
+	const [ draftOpen, setDraftOpen ] = useState( !! draft );
 	const selectedIds = useSelect(
 		( selectFrom ) => selectFrom( STORE ).getSelectedIds(),
 		[]
@@ -200,6 +206,8 @@ export default function App( { data } ) {
 			document: state.document,
 		} )
 			.then( ( template ) => {
+				clearDraft( state.templateId );
+				clearDraft( template.id );
 				load( {
 					templateId: template.id,
 					title: template.title,
@@ -270,6 +278,49 @@ export default function App( { data } ) {
 					onRemove: () => setNotice( null ),
 				},
 				state.notice.text
+			),
+		draft &&
+			draftOpen &&
+			el(
+				Notice,
+				{
+					status: 'warning',
+					isDismissible: false,
+					actions: [
+						{
+							label: __(
+								'Restore',
+								'artificial-image-generator'
+							),
+							variant: 'primary',
+							onClick: () => {
+								setTitle( draft.title );
+								setStatus( draft.status );
+								setDocument( draft.document );
+								setGallery( false );
+								setDraftOpen( false );
+							},
+						},
+						{
+							label: __(
+								'Discard',
+								'artificial-image-generator'
+							),
+							onClick: () => {
+								clearDraft( state.templateId );
+								setDraftOpen( false );
+							},
+						},
+					],
+				},
+				sprintf(
+					/* translators: %s: date and time */
+					__(
+						'This template has unsaved changes from %s. Restore them?',
+						'artificial-image-generator'
+					),
+					new Date( draft.time ).toLocaleString()
+				)
 			),
 		el(
 			'div',
