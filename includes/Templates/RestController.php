@@ -103,6 +103,33 @@ class RestController {
 
 		register_rest_route(
 			$route_namespace,
+			'/templates/library',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'get_library' ),
+				'permission_callback' => array( $this, 'check_manage_permission' ),
+			)
+		);
+
+		register_rest_route(
+			$route_namespace,
+			'/templates/(?P<id>\d+)/default',
+			array(
+				array(
+					'methods'             => \WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'set_default' ),
+					'permission_callback' => array( $this, 'check_settings_permission' ),
+				),
+				array(
+					'methods'             => \WP_REST_Server::DELETABLE,
+					'callback'            => array( $this, 'set_default' ),
+					'permission_callback' => array( $this, 'check_settings_permission' ),
+				),
+			)
+		);
+
+		register_rest_route(
+			$route_namespace,
 			'/templates/(?P<id>\d+)/duplicate',
 			array(
 				'methods'             => \WP_REST_Server::CREATABLE,
@@ -303,6 +330,19 @@ class RestController {
 	}
 
 	/**
+	 * Permission callback for changing the default template, a plugin setting.
+	 *
+	 * @return bool|\WP_Error
+	 */
+	public function check_settings_permission() {
+		if ( current_user_can( 'manage_options' ) ) {
+			return true;
+		}
+
+		return new \WP_Error( 'rest_forbidden', __( 'You do not have permission to change the default template.', 'artificial-image-generator' ), array( 'status' => rest_authorization_required_code() ) );
+	}
+
+	/**
 	 * Permission callback for previews: managing templates, and editing the post used for merge tags.
 	 *
 	 * @param \WP_REST_Request $request Request.
@@ -457,6 +497,61 @@ class RestController {
 	}
 
 	/**
+	 * Every published and draft template for the template list, newest first.
+	 *
+	 * @since 2.0.0
+	 * @return \WP_REST_Response
+	 */
+	public function get_library() {
+		$templates = array_filter(
+			aimg_get_templates(
+				array(
+					'post_status'    => array( 'publish', 'draft' ),
+					'posts_per_page' => -1,
+					'orderby'        => 'date',
+					'order'          => 'DESC',
+				)
+			)
+		);
+
+		return rest_ensure_response(
+			array(
+				'items'         => array_values( array_map( array( $this, 'prepare_card' ), $templates ) ),
+				'canSetDefault' => current_user_can( 'manage_options' ),
+				'defaultId'     => absint( aimg_get_settings( 'default_template_id', 0 ) ),
+			)
+		);
+	}
+
+	/**
+	 * Make a published template the default (POST), or go back to a random one (DELETE).
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 *
+	 * @since 2.0.0
+	 * @return \WP_REST_Response|\WP_Error
+	 */
+	public function set_default( \WP_REST_Request $request ) {
+		$template = $this->find( $request );
+
+		if ( is_wp_error( $template ) ) {
+			return $template;
+		}
+
+		$make_default = 'DELETE' !== $request->get_method();
+
+		if ( $make_default && 'publish' !== $template->post_status ) {
+			return new \WP_Error( 'aimg_template_draft', __( 'Publish the template before making it the default.', 'artificial-image-generator' ), array( 'status' => 400 ) );
+		}
+
+		$settings                        = (array) get_option( 'aimg_settings', array() );
+		$settings['default_template_id'] = $make_default ? (int) $template->ID : 0;
+		update_option( 'aimg_settings', $settings );
+
+		return rest_ensure_response( array( 'defaultId' => $settings['default_template_id'] ) );
+	}
+
+	/**
 	 * Delete a template permanently, with its preview image. Generated images stay.
 	 *
 	 * @param \WP_REST_Request $request Request.
@@ -568,7 +663,28 @@ class RestController {
 	}
 
 	/**
-	 * Response data for a template.
+	 * A template card for the template list.
+	 *
+	 * @param \WP_Post $template Template.
+	 *
+	 * @return array
+	 */
+	private function prepare_card( $template ) {
+		return array(
+			'id'        => (int) $template->ID,
+			'title'     => aimg_plain_text( $template->post_title ),
+			'status'    => $template->post_status,
+			'preview'   => esc_url_raw( (string) get_post_meta( $template->ID, '_aimg_preview_image_url', true ) ),
+			'width'     => (int) get_post_meta( $template->ID, '_aimg_width', true ),
+			'height'    => (int) get_post_meta( $template->ID, '_aimg_height', true ),
+			'modified'  => mysql_to_rfc3339( $template->post_modified_gmt ),
+			'editUrl'   => admin_url( 'admin.php?page=image-generator&edit=' . (int) $template->ID ),
+			'exportUrl' => \ArtificialImageGenerator\Admin\Actions::export_url( $template->ID ),
+		);
+	}
+
+	/**
+	 * A template for the REST API.
 	 *
 	 * @param \WP_Post $template Template.
 	 *
