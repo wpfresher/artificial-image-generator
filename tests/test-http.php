@@ -118,14 +118,28 @@ class Test_AIMG_Http_And_Log extends WP_UnitTestCase {
 		$this->assertSame( 3, $log['total'] );
 		$this->assertSame( 'aimg_test_5', $log['items'][0]['code'] );
 		$this->assertSame( 'error', $log['items'][0]['status'] );
-		$this->assertSame( 1, Log::query( array( 'per_page' => 1 ) )['items'][0]['id'] - Log::query( array( 'per_page' => 1, 'page' => 2 ) )['items'][0]['id'] );
+		$this->assertSame(
+			1,
+			Log::query( array( 'per_page' => 1 ) )['items'][0]['id'] - Log::query(
+				array(
+					'per_page' => 1,
+					'page'     => 2,
+				)
+			)['items'][0]['id']
+		);
 	}
 
 	public function test_generated_images_are_logged() {
 		$post  = self::factory()->post->create();
 		$image = self::factory()->attachment->create_object( 'logged.png', $post, array( 'post_mime_type' => 'image/png' ) );
 
-		ArtificialImageGenerator\Generator::mark_generated( $image, array( 'source' => 'template', 'template_id' => 7 ) );
+		ArtificialImageGenerator\Generator::mark_generated(
+			$image,
+			array(
+				'source'      => 'template',
+				'template_id' => 7,
+			)
+		);
 
 		$item = Log::query()['items'][0];
 		$this->assertSame( 'success', $item['status'] );
