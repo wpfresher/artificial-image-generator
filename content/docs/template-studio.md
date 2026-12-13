@@ -75,6 +75,20 @@ The canvas shows sample text for each tag. Use **Preview with** to check your de
 
 **Exact preview** asks your server to render the image, exactly as your posts will get it.
 
+## Zoom and pan
+
+The bar above the canvas zooms from 10% to 400%. **Fit** sizes the canvas to the window. You can also hold Ctrl (⌘ on a Mac) and scroll. When zoomed in, scroll the canvas area or hold **Space** and drag to move around.
+
+## Several layers at once
+
+Hold **Shift** and click layers on the canvas or in the Layers list to select several, or drag a box on an empty part of the canvas. Ctrl/⌘ + A selects every layer on the canvas. Selected layers move, resize and nudge together.
+
+With layers selected, the bar above the canvas aligns them: left, centers, right, top, middle or bottom. With one layer, it aligns to the canvas. With three or more, **Distribute** spaces them evenly across or down.
+
+## Unsaved changes
+
+The Studio keeps your unsaved changes in this browser while you work. If the tab closes or the browser crashes before you save, the next time you open the template you are asked whether to **Restore** them or **Discard** them. Saving clears the stored copy.
+
 ## Keyboard shortcuts
 
 | Shortcut | Action |
@@ -85,6 +99,11 @@ The canvas shows sample text for each tag. Use **Preview with** to check your de
 | Ctrl/⌘ + D | Duplicate the selected layer |
 | Delete / Backspace | Delete the selected layer |
 | Ctrl/⌘ + ] / Ctrl/⌘ + [ | Move the selected layer up / down |
+| Arrow keys (Shift for 10 px) | Move the selected layers |
+| Ctrl/⌘ + A | Select every layer on the canvas |
+| Ctrl/⌘ + + / − | Zoom in / out |
+| Ctrl/⌘ + 0 / Ctrl/⌘ + 1 | Fit / 100% |
+| Space + drag | Pan |
 | Escape | Deselect |
 
 Shortcuts other than Save don't run while you're typing in a field.

@@ -33,7 +33,7 @@ Yes. Each site has its own templates, settings and API keys.
 ## Automatic featured images
 
 **A post didn't get a featured image.**
-Check in order: ① **Enable Post Thumbnails** (or Page Thumbnails) is ticked under **Settings → Automatic Featured Images**; ② the post had no featured image when it was saved; ③ with **Image template**, at least one template is **Active** (drafts aren't used); ④ with an AI or stock method, the post is **published or scheduled** (AI images aren't made for drafts) and the key works — use **Test Connection** for stock keys; ⑤ the **AI Featured Image** panel in the editor — it shows the progress and any error message.
+First look at **Settings → Log**: it lists every attempt and why one failed. If the post isn't there, nothing tried to make an image; check in order: ① its post type is turned on under **Settings → Automatic Images**; ② the post had no featured image when it was saved; ③ with **Image template**, at least one template is **Active** (drafts aren't used); ④ with an AI or stock method, the post is **published or scheduled** (AI images aren't made for drafts) and the key works — use **Test Connection** for stock keys; ⑤ the **AI Featured Image** panel in the editor — it shows the progress and any error message.
 
 **It worked before, but not on this one post.**
 If someone removed a generated featured image from that post, the plugin respects that and won't add a new one automatically. Use **Generate** in the AI Featured Image panel to create one on demand.
@@ -42,10 +42,10 @@ If someone removed a generated featured image from that post, the plugin respect
 Background jobs start right after the save, with Action Scheduler or WP-Cron as a backup. If your host blocks requests from your site to itself, the backup takes over — on low-traffic sites WP-Cron only runs when someone visits. Hook WP-Cron to a [real system cron](https://developer.wordpress.org/plugins/cron/hooking-wp-cron-into-the-system-task-scheduler/) for punctual jobs, or use **Generate** in the editor panel to make the image straight away.
 
 **How do I add featured images to old posts?**
-Open the post in the block editor and click **Generate** in the AI Featured Image panel, or just update the post — any post saved without a featured image gets one.
+Use **Image Generator → Bulk Generate**: pick the posts, preview and start. For a single post, click **Generate** in the AI Featured Image panel, or just update the post — any post saved without a featured image gets one.
 
 **Can it cover products and custom post types?**
-Automatic generation covers posts and pages. On any post type with featured images — WooCommerce products included — generate on demand from the AI Featured Image panel or the Media Library.
+Yes. Every post type with featured images — WooCommerce products included — can be turned on under **Settings → Automatic Images**, each with its own method and template.
 
 ## Templates
 

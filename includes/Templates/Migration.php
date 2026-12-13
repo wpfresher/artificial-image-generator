@@ -40,7 +40,7 @@ class Migration {
 
 		if ( 'yes' === get_post_meta( $template_id, '_aimg_is_overlay_image', true ) ) {
 			$overlays = json_decode( (string) get_post_meta( $template_id, '_aimg_overlay_images', true ), true );
-			$overlays = is_array( $overlays ) ? $overlays : array();
+			$overlays = is_array( $overlays ) ? array_values( array_filter( array_map( 'absint', $overlays ), array( __CLASS__, 'is_png' ) ) ) : array();
 		}
 
 		$width  = (int) get_post_meta( $template_id, '_aimg_width', true );
@@ -57,7 +57,7 @@ class Migration {
 				'color' => aimg_get_settings( 'default_bg_color', '#008000' ),
 			),
 			array(
-				'attachments' => array_map( 'absint', $overlays ),
+				'attachments' => $overlays,
 				'pick'        => 'random',
 			),
 			self::font_size( $template_id ),
@@ -215,6 +215,25 @@ class Migration {
 				),
 			),
 		);
+	}
+
+	/**
+	 * Whether an attachment is a PNG file: 1.x drew no other overlays.
+	 *
+	 * @param int $attachment_id Attachment ID.
+	 *
+	 * @return bool
+	 */
+	private static function is_png( $attachment_id ) {
+		$file = get_attached_file( $attachment_id );
+
+		if ( ! $file || ! file_exists( $file ) ) {
+			return true;
+		}
+
+		$info = @getimagesize( $file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+
+		return $info && IMAGETYPE_PNG === $info[2];
 	}
 
 	/**

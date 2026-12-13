@@ -19,7 +19,6 @@ class Admin {
 		add_action( 'admin_menu', array( $this, 'add_menu' ) );
 		add_action( 'admin_menu', array( $this, 'add_pro_menu' ), 99 );
 		add_filter( 'plugin_action_links_' . plugin_basename( AIMG_FILE ), array( __CLASS__, 'action_links' ) );
-		add_action( 'load-toplevel_page_image-generator', array( $this, 'handle_list_table_actions' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 		add_action( 'in_admin_header', array( $this, 'render_header' ) );
 		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
@@ -321,36 +320,8 @@ class Admin {
 		} elseif ( $edit ) {
 			include __DIR__ . '/views/edit-img-template.php';
 		} else {
-			$search    = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only search.
-			$templates = array_filter(
-				aimg_get_templates(
-					array(
-						'post_status' => array( 'publish', 'draft' ),
-						's'           => $search,
-						'orderby'     => 'date',
-						'order'       => 'DESC',
-					)
-				)
-			);
 			include __DIR__ . '/views/img-templates.php';
 		}
-	}
-
-	/**
-	 * The bulk action picked in either bulk-actions dropdown.
-	 *
-	 * @since 1.9.0
-	 * @return string
-	 */
-	private static function bulk_action() {
-		foreach ( array( 'action', 'action2' ) as $key ) {
-			$action = isset( $_REQUEST[ $key ] ) ? sanitize_key( wp_unslash( $_REQUEST[ $key ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The nonce is checked before acting.
-			if ( '' !== $action && '-1' !== $action ) {
-				return $action;
-			}
-		}
-
-		return '';
 	}
 
 	/**
@@ -371,49 +342,6 @@ class Admin {
 	 */
 	public static function is_edit_screen() {
 		return filter_input( INPUT_GET, 'edit', FILTER_VALIDATE_INT );
-	}
-
-	/**
-	 * Handle list table actions.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public function handle_list_table_actions() {
-
-		if ( ! current_user_can( 'manage_options' ) ) {
-			artificial_image_generator()->flash_notice( esc_html__( 'You do not have permission to perform this action.', 'artificial-image-generator' ), 'error' );
-			$redirect_url = remove_query_arg( array( 'action', 'action2', 'ids', '_wpnonce', '_wp_http_referer' ) );
-			wp_safe_redirect( $redirect_url );
-			exit;
-		}
-
-		if ( 'delete' === self::bulk_action() ) {
-			check_admin_referer( 'bulk-templates' );
-
-			$ids       = isset( $_GET['ids'] ) ? map_deep( wp_unslash( $_GET['ids'] ), 'intval' ) : array();
-			$ids       = wp_parse_id_list( $ids );
-			$performed = 0;
-
-			foreach ( $ids as $id ) {
-				$template = aimg_get_template( $id );
-				if ( $template && wp_delete_post( $template->ID, true ) ) {
-					++$performed;
-				}
-			}
-
-			if ( ! empty( $performed ) ) {
-				// translators: %s: number of accounts.
-				artificial_image_generator()->flash_notice( sprintf( esc_html__( '%s item(s) deleted successfully.', 'artificial-image-generator' ), number_format_i18n( $performed ) ) );
-			}
-
-			if ( ! headers_sent() ) {
-				// Redirect to avoid resubmission.
-				$redirect_url = remove_query_arg( array( 'action', 'action2', 'ids', '_wpnonce', '_wp_http_referer' ) );
-				wp_safe_redirect( $redirect_url );
-				exit;
-			}
-		}
 	}
 
 	/**
@@ -438,7 +366,37 @@ class Admin {
 		if ( self::is_add_screen() || self::is_edit_screen() ) {
 			wp_enqueue_media();
 			$this->enqueue_studio();
+		} else {
+			self::enqueue_list();
 		}
+	}
+
+	/**
+	 * Enqueue the template list app.
+	 *
+	 * @since 2.0.0
+	 * @return void
+	 */
+	private static function enqueue_list() {
+		if ( ! file_exists( AIMG_ASSETS_PATH . 'js/templates.asset.php' ) ) {
+			return;
+		}
+
+		$asset = include AIMG_ASSETS_PATH . 'js/templates.asset.php';
+
+		wp_enqueue_style( 'aimg-templates', AIMG_ASSETS_URL . 'css/templates.css', array( 'wp-components' ), aimg_asset_version( 'css/templates.css' ) );
+		wp_enqueue_script( 'aimg-templates', AIMG_ASSETS_URL . 'js/templates.js', array_merge( $asset['dependencies'], array( 'wp-element', 'wp-components', 'wp-api-fetch', 'wp-i18n', 'wp-url', 'wp-a11y', 'wp-dom-ready' ) ), aimg_asset_version( 'js/templates.js' ), true );
+		wp_set_script_translations( 'aimg-templates', 'artificial-image-generator', AIMG_PATH . 'languages' );
+		wp_add_inline_script(
+			'aimg-templates',
+			'window.aimgTemplates = ' . wp_json_encode(
+				array(
+					'addUrl' => admin_url( 'admin.php?page=image-generator&add' ),
+					'search' => isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only search.
+				)
+			) . ';',
+			'before'
+		);
 	}
 
 	/**

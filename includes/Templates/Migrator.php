@@ -9,12 +9,13 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 /**
  * Gives every 1.x template a v2 document, in the background.
  *
- * A template is migrated only when its v2 document draws exactly the bytes its 1.x
- * meta draws, for every background color and overlay it can pick. Others are skipped,
- * keep rendering from their 1.x meta, and are listed in Site Health. The 1.x meta is
- * never changed or deleted.
+ * Each document is checked against the bytes the 1.x meta draws, for every background
+ * color and overlay it can pick. Since 2.0.0 there is no 1.x renderer, so a template
+ * that draws differently is migrated too and listed in Site Health for a check. The
+ * 1.x meta is never changed or deleted.
  *
  * @since 1.8.0
+ * @since 2.0.0 Every template is migrated.
  * @package ArtificialImageGenerator
  */
 class Migrator {
@@ -48,6 +49,15 @@ class Migrator {
 	const TIME_LIMIT = 20;
 
 	/**
+	 * The 1.x template meta no longer read (`_aimg_width` / `_aimg_height` are still
+	 * kept in step with the document). Kept after migration so a downgrade still works.
+	 *
+	 * @since 2.0.0
+	 * @var string[]
+	 */
+	const LEGACY_META = array( '_aimg_bg_colors', '_aimg_title_font_size', '_aimg_is_overlay_image', '_aimg_overlay_images', '_aimg_overlay_position' );
+
+	/**
 	 * Migrator constructor.
 	 */
 	public function __construct() {
@@ -59,7 +69,7 @@ class Migrator {
 	/**
 	 * The migration state.
 	 *
-	 * @return array { version, done, migrated, skipped: template ID => error code }
+	 * @return array { version, done, migrated, changed: template ID => error code }
 	 */
 	public static function state() {
 		$state = get_option( self::OPTION, array() );
@@ -70,7 +80,7 @@ class Migrator {
 				'version'  => '',
 				'done'     => false,
 				'migrated' => 0,
-				'skipped'  => array(),
+				'changed'  => array(),
 			)
 		);
 	}
@@ -90,7 +100,6 @@ class Migrator {
 		if ( AIMG_VERSION !== $state['version'] ) {
 			$state['version'] = AIMG_VERSION;
 			$state['done']    = false;
-			$state['skipped'] = array();
 			update_option( self::OPTION, $state );
 		}
 
@@ -106,13 +115,12 @@ class Migrator {
 		$state = self::state();
 		$start = microtime( true );
 
-		foreach ( self::pending( array_keys( $state['skipped'] ) ) as $template_id ) {
-			$result = self::migrate( $template_id );
+		foreach ( self::pending() as $template_id ) {
+			$result = self::migrate( $template_id, true );
 
+			++$state['migrated'];
 			if ( is_wp_error( $result ) ) {
-				$state['skipped'][ $template_id ] = $result->get_error_code();
-			} else {
-				++$state['migrated'];
+				$state['changed'][ $template_id ] = $result->get_error_code();
 			}
 
 			if ( microtime( true ) - $start > self::TIME_LIMIT ) {
@@ -121,7 +129,7 @@ class Migrator {
 		}
 
 		$state['version'] = AIMG_VERSION;
-		$state['done']    = ! self::pending( array_keys( $state['skipped'] ), 1 );
+		$state['done']    = ! self::pending( 1 );
 		update_option( self::OPTION, $state );
 
 		if ( ! $state['done'] ) {
@@ -132,11 +140,13 @@ class Migrator {
 	/**
 	 * Give one template a v2 document when it draws the same as its 1.x meta.
 	 *
-	 * @param int $template_id Template ID.
+	 * @param int  $template_id Template ID.
+	 * @param bool $force       Store the document even when it draws differently.
 	 *
-	 * @return true|\WP_Error
+	 * @since 2.0.0 Added `$force`.
+	 * @return true|\WP_Error The error says why it draws differently; with `$force` the document is stored anyway.
 	 */
-	public static function migrate( $template_id ) {
+	public static function migrate( $template_id, $force = false ) {
 		if ( Repository::has_document( $template_id ) ) {
 			return true;
 		}
@@ -144,13 +154,18 @@ class Migrator {
 		$document = Migration::from_template( $template_id );
 		$verified = self::verify( $template_id, $document );
 
-		if ( is_wp_error( $verified ) ) {
-			return $verified;
+		if ( ! is_wp_error( $verified ) || $force ) {
+			update_post_meta( $template_id, Repository::META, wp_slash( wp_json_encode( $document ) ) );
 		}
 
-		update_post_meta( $template_id, Repository::META, wp_slash( wp_json_encode( $document ) ) );
+		if ( is_wp_error( $verified ) && $force ) {
+			$state = self::state();
 
-		return true;
+			$state['changed'][ (int) $template_id ] = $verified->get_error_code();
+			update_option( self::OPTION, $state );
+		}
+
+		return $verified;
 	}
 
 	/**
@@ -220,6 +235,80 @@ class Migrator {
 	}
 
 	/**
+	 * Take a template off the Site Health list once it is saved in the Template Studio.
+	 *
+	 * @param int $template_id Template ID.
+	 *
+	 * @since 2.0.0
+	 * @return void
+	 */
+	public static function checked( $template_id ) {
+		$state = self::state();
+
+		if ( isset( $state['changed'][ (int) $template_id ] ) ) {
+			unset( $state['changed'][ (int) $template_id ] );
+			update_option( self::OPTION, $state );
+		}
+	}
+
+	/**
+	 * Templates whose 1.x meta can be removed: they have a document and are not
+	 * listed as drawing differently.
+	 *
+	 * @since 2.0.0
+	 * @return int[]
+	 */
+	public static function legacy_templates() {
+		$state = self::state();
+		$ids   = get_posts(
+			array(
+				'post_type'      => 'aimg_template',
+				'post_status'    => 'any',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		);
+
+		return array_values(
+			array_filter(
+				array_map( 'intval', $ids ),
+				function ( $id ) use ( $state ) {
+					if ( isset( $state['changed'][ $id ] ) || ! Repository::has_document( $id ) ) {
+						return false;
+					}
+
+					foreach ( self::LEGACY_META as $key ) {
+						if ( metadata_exists( 'post', $id, $key ) ) {
+							return true;
+						}
+					}
+
+					return false;
+				}
+			)
+		);
+	}
+
+	/**
+	 * Delete the 1.x meta of the templates `legacy_templates()` lists. Afterwards an
+	 * older plugin version can no longer draw them.
+	 *
+	 * @since 2.0.0
+	 * @return int Number of templates cleaned.
+	 */
+	public static function remove_legacy() {
+		$ids = self::legacy_templates();
+
+		foreach ( $ids as $id ) {
+			foreach ( self::LEGACY_META as $key ) {
+				delete_post_meta( $id, $key );
+			}
+		}
+
+		return count( $ids );
+	}
+
+	/**
 	 * Site Health tests.
 	 *
 	 * @param array $tests Tests.
@@ -258,9 +347,12 @@ class Migrator {
 			$result['status']      = 'recommended';
 			$result['label']       = __( 'Image templates are being updated to the Template Studio format', 'artificial-image-generator' );
 			$result['description'] = '<p>' . esc_html__( 'Image Generator is updating older templates in the background. Their images do not change.', 'artificial-image-generator' ) . '</p>';
-		} elseif ( $state['skipped'] ) {
+		} elseif ( $state['changed'] ) {
 			$items = '';
-			foreach ( $state['skipped'] as $template_id => $code ) {
+			foreach ( $state['changed'] as $template_id => $code ) {
+				if ( 'aimg_template' !== get_post_type( $template_id ) ) {
+					continue;
+				}
 				$items .= sprintf(
 					'<li><a href="%1$s">%2$s</a>: %3$s</li>',
 					esc_url( admin_url( 'admin.php?page=image-generator&edit=' . (int) $template_id ) ),
@@ -269,9 +361,13 @@ class Migrator {
 				);
 			}
 
+			if ( '' === $items ) {
+				return $result;
+			}
+
 			$result['status']      = 'recommended';
-			$result['label']       = __( 'Some image templates still use the old format', 'artificial-image-generator' );
-			$result['description'] = '<p>' . esc_html__( 'These templates keep working as before. Open each one in the Template Studio, check it and save it to update it.', 'artificial-image-generator' ) . '</p><ul>' . $items . '</ul>';
+			$result['label']       = __( 'Some updated image templates may look different', 'artificial-image-generator' );
+			$result['description'] = '<p>' . esc_html__( 'These templates were updated to the Template Studio format, but their images may not look exactly as before. Open each one in the Template Studio, check it and save it.', 'artificial-image-generator' ) . '</p><ul>' . $items . '</ul>';
 		}
 
 		return $result;
@@ -298,12 +394,11 @@ class Migrator {
 	/**
 	 * Templates without a v2 document.
 	 *
-	 * @param int[] $exclude Template IDs to leave out.
-	 * @param int   $limit   Most IDs to return.
+	 * @param int $limit Most IDs to return.
 	 *
 	 * @return int[]
 	 */
-	private static function pending( $exclude, $limit = self::BATCH ) {
+	private static function pending( $limit = self::BATCH ) {
 		return array_map(
 			'intval',
 			get_posts(
@@ -314,7 +409,6 @@ class Migrator {
 					'fields'           => 'ids',
 					'orderby'          => 'ID',
 					'order'            => 'ASC',
-					'post__not_in'     => array_map( 'intval', $exclude ),
 					'suppress_filters' => true,
 					'no_found_rows'    => true,
 					'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query

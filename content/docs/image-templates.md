@@ -24,7 +24,7 @@ Each card has these actions below its preview:
 - **Export** — download the design as a JSON file.
 - **Delete** — delete the template and its preview. Images already generated from it stay in your Media Library.
 
-Use **Search templates** to find one by name, or tick several and choose **Bulk actions → Delete**.
+Type in **Search** to filter the list by name as you type. To delete several templates, tick them (or **Select all**) and click **Delete**; you are asked to confirm first.
 
 ## Creating a template
 
@@ -63,7 +63,9 @@ By default, administrators (users with the `manage_options` capability). Develop
 
 ## Templates made before version 1.7.0
 
-Older templates (made with the classic form) are converted to the Studio format automatically in the background — only when the result looks exactly the same. Templates that couldn't be converted keep working exactly as before, open in the Studio as usual, and are listed under **Tools → Site Health**. Their old settings are kept either way.
+Since version 2.0.0 every template draws from its Template Studio design. Older templates (made with the classic form) are converted automatically when you update. Nearly all look exactly the same; any that may look slightly different — for example because of an unusual color value — are listed under **Tools → Site Health** until you open and save them in the Template Studio.
+
+Their old settings are kept, so going back to an earlier version still works. Once you are sure you won't, **Settings → General → Remove version 1 data** deletes them.
 
 ## Related
 

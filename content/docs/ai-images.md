@@ -110,6 +110,9 @@ Only the prompt is sent to the AI service you chose: the text you type, or — f
 
 ## Other AI services
 
+[Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/) adds Stability AI, FLUX (through Replicate) and Ideogram, backup services that take over when one fails, and smart prompts written from the post's content — see [Pro Features](https://beautifulplugins.com/docs/image-generator/pro-features/).
+
+
 Developers can point the plugin at another OpenAI-compatible service with the `aimg_generate_endpoint` and `aimg_generate_request_body` filters, or register a completely different provider with `aimg_providers` — see the [Developer Reference](https://beautifulplugins.com/docs/image-generator/developers/).
 
 ## Related

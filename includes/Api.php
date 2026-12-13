@@ -86,7 +86,7 @@ final class Api {
 	 *     @type string   $format        Output format: png, jpeg or webp.
 	 *     @type bool     $is_default    Whether it is the default template in Settings.
 	 *     @type bool     $remote_layers Whether a visible layer uses a stock or AI image. Such templates do not render here.
-	 *     @type bool     $has_document  Whether it was saved in the Template Studio (v2); 1.x templates only use `{title}`.
+	 *     @type bool     $has_document  Always true since 2.0.0: every template has a v2 document.
 	 *     @type string[] $merge_tags    Tags used by visible text layers and `showIf` conditions, e.g. `title`, `custom_field:price`.
 	 *     @type string[] $layer_types   Types of the visible layers, in drawing order.
 	 *     @type array[]  $text_layers   Visible text layers: `id`, `name`, `content`, `box` (x, y, w, h), `max_lines` (0 = no limit), `font_size` (max), `show_if`.

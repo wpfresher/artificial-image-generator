@@ -10,7 +10,27 @@ Focus Keyword: Image Generator Pro
 
 # Pro Features
 
-[Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/) is an add-on that extends the free plugin (v1.9.3+ required, both plugins active). It runs the free plugin for you, keeps AI costs in check, and adds new building blocks to the [Template Studio](https://beautifulplugins.com/docs/image-generator/template-studio/). Everything in the free plugin stays free.
+[Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/) is an add-on that extends the free plugin (v2.0.0+ required, both plugins active). It runs the free plugin for you, keeps AI costs in check, and adds new building blocks to the [Template Studio](https://beautifulplugins.com/docs/image-generator/template-studio/). Everything in the free plugin stays free.
+
+## More AI services
+
+Pro adds **Stability AI** (Stable Image Core and Ultra, Stable Diffusion 3.5), **FLUX** through Replicate (FLUX.2 Pro, Max and Klein, FLUX 1.1 Pro) and **Ideogram** (4.5 and 4.0, strong at text inside images) to **Settings → AI Service**. Choose one as your AI service and add its API key there, or define `AIMG_STABILITY_KEY`, `AIMG_REPLICATE_KEY` or `AIMG_IDEOGRAM_KEY` in `wp-config.php`. Each service bills you directly.
+
+## Backup services
+
+**If the AI service fails, try** and **If that fails too, try** name up to two other services. When your main service returns an error or stays busy, the next one with a key makes the image instead, and each failure is listed in **Settings → Log**.
+
+## Smart prompts
+
+Turn on **Smart prompts** and, before an AI featured image is made, GPT-6 Luna reads the post and writes a prompt about what it is actually about: one concrete scene, keeping your style preset and negative prompt. It uses your OpenAI key and costs a fraction of a cent per post; the result is kept until the post's title or content changes. The post's title and up to 6,000 characters of its text are sent to OpenAI for this.
+
+## Prompt library and comparing services
+
+The **Prompt library (Pro)** tab of the image window (editor and Media Library) saves prompts by name for everyone on the site, so a house style is one click away. Tick up to four services to get one image from each and pick the best.
+
+## Images for sections
+
+In the block editor, **Images for sections (Pro)** in the post sidebar adds an AI image under every H2 heading that has none yet, from the heading and the start of its section. Each image is one AI request; save the post to keep them.
 
 ## Scheduled bulk runs
 

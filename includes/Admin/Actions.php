@@ -5,9 +5,11 @@ namespace ArtificialImageGenerator\Admin;
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
 /**
- * The admin Actions class.
+ * Template export, a download the template list links to. The other list
+ * actions go through the REST API.
  *
  * @since 1.0.0
+ * @since 2.0.0 Only export.
  * @package ArtificialImageGenerator/Admin
  */
 class Actions {
@@ -18,90 +20,50 @@ class Actions {
 	 * @since 1.0.0
 	 */
 	public function __construct() {
-		add_action( 'admin_post_aimg_template_action', array( __CLASS__, 'template_action' ) );
+		add_action( 'admin_post_aimg_export_template', array( __CLASS__, 'export' ) );
 	}
 
 	/**
-	 * URL of a template action from the templates list.
+	 * URL that downloads a template as JSON, not HTML-escaped.
 	 *
-	 * @param string $action      duplicate, default, undefault, export or delete.
-	 * @param int    $template_id Template ID.
+	 * @param int $template_id Template ID.
 	 *
-	 * @since 1.7.0
+	 * @since 2.0.0
 	 * @return string
 	 */
-	public static function action_url( $action, $template_id ) {
-		return wp_nonce_url(
-			add_query_arg(
-				array(
-					'action'   => 'aimg_template_action',
-					'do'       => $action,
-					'template' => (int) $template_id,
-				),
-				admin_url( 'admin-post.php' )
+	public static function export_url( $template_id ) {
+		return add_query_arg(
+			array(
+				'action'   => 'aimg_export_template',
+				'template' => (int) $template_id,
+				'_wpnonce' => wp_create_nonce( 'aimg_export_template_' . (int) $template_id ),
 			),
-			'aimg_template_' . $action . '_' . (int) $template_id
+			admin_url( 'admin-post.php' )
 		);
 	}
 
 	/**
-	 * Run a template action from the templates list.
+	 * Download a template as JSON.
 	 *
-	 * @since 1.7.0
+	 * @since 2.0.0
 	 * @return void
 	 */
-	public static function template_action() {
-		$action      = isset( $_GET['do'] ) ? sanitize_key( wp_unslash( $_GET['do'] ) ) : '';
+	public static function export() {
 		$template_id = isset( $_GET['template'] ) ? absint( $_GET['template'] ) : 0;
-		$list_url    = admin_url( 'admin.php?page=image-generator' );
 
-		check_admin_referer( 'aimg_template_' . $action . '_' . $template_id );
+		check_admin_referer( 'aimg_export_template_' . $template_id );
 
-		if ( ! current_user_can( 'manage_options' ) || ! aimg_get_template( $template_id ) ) {
-			artificial_image_generator()->flash_notice( __( 'You do not have permission to process this action', 'artificial-image-generator' ), 'error' );
-			wp_safe_redirect( $list_url );
-			exit;
+		if ( ! current_user_can( \ArtificialImageGenerator\Templates\RestController::capability() ) || ! aimg_get_template( $template_id ) ) {
+			wp_die( esc_html__( 'You do not have permission to export this template.', 'artificial-image-generator' ), 403 );
 		}
 
-		switch ( $action ) {
-			case 'duplicate':
-				$copy = \ArtificialImageGenerator\Templates\Repository::duplicate( $template_id );
-				if ( is_wp_error( $copy ) ) {
-					artificial_image_generator()->flash_notice( $copy->get_error_message(), 'error' );
-				} else {
-					artificial_image_generator()->flash_notice( __( 'Template duplicated as a draft.', 'artificial-image-generator' ) );
-				}
-				break;
+		$data = \ArtificialImageGenerator\Templates\Repository::export( $template_id );
+		$name = sanitize_file_name( ( '' !== $data['title'] ? sanitize_title( $data['title'] ) : 'template' ) . '.json' );
 
-			case 'default':
-			case 'undefault':
-				$settings                        = (array) get_option( 'aimg_settings', array() );
-				$settings['default_template_id'] = 'default' === $action ? $template_id : 0;
-				update_option( 'aimg_settings', $settings );
-				artificial_image_generator()->flash_notice(
-					'default' === $action
-						? __( 'Automatic featured images now use this template.', 'artificial-image-generator' )
-						: __( 'Automatic featured images now use a random template.', 'artificial-image-generator' )
-				);
-				break;
-
-			case 'export':
-				$data = \ArtificialImageGenerator\Templates\Repository::export( $template_id );
-				$name = sanitize_file_name( ( '' !== $data['title'] ? sanitize_title( $data['title'] ) : 'template' ) . '.json' );
-
-				nocache_headers();
-				header( 'Content-Type: application/json; charset=utf-8' );
-				header( 'Content-Disposition: attachment; filename="' . $name . '"' );
-				echo wp_json_encode( $data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
-				exit;
-
-			case 'delete':
-				wp_delete_post( $template_id, true );
-				artificial_image_generator()->flash_notice( __( 'Template deleted.', 'artificial-image-generator' ) );
-				break;
-		}
-
-		wp_safe_redirect( $list_url );
+		nocache_headers();
+		header( 'Content-Type: application/json; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="' . $name . '"' );
+		echo wp_json_encode( $data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 		exit;
 	}
 }

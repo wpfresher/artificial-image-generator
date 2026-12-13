@@ -5,7 +5,6 @@
  * @package ArtificialImageGenerator
  */
 
-use ArtificialImageGenerator\Admin\Actions;
 use ArtificialImageGenerator\Rendering\GdRenderer;
 use ArtificialImageGenerator\Templates\Repository;
 use ArtificialImageGenerator\Templates\Starters;
@@ -13,43 +12,8 @@ use ArtificialImageGenerator\Templates\Starters;
 /**
  * @covers \ArtificialImageGenerator\Templates\Starters
  * @covers \ArtificialImageGenerator\Templates\Repository
- * @covers \ArtificialImageGenerator\Admin\Actions
  */
 class Test_Template_Library extends AIMG_TestCase {
-
-	/**
-	 * Run a list action and return where it redirects.
-	 *
-	 * @param string $action      Action.
-	 * @param int    $template_id Template ID.
-	 *
-	 * @return string
-	 */
-	private function run_action( $action, $template_id ) {
-		$_GET     = array(
-			'do'       => $action,
-			'template' => $template_id,
-			'_wpnonce' => wp_create_nonce( 'aimg_template_' . $action . '_' . $template_id ),
-		);
-		$_REQUEST = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The handler verifies it.
-
-		$location = '';
-		$stop     = function ( $url ) use ( &$location ) {
-			$location = $url;
-			throw new Exception( 'redirect' );
-		};
-		add_filter( 'wp_redirect', $stop );
-
-		try {
-			Actions::template_action();
-		} catch ( Exception $e ) {
-			unset( $e );
-		}
-
-		remove_filter( 'wp_redirect', $stop );
-
-		return $location;
-	}
 
 	public function test_every_starter_renders() {
 		$starters = Starters::all();
@@ -81,8 +45,6 @@ class Test_Template_Library extends AIMG_TestCase {
 		$this->assertSame( 'Test template (copy)', get_the_title( $copy ) );
 		$this->assertTrue( Repository::has_document( $copy ) );
 		$this->assertSame( Repository::get_document( $template ), Repository::get_document( $copy ) );
-		$this->assertSame( '#123456', get_post_meta( $copy, '_aimg_bg_colors', true ), '1.x settings are kept for downgrades.' );
-		$this->assertSame( 'top-left', get_post_meta( $copy, '_aimg_overlay_position', true ) );
 		$this->assertNotEmpty( get_post_meta( $copy, '_aimg_preview_image_url', true ) );
 	}
 
@@ -126,28 +88,49 @@ class Test_Template_Library extends AIMG_TestCase {
 		$this->assertSame( 403, $this->rest( 'POST', '/aimg/v1/templates/sanitize', array( 'document' => array() ) )->get_status() );
 	}
 
-	public function test_list_actions() {
+	public function test_library_lists_drafts_and_the_default() {
 		$template = $this->create_template();
+		$draft    = $this->create_template();
+		wp_update_post(
+			array(
+				'ID'          => $draft,
+				'post_status' => 'draft',
+			)
+		);
 
-		$this->assertStringContainsString( 'page=image-generator', $this->run_action( 'default', $template ) );
+		$data = $this->rest( 'GET', '/aimg/v1/templates/library' )->get_data();
+
+		$this->assertEqualsCanonicalizing( array( $template, $draft ), wp_list_pluck( $data['items'], 'id' ) );
+		$this->assertTrue( $data['canSetDefault'] );
+		$this->assertStringContainsString( 'action=aimg_export_template', $data['items'][0]['exportUrl'] );
+	}
+
+	public function test_default_template_is_set_and_cleared() {
+		$template = $this->create_template();
+		$draft    = $this->create_template();
+		wp_update_post(
+			array(
+				'ID'          => $draft,
+				'post_status' => 'draft',
+			)
+		);
+
+		$this->assertSame( 200, $this->rest( 'POST', '/aimg/v1/templates/' . $template . '/default' )->get_status() );
 		$this->assertSame( $template, (int) aimg_get_settings( 'default_template_id' ) );
 
-		$this->run_action( 'undefault', $template );
+		$this->assertSame( 400, $this->rest( 'POST', '/aimg/v1/templates/' . $draft . '/default' )->get_status() );
+
+		$this->rest( 'DELETE', '/aimg/v1/templates/' . $template . '/default' );
 		$this->assertSame( 0, (int) aimg_get_settings( 'default_template_id' ) );
-
-		$this->run_action( 'duplicate', $template );
-		$this->assertCount( 2, aimg_get_templates( array( 'post_status' => 'any' ) ) );
-
-		$this->run_action( 'delete', $template );
-		$this->assertNull( get_post( $template ) );
 	}
 
 	public function test_list_actions_need_permission() {
 		$template = $this->create_template();
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'editor' ) ) );
 
-		$this->run_action( 'delete', $template );
-
+		$this->assertSame( 403, $this->rest( 'GET', '/aimg/v1/templates/library' )->get_status() );
+		$this->assertSame( 403, $this->rest( 'POST', '/aimg/v1/templates/' . $template . '/default' )->get_status() );
+		$this->assertSame( 403, $this->rest( 'DELETE', '/aimg/v1/templates/' . $template )->get_status() );
 		$this->assertNotNull( get_post( $template ) );
 	}
 }

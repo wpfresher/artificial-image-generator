@@ -19,6 +19,8 @@ const DEFAULT_STATE = {
 	status: 'publish',
 	document: null,
 	selectedId: null,
+	// Other selected layers; selectedId is the one the inspector shows.
+	extraIds: [],
 	dirty: false,
 	saving: false,
 	notice: null,
@@ -67,6 +69,18 @@ function change( state, action ) {
 					layers.map( ( layer ) =>
 						layer.id === action.id
 							? { ...layer, ...action.changes }
+							: layer
+					)
+				),
+				selectedId: state.selectedId,
+			};
+		case 'UPDATE_LAYERS':
+			return {
+				document: withLayers(
+					doc,
+					layers.map( ( layer ) =>
+						action.changes[ layer.id ]
+							? { ...layer, ...action.changes[ layer.id ] }
 							: layer
 					)
 				),
@@ -125,7 +139,57 @@ function change( state, action ) {
 const exists = ( document, id ) =>
 	!! id && !! document && document.layers.some( ( l ) => l.id === id );
 
+/**
+ * Keep the extra selection valid: only existing layers, and cleared whenever
+ * the main selection changes by anything but a Shift-click.
+ *
+ * @param {Object} state Previous state.
+ * @param {Object} next  Next state.
+ * @return {Object} Next state.
+ */
+function withSelection( state, next ) {
+	const extraIds =
+		next.selectedId && next.selectedId === state.selectedId
+			? next.extraIds.filter(
+					( id ) =>
+						id !== next.selectedId && exists( next.document, id )
+				)
+			: [];
+
+	return extraIds.length === next.extraIds.length &&
+		extraIds.every( ( id, i ) => id === next.extraIds[ i ] )
+		? next
+		: { ...next, extraIds };
+}
+
 function reducer( state = DEFAULT_STATE, action ) {
+	if ( action.type === 'SELECT_MANY' ) {
+		const ids = action.ids.filter( ( id ) => exists( state.document, id ) );
+		return {
+			...state,
+			selectedId: ids.length ? ids[ ids.length - 1 ] : null,
+			extraIds: ids.slice( 0, -1 ),
+		};
+	}
+
+	if ( action.type === 'SELECT' && action.add && action.id ) {
+		const current = [ ...state.extraIds, state.selectedId ].filter(
+			Boolean
+		);
+		const ids = current.includes( action.id )
+			? current.filter( ( id ) => id !== action.id )
+			: [ ...current, action.id ];
+		return {
+			...state,
+			selectedId: ids.length ? ids[ ids.length - 1 ] : null,
+			extraIds: ids.slice( 0, -1 ),
+		};
+	}
+
+	return withSelection( state, baseReducer( state, action ) );
+}
+
+function baseReducer( state, action ) {
 	const changed = change( state, action );
 
 	if ( changed === null ) {
@@ -270,7 +334,13 @@ const actions = {
 	} ),
 	undo: () => ( { type: 'UNDO' } ),
 	redo: () => ( { type: 'REDO' } ),
-	select: ( id ) => ( { type: 'SELECT', id } ),
+	select: ( id, add = false ) => ( { type: 'SELECT', id, add } ),
+	selectMany: ( ids ) => ( { type: 'SELECT_MANY', ids } ),
+	updateLayers: ( changes ) => ( {
+		type: 'UPDATE_LAYERS',
+		changes,
+		time: now(),
+	} ),
 	setSaving: ( saving ) => ( { type: 'SET_SAVING', saving } ),
 	setFonts: ( fonts ) => ( { type: 'SET_FONTS', fonts } ),
 	setNotice: ( notice ) => ( { type: 'SET_NOTICE', notice } ),
@@ -278,12 +348,28 @@ const actions = {
 	setSample: ( sample ) => ( { type: 'SET_SAMPLE', sample } ),
 };
 
+// The same array while the selection is unchanged, so components don't re-render.
+const selectionCache = { extraIds: null, selectedId: null, ids: [] };
+
 const selectors = {
 	getState: ( state ) => state,
 	getDocument: ( state ) => state.document,
 	getFonts: ( state ) => state.fonts,
 	canUndo: ( state ) => state.history.past.length > 0,
 	canRedo: ( state ) => state.history.future.length > 0,
+	getSelectedIds: ( state ) => {
+		if (
+			selectionCache.extraIds !== state.extraIds ||
+			selectionCache.selectedId !== state.selectedId
+		) {
+			selectionCache.extraIds = state.extraIds;
+			selectionCache.selectedId = state.selectedId;
+			selectionCache.ids = [ ...state.extraIds, state.selectedId ].filter(
+				Boolean
+			);
+		}
+		return selectionCache.ids;
+	},
 	getSelectedLayer: ( state ) =>
 		state.document
 			? state.document.layers.find(

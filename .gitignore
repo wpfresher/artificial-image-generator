@@ -51,3 +51,8 @@ codeception.yml
 # Build related files
 /assets
 /TODO.md
+
+# Playwright
+tests/e2e/test-results/
+playwright-report/
+tests/e2e/.auth.json

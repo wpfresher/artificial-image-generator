@@ -226,7 +226,7 @@ class Gemini implements ProviderInterface {
 	 * @return Result|\WP_Error
 	 */
 	private function request( $endpoint, $request ) {
-		$response = wp_remote_post( $endpoint, $request );
+		$response = \ArtificialImageGenerator\Http::request( 'POST', $endpoint, $request, $this->get_id() );
 
 		if ( is_wp_error( $response ) ) {
 			$message = $response->get_error_message();
@@ -246,7 +246,14 @@ class Gemini implements ProviderInterface {
 				? (string) $decoded['error']['message']
 				: __( 'The image generation API returned an error.', 'artificial-image-generator' );
 
-			return new \WP_Error( 'aimg_api_error', $message, array( 'status' => 429 === $status ? 429 : 502 ) );
+			return new \WP_Error(
+				'aimg_api_error',
+				$message,
+				array(
+					'status'      => 429 === $status ? 429 : 502,
+					'retry_after' => isset( $response['retry_after'] ) ? (int) $response['retry_after'] : 0,
+				)
+			);
 		}
 
 		foreach ( isset( $decoded['steps'] ) && is_array( $decoded['steps'] ) ? $decoded['steps'] : array() as $step ) {

@@ -54,6 +54,9 @@ function aimg_uninstall_site() {
 		return;
 	}
 
+	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}aimg_log" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	delete_option( 'aimg_log_db_version' );
+
 	// Delete every template. Post meta is removed along with the post.
 	$templates = get_posts(
 		array(

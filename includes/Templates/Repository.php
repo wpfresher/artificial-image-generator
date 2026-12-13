@@ -7,8 +7,8 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 /**
  * Reads and writes template documents.
  *
- * A template has a v2 document once it is saved in the Template Studio. Until
- * then its 1.x meta is the source, and stays untouched either way.
+ * Every template has a v2 document. A 1.x template that has none yet gets one
+ * from its 1.x meta the first time it is read; the 1.x meta is never changed.
  *
  * @since 1.7.0
  * @package ArtificialImageGenerator
@@ -34,18 +34,18 @@ class Repository {
 	}
 
 	/**
-	 * A template's document: the stored v2 one, or one built from its 1.x meta.
+	 * A template's document. A 1.x template is migrated first.
 	 *
 	 * @param int $template_id Template ID.
 	 *
 	 * @return array Sanitized document.
 	 */
 	public static function get_document( $template_id ) {
-		if ( self::has_document( $template_id ) ) {
-			return Schema::sanitize( (string) get_post_meta( $template_id, self::META, true ) );
+		if ( ! self::has_document( $template_id ) && 'aimg_template' === get_post_type( $template_id ) ) {
+			Migrator::migrate( $template_id, true );
 		}
 
-		return Migration::from_template( $template_id );
+		return Schema::sanitize( (string) get_post_meta( $template_id, self::META, true ) );
 	}
 
 	/**
@@ -60,6 +60,7 @@ class Repository {
 		$document = Schema::sanitize( $document );
 
 		update_post_meta( $template_id, self::META, wp_slash( wp_json_encode( $document ) ) );
+		Migrator::checked( $template_id );
 
 		// The template list and the editor modal show these sizes.
 		update_post_meta( $template_id, '_aimg_width', $document['canvas']['width'] );
@@ -69,8 +70,7 @@ class Repository {
 	}
 
 	/**
-	 * Copy a template as a draft. The copy always gets a v2 document; a 1.x
-	 * template's settings are copied too, for downgrades.
+	 * Copy a template as a draft.
 	 *
 	 * @param int $template_id Template ID.
 	 *
@@ -95,15 +95,6 @@ class Repository {
 
 		if ( is_wp_error( $copy ) ) {
 			return $copy;
-		}
-
-		if ( ! self::has_document( $template_id ) ) {
-			foreach ( array( '_aimg_bg_colors', '_aimg_width', '_aimg_height', '_aimg_title_font_size', '_aimg_is_overlay_image', '_aimg_overlay_images', '_aimg_overlay_position' ) as $key ) {
-				$value = get_post_meta( $template_id, $key, true );
-				if ( '' !== $value ) {
-					update_post_meta( $copy, $key, wp_slash( $value ) );
-				}
-			}
 		}
 
 		self::save_document( $copy, self::get_document( $template_id ) );

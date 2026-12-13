@@ -258,7 +258,7 @@ class Test_Template_Documents extends AIMG_TestCase {
 		$this->assertLessThanOrEqual( 400, TextLayout::measure( $layout['lines'][1], 30, $this->font ) );
 	}
 
-	public function test_templates_without_a_document_use_their_1_x_meta() {
+	public function test_templates_without_a_document_are_migrated_from_their_1_x_meta() {
 		$template = $this->create_template( array( 'bg_colors' => '#224466, #abcdef' ) );
 
 		$this->assertFalse( Repository::has_document( $template ) );
@@ -268,7 +268,8 @@ class Test_Template_Documents extends AIMG_TestCase {
 		$this->assertSame( array( '#224466', '#abcdef' ), $document['layers'][0]['fill']['colors'] );
 		$this->assertSame( 'background', $document['layers'][1]['color'] );
 		$this->assertSame( '{title}', $document['layers'][2]['content'] );
-		$this->assertFalse( Repository::has_document( $template ), 'Reading never migrates.' );
+		$this->assertTrue( Repository::has_document( $template ), 'Reading migrates.' );
+		$this->assertSame( '#224466, #abcdef', get_post_meta( $template, '_aimg_bg_colors', true ), 'The 1.x meta is kept.' );
 	}
 
 	public function test_a_stored_document_is_rendered_instead_of_the_1_x_meta() {

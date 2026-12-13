@@ -187,4 +187,78 @@ class Test_Providers extends AIMG_TestCase {
 		$this->assertCount( 1, $ids );
 		$this->assertSame( 'fake', get_post_meta( $ids[0], '_aimg_generated_data', true )['provider'] );
 	}
+
+	/**
+	 * A provider mock.
+	 *
+	 * @param string          $id     Provider ID.
+	 * @param array|\WP_Error $result What generate() returns.
+	 *
+	 * @return ProviderInterface
+	 */
+	private function fake_provider( $id, $result ) {
+		$fake = $this->createMock( ProviderInterface::class );
+		$fake->method( 'get_id' )->willReturn( $id );
+		$fake->method( 'get_label' )->willReturn( ucfirst( $id ) );
+		$fake->method( 'get_models' )->willReturn( array( $id . '-1' => 'Model' ) );
+		$fake->method( 'get_default_model' )->willReturn( $id . '-1' );
+		$fake->method( 'is_configured' )->willReturn( true );
+		$fake->method( 'generate' )->willReturn( $result );
+
+		return $fake;
+	}
+
+	public function test_the_next_provider_in_the_chain_is_tried_when_one_fails() {
+		$broken = $this->fake_provider( 'broken', new WP_Error( 'aimg_api_error', 'Down' ) );
+		$backup = $this->fake_provider( 'backup', array( new Result( array( 'data' => base64_decode( self::PNG ) ) ) ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode
+
+		add_filter(
+			'aimg_providers',
+			function ( $providers ) use ( $broken, $backup ) {
+				return $providers + array(
+					'broken' => $broken,
+					'backup' => $backup,
+				);
+			}
+		);
+		add_filter(
+			'aimg_ai_provider_chain',
+			function ( $chain ) use ( $backup ) {
+				$chain[] = $backup;
+				return $chain;
+			}
+		);
+		Registry::reset();
+		$this->set_settings( array( 'ai_provider' => 'broken' ) );
+
+		$ids = ArtificialImageGenerator\Generator::generate_ai( 'a cat' );
+
+		$this->assertCount( 1, $ids );
+		$this->assertSame( 'backup', get_post_meta( $ids[0], '_aimg_generated_data', true )['provider'] );
+
+		$this->assertWPError( ArtificialImageGenerator\Generator::generate_ai( 'a cat', array( 'provider' => 'broken' ) ), 'A chosen provider is used alone.' );
+	}
+
+	public function test_added_providers_get_key_and_model_settings() {
+		$extra = $this->fake_provider( 'extra', array() );
+
+		add_filter(
+			'aimg_providers',
+			function ( $providers ) use ( $extra ) {
+				$providers['extra'] = $extra;
+				return $providers;
+			}
+		);
+		Registry::reset();
+
+		$ids = wp_list_pluck( ArtificialImageGenerator\Admin\Settings::schema()['fields'], 'id' );
+		$this->assertContains( 'extra_key', $ids );
+		$this->assertContains( 'extra_model', $ids );
+
+		ArtificialImageGenerator\Admin\Settings::save( array( 'extra_key' => 'secret-1' ) );
+		ArtificialImageGenerator\Admin\Settings::save( array( 'extra_key' => '' ) );
+
+		$this->assertSame( 'secret-1', aimg_get_settings( 'extra_key' ), 'An empty key field keeps the key.' );
+		$this->assertSame( 'extra-1', aimg_get_settings( 'extra_model' ) );
+	}
 }
