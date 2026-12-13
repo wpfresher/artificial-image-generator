@@ -93,7 +93,7 @@ Templates are stored as the hidden CPT `aimg_template`. A template saved in the 
 v2 document in `_aimg_template_data` (`Templates\Repository`). The Studio is the only editor (the
 classic form was removed in 1.7.1). Since 2.0.0 templates render only from that document: 1.x templates
 are migrated in the background on upgrade and on first read (`Templates\Migrator`), and their 1.x meta is
-kept (never changed or deleted) but only `Migration::from_template()` reads it. The 1.x meta on each
+kept for downgrades (Settings → General can remove it from templates that draw the same, `Migrator::remove_legacy()`) but only `Migration::from_template()` reads it. The 1.x meta on each
 template post: `_aimg_bg_colors` (comma separated list, one picked at random per render),
 `_aimg_width`, `_aimg_height`, `_aimg_title_font_size`, `_aimg_is_overlay_image`,
 `_aimg_overlay_images` (JSON array of attachment IDs), `_aimg_overlay_position`, and

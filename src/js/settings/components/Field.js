@@ -1,4 +1,4 @@
-const { __, sprintf } = wp.i18n;
+const { __, _n, sprintf } = wp.i18n;
 const { createInterpolateElement, useEffect, useRef, useState } = wp.element;
 const apiFetch = wp.apiFetch;
 const {
@@ -9,6 +9,7 @@ const {
 	ComboboxControl,
 	ColorPicker,
 	Dropdown,
+	Modal,
 	SelectControl,
 	TextControl,
 	TextareaControl,
@@ -532,6 +533,95 @@ function TemplateRulesField( { field, value, onChange } ) {
 	);
 }
 
+function LegacyDataField( { field } ) {
+	const [ confirming, setConfirming ] = useState( false );
+	const [ busy, setBusy ] = useState( false );
+	const [ result, setResult ] = useState( null );
+
+	const remove = () => {
+		setBusy( true );
+		apiFetch( { path: '/aimg/v1/settings/legacy-data', method: 'DELETE' } )
+			.then( ( response ) =>
+				setResult(
+					sprintf(
+						/* translators: %d: number of templates */
+						_n(
+							'Removed from %d template.',
+							'Removed from %d templates.',
+							response.removed,
+							'artificial-image-generator'
+						),
+						response.removed
+					)
+				)
+			)
+			.catch( ( error ) => setResult( error.message ) )
+			.finally( () => {
+				setBusy( false );
+				setConfirming( false );
+			} );
+	};
+
+	return (
+		<BaseControl
+			__nextHasNoMarginBottom
+			id="aimg-setting-legacy-data"
+			label={ field.label }
+			help={ result || field.help }
+		>
+			{ ! result && (
+				<div>
+					<Button
+						variant="secondary"
+						isDestructive
+						onClick={ () => setConfirming( true ) }
+					>
+						{ __(
+							'Remove version 1 data',
+							'artificial-image-generator'
+						) }
+					</Button>
+				</div>
+			) }
+			{ confirming && (
+				<Modal
+					title={ __(
+						'Remove version 1 data?',
+						'artificial-image-generator'
+					) }
+					onRequestClose={ () => ! busy && setConfirming( false ) }
+					size="small"
+				>
+					<p>
+						{ __(
+							'Your templates keep working and look the same. Versions of the plugin before 2.0 can no longer draw them. This cannot be undone.',
+							'artificial-image-generator'
+						) }
+					</p>
+					<div className="aimg-settings__modal-actions">
+						<Button
+							variant="tertiary"
+							onClick={ () => setConfirming( false ) }
+							disabled={ busy }
+						>
+							{ __( 'Cancel', 'artificial-image-generator' ) }
+						</Button>
+						<Button
+							variant="primary"
+							isDestructive
+							isBusy={ busy }
+							disabled={ busy }
+							onClick={ remove }
+						>
+							{ __( 'Remove', 'artificial-image-generator' ) }
+						</Button>
+					</div>
+				</Modal>
+			) }
+		</BaseControl>
+	);
+}
+
 export default function Field( props ) {
 	const { field, value, onChange } = props;
 	const common = {
@@ -592,6 +682,8 @@ export default function Field( props ) {
 			return <PostTypesField { ...props } />;
 		case 'template_rules':
 			return <TemplateRulesField { ...props } />;
+		case 'legacy_data':
+			return <LegacyDataField { ...props } />;
 		default:
 			return (
 				<TextControl

@@ -2,6 +2,8 @@
 
 namespace ArtificialImageGenerator\Admin;
 
+use ArtificialImageGenerator\Templates\Migrator;
+
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
 /**
@@ -43,6 +45,26 @@ class SettingsController {
 				),
 			)
 		);
+
+		register_rest_route(
+			$namespace_name,
+			'/settings/legacy-data',
+			array(
+				'methods'             => \WP_REST_Server::DELETABLE,
+				'callback'            => array( $this, 'remove_legacy' ),
+				'permission_callback' => array( $this, 'can_manage' ),
+			)
+		);
+	}
+
+	/**
+	 * Delete the 1.x meta of migrated templates.
+	 *
+	 * @since 2.0.0
+	 * @return \WP_REST_Response
+	 */
+	public function remove_legacy() {
+		return rest_ensure_response( array( 'removed' => Migrator::remove_legacy() ) );
 	}
 
 	/**

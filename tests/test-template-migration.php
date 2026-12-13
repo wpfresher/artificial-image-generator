@@ -5,6 +5,7 @@
  * @package ArtificialImageGenerator
  */
 
+use ArtificialImageGenerator\Generator;
 use ArtificialImageGenerator\Templates\Migration;
 use ArtificialImageGenerator\Templates\Migrator;
 use ArtificialImageGenerator\Templates\Repository;
@@ -236,5 +237,30 @@ class Test_Template_Migration extends AIMG_TestCase {
 
 		$this->assertTrue( Migrator::state()['done'] );
 		$this->assertSame( 'good', Migrator::site_health_test()['status'] );
+	}
+
+	public function test_1_x_data_is_removed_only_from_templates_that_draw_the_same() {
+		$same    = $this->legacy_template();
+		$changed = $this->legacy_template( array( 'bg_colors' => '#aa0000,rgb(1,2,3)' ) );
+		$pending = $this->legacy_template();
+
+		Migrator::migrate( $same );
+		Migrator::migrate( $changed, true );
+
+		$this->assertSame( array( $same ), Migrator::legacy_templates() );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'editor' ) ) );
+		$this->assertSame( 403, rest_do_request( new WP_REST_Request( 'DELETE', '/aimg/v1/settings/legacy-data' ) )->get_status() );
+
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
+		$response = rest_do_request( new WP_REST_Request( 'DELETE', '/aimg/v1/settings/legacy-data' ) );
+
+		$this->assertSame( array( 'removed' => 1 ), $response->get_data() );
+		$this->assertFalse( metadata_exists( 'post', $same, '_aimg_bg_colors' ) );
+		$this->assertSame( '300', get_post_meta( $same, '_aimg_width', true ), 'The canvas size meta stays.' );
+		$this->assertNotFalse( Generator::render( $same, 'Title' ) );
+		$this->assertTrue( metadata_exists( 'post', $changed, '_aimg_bg_colors' ) );
+		$this->assertTrue( metadata_exists( 'post', $pending, '_aimg_bg_colors' ) );
+		$this->assertSame( array(), Migrator::legacy_templates() );
 	}
 }

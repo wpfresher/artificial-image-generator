@@ -8,6 +8,7 @@ use ArtificialImageGenerator\Providers\Gemini;
 use ArtificialImageGenerator\Providers\OpenAI;
 use ArtificialImageGenerator\Providers\Registry as ProviderRegistry;
 use ArtificialImageGenerator\Stock\Registry as StockRegistry;
+use ArtificialImageGenerator\Templates\Migrator;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
@@ -397,6 +398,23 @@ class Settings {
 				),
 			)
 		);
+
+		$legacy = count( Migrator::legacy_templates() );
+
+		if ( $legacy ) {
+			$fields[] = array(
+				'id'    => 'legacy_data',
+				'tab'   => 'general',
+				'type'  => 'legacy_data',
+				'label' => __( 'Data from version 1', 'artificial-image-generator' ),
+				'help'  => sprintf(
+					/* translators: %d: number of templates */
+					_n( '%d template still keeps its version 1 settings, so it works if you go back to an older version of the plugin. Image Generator no longer reads them.', '%d templates still keep their version 1 settings, so they work if you go back to an older version of the plugin. Image Generator no longer reads them.', $legacy, 'artificial-image-generator' ),
+					$legacy
+				),
+				'count' => $legacy,
+			);
+		}
 
 		foreach ( $fields as &$field ) {
 			if ( isset( $field['options'] ) ) {

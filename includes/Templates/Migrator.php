@@ -49,6 +49,15 @@ class Migrator {
 	const TIME_LIMIT = 20;
 
 	/**
+	 * The 1.x template meta no longer read (`_aimg_width` / `_aimg_height` are still
+	 * kept in step with the document). Kept after migration so a downgrade still works.
+	 *
+	 * @since 2.0.0
+	 * @var string[]
+	 */
+	const LEGACY_META = array( '_aimg_bg_colors', '_aimg_title_font_size', '_aimg_is_overlay_image', '_aimg_overlay_images', '_aimg_overlay_position' );
+
+	/**
 	 * Migrator constructor.
 	 */
 	public function __construct() {
@@ -240,6 +249,63 @@ class Migrator {
 			unset( $state['changed'][ (int) $template_id ] );
 			update_option( self::OPTION, $state );
 		}
+	}
+
+	/**
+	 * Templates whose 1.x meta can be removed: they have a document and are not
+	 * listed as drawing differently.
+	 *
+	 * @since 2.0.0
+	 * @return int[]
+	 */
+	public static function legacy_templates() {
+		$state = self::state();
+		$ids   = get_posts(
+			array(
+				'post_type'      => 'aimg_template',
+				'post_status'    => 'any',
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+			)
+		);
+
+		return array_values(
+			array_filter(
+				array_map( 'intval', $ids ),
+				function ( $id ) use ( $state ) {
+					if ( isset( $state['changed'][ $id ] ) || ! Repository::has_document( $id ) ) {
+						return false;
+					}
+
+					foreach ( self::LEGACY_META as $key ) {
+						if ( metadata_exists( 'post', $id, $key ) ) {
+							return true;
+						}
+					}
+
+					return false;
+				}
+			)
+		);
+	}
+
+	/**
+	 * Delete the 1.x meta of the templates `legacy_templates()` lists. Afterwards an
+	 * older plugin version can no longer draw them.
+	 *
+	 * @since 2.0.0
+	 * @return int Number of templates cleaned.
+	 */
+	public static function remove_legacy() {
+		$ids = self::legacy_templates();
+
+		foreach ( $ids as $id ) {
+			foreach ( self::LEGACY_META as $key ) {
+				delete_post_meta( $id, $key );
+			}
+		}
+
+		return count( $ids );
 	}
 
 	/**

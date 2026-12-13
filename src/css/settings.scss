@@ -258,3 +258,10 @@ $aimg-accent: #6d3df5;
 		gap: 12px;
 	}
 }
+
+.aimg-settings__modal-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+}
