@@ -34,7 +34,9 @@ test.describe( 'Template Studio', () => {
 		).toBeVisible();
 	} );
 
-	test( 'the canvas matches the server renderer', async ( { page } ) => {
+	test( 'the canvas matches the server renderer', async ( {
+		page,
+	}, testInfo ) => {
 		test.skip(
 			! process.env.AIMG_E2E_URL,
 			"WordPress Playground's FreeType draws no text; run against a real site."
@@ -85,6 +87,9 @@ test.describe( 'Template Studio', () => {
 							: value
 				);
 				setDocument( pinned );
+				// Let the Studio request the template's fonts, then redraw once they are in.
+				await new Promise( ( resolve ) => setTimeout( resolve, 300 ) );
+				await document.fonts.ready;
 				await new Promise( ( resolve ) => setTimeout( resolve, 1500 ) );
 
 				const doc = store.getDocument();
@@ -114,13 +119,30 @@ test.describe( 'Template Studio', () => {
 						Math.abs( a[ i + 1 ] - b[ i + 1 ] ) +
 						Math.abs( a[ i + 2 ] - b[ i + 2 ] );
 				}
-				result[ name ] = total / ( ( a.length / 4 ) * 3 );
+				result[ name ] = {
+					diff: total / ( ( a.length / 4 ) * 3 ),
+					canvas: document
+						.querySelector( '.aimg-studio__stage canvas' )
+						.toDataURL(),
+					server: preview.image,
+				};
 			}
 			return result;
 		}, labels );
 
 		for ( const name of labels ) {
-			expect( diffs[ name ], name ).toBeLessThan( 6 );
+			if ( diffs[ name ].diff >= 6 ) {
+				for ( const side of [ 'canvas', 'server' ] ) {
+					await testInfo.attach( `${ name } (${ side })`, {
+						body: Buffer.from(
+							diffs[ name ][ side ].split( ',' )[ 1 ],
+							'base64'
+						),
+						contentType: 'image/png',
+					} );
+				}
+			}
+			expect( diffs[ name ].diff, name ).toBeLessThan( 6 );
 		}
 	} );
 } );
