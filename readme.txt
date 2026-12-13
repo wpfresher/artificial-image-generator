@@ -302,6 +302,7 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 * Enhance: Every template now draws from its Template Studio design. Templates from before 1.7 are converted automatically on update; any that may look slightly different are listed in Site Health until you save them in the Template Studio.
 * Fix: Template overlays that are not PNG files are skipped, as 1.x always did.
 * Dev: `Generator::get_overlay_paths()` is deprecated; `aimg_template_render_args` no longer changes rendering. New: `Log`, `Http::request()` (filters `aimg_http_retries`, `aimg_http_skip_wait`, action `aimg_http_retry`), filters `aimg_log_entry` and `aimg_log_keep`, REST `/log`, `/templates/library`, `/templates/{id}/default`, `/settings/legacy-data`.
+* Dev: Providers added with `aimg_providers` get API key (`{id}_key` or `AIMG_{ID}_KEY`) and model settings automatically; filter `aimg_ai_provider_chain` tries further providers when one fails; `Generator::generate_ai()` takes `provider`.
 * Dev: End-to-end tests (Playwright) and a canvas/server parity check run in CI.
 
 = 1.9.3 =

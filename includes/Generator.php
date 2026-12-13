@@ -602,10 +602,12 @@ class Generator {
 	 *     @type int    $n       Number of images. Default 1.
 	 *     @type string $title   Attachment title and alt text. Defaults to the prompt.
 	 *     @type int    $parent  Parent post ID.
-	 *     @type string $source  Provenance source. Default 'prompt'.
+	 *     @type string $source   Provenance source. Default 'prompt'.
+	 *     @type string $provider Provider ID to use alone, without the fallback chain.
 	 * }
 	 *
 	 * @since 1.6.0
+	 * @since 2.0.0 Added `$provider` and the `aimg_ai_provider_chain` filter.
 	 * @return int[]|\WP_Error Attachment IDs.
 	 */
 	public static function generate_ai( $prompt, $args = array() ) {
@@ -621,7 +623,7 @@ class Generator {
 			)
 		);
 
-		$provider = Providers\Registry::get();
+		$provider = Providers\Registry::get( isset( $args['provider'] ) ? (string) $args['provider'] : '' );
 
 		if ( ! $provider ) {
 			$error = new \WP_Error( 'aimg_no_provider', __( 'No AI image provider is available.', 'artificial-image-generator' ), array( 'status' => 500 ) );
@@ -636,19 +638,43 @@ class Generator {
 			return $error;
 		}
 
-		$model = aimg_get_ai_model( $provider );
+		$chain = array( $provider );
 
-		$results = $provider->generate(
-			$prompt,
-			array(
-				'model'   => $model,
-				'size'    => $args['size'],
-				'quality' => $args['quality'],
-				'n'       => (int) $args['n'],
-			)
-		);
+		if ( empty( $args['provider'] ) ) {
+			/**
+			 * Filter the AI providers tried in turn: when one fails, the next is asked.
+			 *
+			 * @param ProviderInterface[] $chain Providers, the configured one first.
+			 * @param array               $args  Generation arguments.
+			 *
+			 * @since 2.0.0
+			 */
+			$chain = array_values(
+				array_filter(
+					(array) apply_filters( 'aimg_ai_provider_chain', $chain, $args ),
+					function ( $item ) {
+						return $item instanceof Providers\ProviderInterface;
+					}
+				)
+			);
+		}
 
-		if ( is_wp_error( $results ) ) {
+		foreach ( $chain as $provider ) {
+			$model   = aimg_get_ai_model( $provider );
+			$results = $provider->generate(
+				$prompt,
+				array(
+					'model'   => $model,
+					'size'    => $args['size'],
+					'quality' => $args['quality'],
+					'n'       => (int) $args['n'],
+				)
+			);
+
+			if ( ! is_wp_error( $results ) ) {
+				break;
+			}
+
 			Log::add_error(
 				$results,
 				array(
@@ -658,7 +684,9 @@ class Generator {
 					'model'    => $model,
 				)
 			);
+		}
 
+		if ( is_wp_error( $results ) ) {
 			return $results;
 		}
 

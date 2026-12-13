@@ -74,7 +74,17 @@ test.describe( 'Template Studio', () => {
 				const starter = window.aimgStudio.starters.find(
 					( item ) => item.label === name
 				);
-				setDocument( starter.document );
+				// A palette picks a color at random; keep its first one.
+				const pinned = JSON.parse(
+					JSON.stringify( starter.document ),
+					( key, value ) =>
+						value &&
+						value.kind === 'palette' &&
+						Array.isArray( value.colors )
+							? { ...value, colors: value.colors.slice( 0, 1 ) }
+							: value
+				);
+				setDocument( pinned );
 				await new Promise( ( resolve ) => setTimeout( resolve, 1500 ) );
 
 				const doc = store.getDocument();

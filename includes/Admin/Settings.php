@@ -6,6 +6,7 @@ use ArtificialImageGenerator\Generator;
 use ArtificialImageGenerator\PromptBuilder;
 use ArtificialImageGenerator\Providers\Gemini;
 use ArtificialImageGenerator\Providers\OpenAI;
+use ArtificialImageGenerator\Providers\ProviderInterface;
 use ArtificialImageGenerator\Providers\Registry as ProviderRegistry;
 use ArtificialImageGenerator\Stock\Registry as StockRegistry;
 use ArtificialImageGenerator\Templates\Migrator;
@@ -316,6 +317,7 @@ class Settings {
 				'help'    => __( 'Nano Banana 3 suits everyday images; Nano Banana Pro draws text and fine detail best. Every Gemini image carries Google\'s invisible SynthID watermark.', 'artificial-image-generator' ),
 				'show_if' => array( 'ai_provider' => array( 'gemini' ) ),
 			),
+			...self::extra_provider_fields(),
 			array(
 				'id'      => 'ai_size',
 				'tab'     => 'ai',
@@ -798,6 +800,52 @@ class Settings {
 	}
 
 	/**
+	 * Key and model fields for providers other plugins add with `aimg_providers`. The key is
+	 * saved as `{id}_key` (or the `AIMG_{ID}_KEY` constant), the model as `{id}_model`.
+	 *
+	 * @since 2.0.0
+	 * @return array[]
+	 */
+	private static function extra_provider_fields() {
+		$fields = array();
+
+		foreach ( self::extra_providers() as $id => $provider ) {
+			$key_url  = method_exists( $provider, 'get_key_url' ) ? (string) $provider->get_key_url() : '';
+			$fields[] = array_merge(
+				self::secret_field(
+					$id . '_key',
+					'ai',
+					/* translators: %s: AI service name */
+					sprintf( __( '%s API key', 'artificial-image-generator' ), $provider->get_label() ),
+					'AIMG_' . strtoupper( $id ) . '_KEY',
+					$key_url,
+					$provider->get_label()
+				),
+				array( 'show_if' => array( 'ai_provider' => array( $id ) ) )
+			);
+			$fields[] = array(
+				'id'      => $id . '_model',
+				'tab'     => 'ai',
+				'type'    => 'select',
+				'label'   => __( 'Image model', 'artificial-image-generator' ),
+				'options' => $provider->get_models(),
+				'show_if' => array( 'ai_provider' => array( $id ) ),
+			);
+		}
+
+		return $fields;
+	}
+
+	/**
+	 * Providers other than the two built in.
+	 *
+	 * @return ProviderInterface[]
+	 */
+	private static function extra_providers() {
+		return array_diff_key( ProviderRegistry::all(), array_flip( array( 'openai', 'gemini' ) ) );
+	}
+
+	/**
 	 * AI services, as ID => label.
 	 *
 	 * @since 1.9.3
@@ -929,7 +977,12 @@ class Settings {
 		$sanitized_settings['ai_prompt_template'] = isset( $settings['ai_prompt_template'] ) ? sanitize_textarea_field( $settings['ai_prompt_template'] ) : '';
 		$sanitized_settings['ai_negative_prompt'] = isset( $settings['ai_negative_prompt'] ) ? sanitize_textarea_field( $settings['ai_negative_prompt'] ) : PromptBuilder::get_default_negative();
 
-		foreach ( array_merge( array( 'gemini' ), array_keys( StockRegistry::all() ) ) as $id ) {
+		foreach ( self::extra_providers() as $id => $extra ) {
+			$model                                = isset( $settings[ $id . '_model' ] ) ? sanitize_text_field( $settings[ $id . '_model' ] ) : '';
+			$sanitized_settings[ $id . '_model' ] = array_key_exists( $model, $extra->get_models() ) ? $model : $extra->get_default_model();
+		}
+
+		foreach ( array_merge( array( 'gemini' ), array_keys( self::extra_providers() ), array_keys( StockRegistry::all() ) ) as $id ) {
 			$key = $id . '_key';
 
 			if ( defined( 'AIMG_' . strtoupper( $key ) ) && constant( 'AIMG_' . strtoupper( $key ) ) ) {
