@@ -196,7 +196,8 @@ class OpenAI implements ProviderInterface {
 		 */
 		$endpoint = apply_filters( 'aimg_generate_endpoint', 'https://api.openai.com/v1/images/generations', $prompt );
 
-		$response = wp_remote_post(
+		$response = \ArtificialImageGenerator\Http::request(
+			'POST',
 			$endpoint,
 			array(
 				/**
@@ -214,7 +215,8 @@ class OpenAI implements ProviderInterface {
 					'Content-Type'  => 'application/json',
 				),
 				'body'    => wp_json_encode( $body ),
-			)
+			),
+			$this->get_id()
 		);
 
 		if ( is_wp_error( $response ) ) {
@@ -245,7 +247,14 @@ class OpenAI implements ProviderInterface {
 				);
 			}
 
-			return new \WP_Error( 'aimg_api_error', $message, array( 'status' => 502 ) );
+			return new \WP_Error(
+				'aimg_api_error',
+				$message,
+				array(
+					'status'      => 429 === $status ? 429 : 502,
+					'retry_after' => isset( $response['retry_after'] ) ? (int) $response['retry_after'] : 0,
+				)
+			);
 		}
 
 		$results = array();

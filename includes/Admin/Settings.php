@@ -52,7 +52,7 @@ class Settings {
 
 		$asset = include AIMG_ASSETS_PATH . 'js/settings.asset.php';
 
-		wp_enqueue_script( 'aimg-settings', AIMG_ASSETS_URL . 'js/settings.js', array_merge( $asset['dependencies'], array( 'wp-element', 'wp-components', 'wp-api-fetch', 'wp-i18n', 'wp-hooks', 'wp-url', 'wp-dom-ready' ) ), $asset['version'], true );
+		wp_enqueue_script( 'aimg-settings', AIMG_ASSETS_URL . 'js/settings.js', array_merge( $asset['dependencies'], array( 'wp-element', 'wp-components', 'wp-api-fetch', 'wp-i18n', 'wp-hooks', 'wp-url', 'wp-date', 'wp-dom-ready' ) ), $asset['version'], true );
 		wp_set_script_translations( 'aimg-settings', 'artificial-image-generator', AIMG_PATH . 'languages' );
 		wp_enqueue_style( 'aimg-settings', AIMG_ASSETS_URL . 'css/settings.css', array( 'wp-components' ), aimg_asset_version( 'css/settings.css' ) );
 		wp_enqueue_style( 'aimg-admin', AIMG_ASSETS_URL . 'css/admin.css', array(), aimg_asset_version( 'css/admin.css' ) );
@@ -168,6 +168,10 @@ class Settings {
 			array(
 				'id'    => 'stock',
 				'title' => __( 'Stock Photos', 'artificial-image-generator' ),
+			),
+			array(
+				'id'    => 'log',
+				'title' => __( 'Log', 'artificial-image-generator' ),
 			),
 		);
 

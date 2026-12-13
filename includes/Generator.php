@@ -353,26 +353,49 @@ class Generator {
 				return self::generate_ai_for_post( $post_id );
 
 			case self::METHOD_TEMPLATE_AI:
-				$result = self::generate_template_for_post( $post_id );
+				$result = self::logged( self::generate_template_for_post( $post_id ), 'template', $post_id );
 
 				return is_wp_error( $result ) ? self::generate_ai_for_post( $post_id ) : $result;
 
 			case self::METHOD_AI_TEMPLATE:
 				$result = self::generate_ai_for_post( $post_id );
 
-				return is_wp_error( $result ) ? self::generate_template_for_post( $post_id ) : $result;
+				return is_wp_error( $result ) ? self::logged( self::generate_template_for_post( $post_id ), 'template', $post_id ) : $result;
 
 			case self::METHOD_STOCK:
-				return self::generate_stock_for_post( $post_id );
+				return self::logged( self::generate_stock_for_post( $post_id ), 'stock', $post_id );
 
 			case self::METHOD_STOCK_TEMPLATE:
-				$result = self::generate_stock_for_post( $post_id );
+				$result = self::logged( self::generate_stock_for_post( $post_id ), 'stock', $post_id );
 
-				return is_wp_error( $result ) ? self::generate_template_for_post( $post_id ) : $result;
+				return is_wp_error( $result ) ? self::logged( self::generate_template_for_post( $post_id ), 'template', $post_id ) : $result;
 
 			default:
-				return self::generate_template_for_post( $post_id );
+				return self::logged( self::generate_template_for_post( $post_id ), 'template', $post_id );
 		}
+	}
+
+	/**
+	 * Log a failed attempt and pass the result on.
+	 *
+	 * @param int|\WP_Error $result  Attachment ID or error.
+	 * @param string        $source  template or stock.
+	 * @param int           $post_id Post ID.
+	 *
+	 * @return int|\WP_Error The result.
+	 */
+	private static function logged( $result, $source, $post_id ) {
+		Log::add_error(
+			$result,
+			array(
+				'post_id'     => $post_id,
+				'source'      => $source,
+				'provider'    => 'stock' === $source ? (string) aimg_get_settings( 'stock_provider', '' ) : '',
+				'template_id' => 'template' === $source ? self::get_template_id_for_post( $post_id ) : 0,
+			)
+		);
+
+		return $result;
 	}
 
 	/**
@@ -530,13 +553,24 @@ class Generator {
 	public static function generate_ai_for_post( $post_id ) {
 		$provider = Providers\Registry::get();
 
+		$context = array(
+			'post_id'  => $post_id,
+			'source'   => 'ai',
+			'provider' => $provider ? $provider->get_id() : '',
+		);
+
 		if ( ! $provider || ! $provider->is_configured() ) {
-			return new \WP_Error( 'aimg_no_api_key', __( 'No API key configured. Please add your API key on the Image Generator settings page.', 'artificial-image-generator' ), array( 'status' => 400 ) );
+			$error = new \WP_Error( 'aimg_no_api_key', __( 'No API key configured. Please add your API key on the Image Generator settings page.', 'artificial-image-generator' ), array( 'status' => 400 ) );
+			Log::add_error( $error, $context );
+
+			return $error;
 		}
 
 		$quota = aimg_consume_ai_quota( (int) get_post_field( 'post_author', $post_id ) );
 
 		if ( is_wp_error( $quota ) ) {
+			Log::add_error( $quota, $context );
+
 			return $quota;
 		}
 
@@ -590,7 +624,16 @@ class Generator {
 		$provider = Providers\Registry::get();
 
 		if ( ! $provider ) {
-			return new \WP_Error( 'aimg_no_provider', __( 'No AI image provider is available.', 'artificial-image-generator' ), array( 'status' => 500 ) );
+			$error = new \WP_Error( 'aimg_no_provider', __( 'No AI image provider is available.', 'artificial-image-generator' ), array( 'status' => 500 ) );
+			Log::add_error(
+				$error,
+				array(
+					'post_id' => (int) $args['parent'],
+					'source'  => 'ai',
+				)
+			);
+
+			return $error;
 		}
 
 		$model = aimg_get_ai_model( $provider );
@@ -606,6 +649,16 @@ class Generator {
 		);
 
 		if ( is_wp_error( $results ) ) {
+			Log::add_error(
+				$results,
+				array(
+					'post_id'  => (int) $args['parent'],
+					'source'   => 'ai',
+					'provider' => $provider->get_id(),
+					'model'    => $model,
+				)
+			);
+
 			return $results;
 		}
 

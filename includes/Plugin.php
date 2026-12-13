@@ -266,6 +266,7 @@ class Plugin {
 		new Queue();
 		new Bulk\Runner();
 		new Templates\Migrator();
+		new Log();
 		new Templates\Installer();
 		new RestAPI();
 		new Abilities();

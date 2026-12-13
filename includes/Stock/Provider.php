@@ -108,12 +108,14 @@ abstract class Provider implements ProviderInterface {
 			}
 		}
 
-		$response = wp_remote_get(
+		$response = \ArtificialImageGenerator\Http::request(
+			'GET',
 			$url,
 			array(
 				'timeout' => 15,
 				'headers' => $headers,
-			)
+			),
+			$this->get_id()
 		);
 
 		if ( is_wp_error( $response ) ) {
@@ -129,8 +131,15 @@ abstract class Provider implements ProviderInterface {
 		}
 
 		if ( 429 === $code ) {
-			/* translators: %s: provider name */
-			return new \WP_Error( 'aimg_stock_rate_limited', sprintf( __( '%s has had too many requests from this site. Please try again later.', 'artificial-image-generator' ), $this->get_label() ), array( 'status' => 429 ) );
+			return new \WP_Error(
+				'aimg_stock_rate_limited',
+				/* translators: %s: provider name */
+				sprintf( __( '%s has had too many requests from this site. Please try again later.', 'artificial-image-generator' ), $this->get_label() ),
+				array(
+					'status'      => 429,
+					'retry_after' => isset( $response['retry_after'] ) ? (int) $response['retry_after'] : 0,
+				)
+			);
 		}
 
 		if ( 404 === $code ) {

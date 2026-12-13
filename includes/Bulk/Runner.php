@@ -423,9 +423,11 @@ class Runner {
 				break;
 			}
 
-			if ( is_wp_error( $result ) && 'aimg_rate_limited' === $result->get_error_code() && 'running' === $run['status'] ) {
+			if ( self::is_rate_limited( $result ) && 'running' === $run['status'] ) {
+				$data = (array) $result->get_error_data();
+
 				array_unshift( $run['queue'], $post_id );
-				$run['wait_until'] = time() + self::RATE_LIMIT_WAIT;
+				$run['wait_until'] = time() + max( self::RATE_LIMIT_WAIT, isset( $data['retry_after'] ) ? (int) $data['retry_after'] : 0 );
 				$run['message']    = $result->get_error_message();
 				self::save( $run );
 				break;
@@ -481,6 +483,23 @@ class Runner {
 		}
 
 		self::schedule( max( 0, $run['wait_until'] - time() ) );
+	}
+
+	/**
+	 * Whether a post failed because a limit was reached: the AI hourly limit or a busy service.
+	 *
+	 * @param mixed $result Result of process().
+	 *
+	 * @return bool
+	 */
+	private static function is_rate_limited( $result ) {
+		if ( ! is_wp_error( $result ) ) {
+			return false;
+		}
+
+		$data = (array) $result->get_error_data();
+
+		return 'aimg_rate_limited' === $result->get_error_code() || ( isset( $data['status'] ) && 429 === (int) $data['status'] );
 	}
 
 	/**
