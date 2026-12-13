@@ -91,7 +91,12 @@ class Test_Template_Library extends AIMG_TestCase {
 	public function test_library_lists_drafts_and_the_default() {
 		$template = $this->create_template();
 		$draft    = $this->create_template();
-		wp_update_post( array( 'ID' => $draft, 'post_status' => 'draft' ) );
+		wp_update_post(
+			array(
+				'ID'          => $draft,
+				'post_status' => 'draft',
+			)
+		);
 
 		$data = $this->rest( 'GET', '/aimg/v1/templates/library' )->get_data();
 
@@ -103,7 +108,12 @@ class Test_Template_Library extends AIMG_TestCase {
 	public function test_default_template_is_set_and_cleared() {
 		$template = $this->create_template();
 		$draft    = $this->create_template();
-		wp_update_post( array( 'ID' => $draft, 'post_status' => 'draft' ) );
+		wp_update_post(
+			array(
+				'ID'          => $draft,
+				'post_status' => 'draft',
+			)
+		);
 
 		$this->assertSame( 200, $this->rest( 'POST', '/aimg/v1/templates/' . $template . '/default' )->get_status() );
 		$this->assertSame( $template, (int) aimg_get_settings( 'default_template_id' ) );
