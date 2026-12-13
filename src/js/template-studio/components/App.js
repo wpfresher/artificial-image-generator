@@ -151,8 +151,20 @@ function PreviewPanel() {
 
 export default function App( { data } ) {
 	const state = useSelect( ( select ) => select( STORE ).getState(), [] );
-	const { load, select, updateLayer, setSaving, setNotice, setPreview } =
-		useDispatch( STORE );
+	const {
+		load,
+		select,
+		selectMany,
+		updateLayer,
+		updateLayers,
+		setSaving,
+		setNotice,
+		setPreview,
+	} = useDispatch( STORE );
+	const selectedIds = useSelect(
+		( selectFrom ) => selectFrom( STORE ).getSelectedIds(),
+		[]
+	);
 
 	const [ gallery, setGallery ] = useState(
 		() => ! state.templateId && ( data.starters || [] ).length > 0
@@ -281,8 +293,11 @@ export default function App( { data } ) {
 					el( StudioCanvas, {
 						doc: state.document,
 						selectedId: state.selectedId,
+						selectedIds,
 						onSelect: select,
+						onSelectMany: selectMany,
 						onChangeLayer: updateLayer,
+						onChangeLayers: updateLayers,
 						data,
 						tags,
 						images,
@@ -292,7 +307,7 @@ export default function App( { data } ) {
 						'p',
 						{ className: 'description' },
 						__(
-							'The canvas closely matches the final image. Use Exact preview to see it rendered by your server.',
+							'The canvas closely matches the final image. Use Exact preview to see it rendered by your server. Shift + click or drag a box to select several layers; Space + drag pans, Ctrl + wheel zooms.',
 							'artificial-image-generator'
 						)
 					)

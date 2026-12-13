@@ -11,11 +11,11 @@ const { __ } = wp.i18n;
 const apiFetch = wp.apiFetch;
 
 export default function LayersPanel( { data } ) {
-	const { layers, selectedId, canvas } = useSelect( ( select ) => {
+	const { layers, selectedIds, canvas } = useSelect( ( select ) => {
 		const state = select( STORE ).getState();
 		return {
 			layers: state.document.layers,
-			selectedId: state.selectedId,
+			selectedIds: select( STORE ).getSelectedIds(),
 			canvas: state.document.canvas,
 		};
 	}, [] );
@@ -88,9 +88,13 @@ export default function LayersPanel( { data } ) {
 			),
 		el(
 			'ul',
-			{ className: 'aimg-studio__layer-list', role: 'listbox' },
+			{
+				className: 'aimg-studio__layer-list',
+				role: 'listbox',
+				'aria-multiselectable': true,
+			},
 			[ ...layers ].reverse().map( ( layer, index ) => {
-				const isSelected = layer.id === selectedId;
+				const isSelected = selectedIds.includes( layer.id );
 				return el(
 					'li',
 					{
@@ -106,7 +110,8 @@ export default function LayersPanel( { data } ) {
 						Button,
 						{
 							className: 'aimg-studio__layer-name',
-							onClick: () => select( layer.id ),
+							onClick: ( event ) =>
+								select( layer.id, event.shiftKey ),
 						},
 						el(
 							'span',

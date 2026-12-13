@@ -144,10 +144,53 @@ html:has(#aimg-template-studio) {
 	}
 }
 
+.aimg-studio__canvasbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin: 0 0 12px;
+	padding: 4px 8px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+
+	.components-select-control {
+		min-width: 120px;
+	}
+}
+
+.aimg-studio__zoom,
+.aimg-studio__arrange {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+
+.aimg-studio__arrange-sep {
+	width: 1px;
+	height: 20px;
+	margin: 0 4px;
+	background: #dcdcde;
+}
+
 .aimg-studio__stage {
 	display: flex;
-	justify-content: center;
+	justify-content: safe center;
+	align-items: flex-start;
 	width: 100%;
+	max-height: calc(100vh - 300px);
+	min-height: 200px;
+	overflow: auto;
+
+	&.is-panning {
+		cursor: grab;
+
+		.konvajs-content {
+			pointer-events: none;
+		}
+	}
 
 	.konvajs-content {
 		box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
