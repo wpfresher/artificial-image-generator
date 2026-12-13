@@ -104,6 +104,33 @@ class Test_Renderer_Parity extends AIMG_TestCase {
 	}
 
 	/**
+	 * A template's render arguments read from its 1.x meta, as 1.x did.
+	 *
+	 * @param int    $template Template ID.
+	 * @param string $title    Title.
+	 *
+	 * @return array
+	 */
+	private function legacy_args( $template, $title ) {
+		$paths = array();
+		foreach ( (array) json_decode( (string) get_post_meta( $template, '_aimg_overlay_images', true ) ) as $id ) {
+			$path = get_attached_file( (int) $id );
+			if ( 'yes' === get_post_meta( $template, '_aimg_is_overlay_image', true ) && $path && file_exists( $path ) ) {
+				$paths[] = $path;
+			}
+		}
+
+		return array(
+			'template_id' => $template,
+			'title'       => $title,
+			'colors'      => array_filter( array_map( 'trim', explode( ',', (string) get_post_meta( $template, '_aimg_bg_colors', true ) ) ) ),
+			'width'       => (int) get_post_meta( $template, '_aimg_width', true ),
+			'height'      => (int) get_post_meta( $template, '_aimg_height', true ),
+			'overlays'    => count( $paths ) > 1 ? array( $paths[ array_rand( $paths ) ] ) : $paths,
+		);
+	}
+
+	/**
 	 * Render with both renderers and return the two PNGs' contents.
 	 *
 	 * @param array $args Render arguments.
@@ -309,9 +336,19 @@ class Test_Renderer_Parity extends AIMG_TestCase {
 			)
 		);
 
-		$args = ArtificialImageGenerator\Generator::get_render_args( $template, 'Through the generator' );
+		$title = 'Through the generator';
 
-		$this->assert_parity( $args, 'Generator::get_render_args()' );
+		foreach ( array( 31, 32 ) as $seed ) {
+			mt_srand( $seed ); // phpcs:ignore WordPress.WP.AlternativeFunctions.rand_seeding_mt_srand
+			$legacy        = aimg_legacy_generate_thumbnail( $this->legacy_args( $template, $title ) );
+			$this->files[] = $legacy;
+
+			mt_srand( $seed ); // phpcs:ignore WordPress.WP.AlternativeFunctions.rand_seeding_mt_srand
+			$new           = ArtificialImageGenerator\Generator::render( $template, $title );
+			$this->files[] = $new;
+
+			$this->assertTrue( file_get_contents( $legacy ) === file_get_contents( $new ), 'Seed ' . $seed ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		}
 	}
 
 	public function test_migrated_document_matches_1_x() {
@@ -338,7 +375,7 @@ class Test_Renderer_Parity extends AIMG_TestCase {
 
 		foreach ( array( 11, 12, 13 ) as $seed ) {
 			mt_srand( $seed ); // phpcs:ignore WordPress.WP.AlternativeFunctions.rand_seeding_mt_srand
-			$legacy        = aimg_legacy_generate_thumbnail( ArtificialImageGenerator\Generator::get_render_args( $template, $title ) );
+			$legacy        = aimg_legacy_generate_thumbnail( $this->legacy_args( $template, $title ) );
 			$this->files[] = $legacy;
 
 			mt_srand( $seed ); // phpcs:ignore WordPress.WP.AlternativeFunctions.rand_seeding_mt_srand
@@ -359,7 +396,7 @@ class Test_Renderer_Parity extends AIMG_TestCase {
 			)
 		);
 		$title    = 'Opened and saved in the Studio';
-		$args     = ArtificialImageGenerator\Generator::get_render_args( $template, $title );
+		$args     = $this->legacy_args( $template, $title );
 
 		$copy = Repository::duplicate( $template );
 		$this->rest( 'PUT', '/aimg/v1/templates/' . $template, array( 'document' => Repository::get_document( $template ) ) );

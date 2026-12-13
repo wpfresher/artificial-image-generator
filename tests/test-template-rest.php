@@ -141,13 +141,13 @@ class Test_Template_Rest extends AIMG_TestCase {
 		$this->assertArrayNotHasKey( '_files', $data['document']['layers'][0] );
 	}
 
-	public function test_1_x_templates_are_read_without_being_migrated() {
+	public function test_1_x_templates_are_migrated_when_read() {
 		$template = $this->create_template();
 		$data     = $this->rest( 'GET', '/aimg/v1/templates/' . $template )->get_data();
 
-		$this->assertFalse( $data['hasDocument'] );
+		$this->assertTrue( $data['hasDocument'] );
 		$this->assertSame( 'background', $data['document']['layers'][0]['type'] );
-		$this->assertFalse( Repository::has_document( $template ) );
+		$this->assertTrue( Repository::has_document( $template ) );
 	}
 
 	public function test_only_template_managers_get_in() {

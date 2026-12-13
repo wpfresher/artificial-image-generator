@@ -123,7 +123,56 @@ class Test_Template_Migration extends AIMG_TestCase {
 		$this->assertSame( '#123456', Repository::get_document( $template )['canvas']['background'] );
 	}
 
-	public function test_templates_that_would_change_are_skipped() {
+	public function test_jpeg_overlays_are_dropped_as_1_x_did() {
+		$jpeg = $this->legacy_template(
+			array(
+				'is_overlay_image' => 'yes',
+				'overlay_images'   => wp_json_encode( array( $this->overlay( 'jpeg' ) ) ),
+			)
+		);
+
+		$this->assertTrue( Migrator::migrate( $jpeg ) );
+		$this->assertNotContains( 'image', wp_list_pluck( Repository::get_document( $jpeg )['layers'], 'type' ) );
+	}
+
+	public function test_templates_that_would_change_are_only_stored_when_forced() {
+		$colors = $this->legacy_template( array( 'bg_colors' => '#aa0000,rgb(1,2,3)' ) );
+
+		$this->assertSame( 'aimg_invalid_colors', Migrator::migrate( $colors )->get_error_code() );
+		$this->assertFalse( Repository::has_document( $colors ) );
+
+		$this->assertSame( 'aimg_invalid_colors', Migrator::migrate( $colors, true )->get_error_code() );
+		$this->assertTrue( Repository::has_document( $colors ) );
+		$this->assertSame( array( $colors => 'aimg_invalid_colors' ), Migrator::state()['changed'] );
+
+		Repository::save_document( $colors, Repository::get_document( $colors ) );
+		$this->assertSame( array(), Migrator::state()['changed'], 'Saving in the Studio clears the warning.' );
+	}
+
+	public function test_upgrade_from_1_6_and_1_8_leaves_no_template_on_the_1_x_path() {
+		$from_1_6 = $this->legacy_template( array( 'bg_colors' => 'nope' ) );
+		$from_1_8 = $this->legacy_template();
+		update_option(
+			Migrator::OPTION,
+			array(
+				'version'  => '1.8.0',
+				'done'     => true,
+				'migrated' => 0,
+				'skipped'  => array( $from_1_6 => 'aimg_invalid_colors' ),
+			)
+		);
+
+		Migrator::maybe_schedule();
+		Migrator::run();
+		Migrator::run();
+
+		$this->assertTrue( Repository::has_document( $from_1_6 ) );
+		$this->assertTrue( Repository::has_document( $from_1_8 ) );
+		$this->assertTrue( Migrator::state()['done'] );
+		$this->assertNotFalse( ArtificialImageGenerator\Generator::render( $from_1_8, 'Still drawn' ) );
+	}
+
+	public function test_templates_that_would_change_are_skipped_by_default() {
 		$jpeg   = $this->legacy_template(
 			array(
 				'is_overlay_image' => 'yes',
@@ -132,9 +181,8 @@ class Test_Template_Migration extends AIMG_TestCase {
 		);
 		$colors = $this->legacy_template( array( 'bg_colors' => '#aa0000,rgb(1,2,3)' ) );
 
-		$this->assertSame( 'aimg_render_mismatch', Migrator::migrate( $jpeg )->get_error_code(), '1.x skipped JPEG overlays.' );
+		$this->assertTrue( Migrator::migrate( $jpeg ) );
 		$this->assertSame( 'aimg_invalid_colors', Migrator::migrate( $colors )->get_error_code() );
-		$this->assertFalse( Repository::has_document( $jpeg ) );
 		$this->assertFalse( Repository::has_document( $colors ) );
 	}
 
@@ -147,7 +195,7 @@ class Test_Template_Migration extends AIMG_TestCase {
 		remove_filter( 'aimg_template_render_args', '__return_empty_array' );
 	}
 
-	public function test_run_migrates_in_batches_and_reports_skipped_templates() {
+	public function test_run_migrates_in_batches_and_reports_changed_templates() {
 		$ids = array();
 		for ( $i = 0; $i < Migrator::BATCH + 2; $i++ ) {
 			$ids[] = $this->legacy_template();
@@ -166,8 +214,9 @@ class Test_Template_Migration extends AIMG_TestCase {
 
 		$this->assertTrue( $state['done'] );
 		$this->assertSame( AIMG_VERSION, $state['version'] );
-		$this->assertSame( count( $ids ), $state['migrated'] );
-		$this->assertSame( array( $skipped => 'aimg_invalid_colors' ), $state['skipped'] );
+		$this->assertSame( count( $ids ) + 1, $state['migrated'] );
+		$this->assertSame( array( $skipped => 'aimg_invalid_colors' ), $state['changed'] );
+		$this->assertTrue( Repository::has_document( $skipped ) );
 		$this->assertFalse( wp_next_scheduled( Migrator::HOOK ), 'Nothing is scheduled once done.' );
 
 		foreach ( $ids as $id ) {

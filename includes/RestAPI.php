@@ -545,9 +545,8 @@ class RestAPI {
 	 */
 	protected function generate_from_template( $template_id, $title = '', $post_id = 0 ) {
 		$template = aimg_get_template( $template_id );
-		$args     = Generator::get_render_args( $template_id, $title );
 
-		if ( ! $args || ! $template ) {
+		if ( ! $template || 'publish' !== $template->post_status ) {
 			return new \WP_Error(
 				'aimg_invalid_template',
 				__( 'Invalid template ID.', 'artificial-image-generator' ),
@@ -555,17 +554,12 @@ class RestAPI {
 			);
 		}
 
-		if ( Templates\Repository::has_document( $template_id ) ) {
-			$render_title = '' !== trim( $title ) ? $title : aimg_get_plain_title( $template_id );
-			$image_path   = Rendering\Hybrid::fetching(
-				function () use ( $template_id, $render_title, $post_id ) {
-					return Generator::render( $template_id, $render_title, $post_id );
-				}
-			);
-		} else {
-			$render_title = $args['title'];
-			$image_path   = aimg_generate_thumbnail( $args );
-		}
+		$render_title = '' !== trim( $title ) ? $title : aimg_get_plain_title( $template_id );
+		$image_path   = Rendering\Hybrid::fetching(
+			function () use ( $template_id, $render_title, $post_id ) {
+				return Generator::render( $template_id, $render_title, $post_id );
+			}
+		);
 
 		if ( ! $image_path || ! file_exists( $image_path ) ) {
 			return new \WP_Error(

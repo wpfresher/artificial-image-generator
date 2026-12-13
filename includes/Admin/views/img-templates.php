@@ -12,7 +12,6 @@
 
 use ArtificialImageGenerator\Admin\Actions;
 use ArtificialImageGenerator\Admin\Admin;
-use ArtificialImageGenerator\Templates\Repository;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
@@ -89,9 +88,6 @@ $aimg_default = absint( aimg_get_settings( 'default_template_id', 0 ) );
 								<?php endif; ?>
 								<?php if ( $aimg_is_def ) : ?>
 									<span class="aimg-badge is-default"><?php esc_html_e( 'Default', 'artificial-image-generator' ); ?></span>
-								<?php endif; ?>
-								<?php if ( Repository::has_document( $aimg_id ) ) : ?>
-									<span class="aimg-badge"><?php esc_html_e( 'Studio', 'artificial-image-generator' ); ?></span>
 								<?php endif; ?>
 								<?php if ( $aimg_width && $aimg_height ) : ?>
 									<span><?php echo esc_html( $aimg_width . ' × ' . $aimg_height ); ?></span>
