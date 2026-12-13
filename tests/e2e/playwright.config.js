@@ -15,6 +15,7 @@ const external = process.env.AIMG_E2E_URL;
 
 module.exports = defineConfig( {
 	testDir: './specs',
+	outputDir: './test-results',
 	timeout: 90_000,
 	workers: 1,
 	retries: process.env.CI ? 1 : 0,
