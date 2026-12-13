@@ -4,19 +4,20 @@ Slug: settings
 Parent: Image Generator Documentation (https://beautifulplugins.com/docs/image-generator/)
 Permalink: https://beautifulplugins.com/docs/image-generator/settings/
 SEO Title: Image Generator Settings Explained — Featured Images, AI & Stock Photos
-Meta Description: Every Image Generator setting explained — default colors, automatic featured images, the AI service (OpenAI or Gemini key, model, shape, quality, limits) and stock photo libraries.
+Meta Description: Every Image Generator setting explained — default colors, automatic featured images, the AI service (OpenAI or Gemini key, model, shape, quality, limits), stock photo libraries and the generation log.
 Focus Keyword: Image Generator settings
 -->
 
 # Settings
 
-All settings live under **Image Generator → Settings**, in four sections. Click **Save Changes** at the bottom to save them.
+All settings live under **Image Generator → Settings**, in five tabs. Click **Save settings** at the bottom to save them. The **Log** tab has nothing to save.
 
 ## General Settings
 
 - **Default Background Color** — the background color new templates start with. Existing templates keep the colors they were saved with; change those in the Template Studio.
 - **Default Text Color** — the title color new templates start with.
 - **Remove Data on Uninstall** — delete your templates and settings when the plugin is deleted. Off by default, so a reinstall keeps everything. Images already in the Media Library are never removed.
+- **Data from version 1** — shown only when converted templates still keep their version 1 settings. Those settings let the templates work if you go back to a version before 2.0; nothing else reads them. **Remove version 1 data** deletes them after you confirm. Your templates keep working and look the same, but older versions of the plugin can no longer draw them. Templates that Site Health lists as possibly looking different keep theirs until you save them in the Template Studio.
 
 ## Automatic Featured Images
 
@@ -56,6 +57,14 @@ Search free photos from Unsplash, Pexels and Pixabay in the editor and the Media
 - **Photo Orientation** — Landscape (default), Portrait or Square, for automatic stock images.
 - **Import Size** — Regular (about 1080–1900 px wide), Large (up to 2400 px wide, default) or Original (largest file).
 - **Credit** — add the photographer credit to the image caption. The credit is always saved with the image, even when this is off.
+
+## Log
+
+The **Log** tab lists the last 500 attempts to make an image — automatic, Bulk Generate, the editor buttons and AI agents — newest first. Each row shows when it happened, the post, the source (template, AI or stock photo), the service and model, and the result: a thumbnail of the image that was made, or the reason it failed (for example a missing API key, the hourly AI limit or an error from the service).
+
+Use **Show** to list only failed or only successful attempts. **Clear log** empties it; images are not touched.
+
+When an AI service or stock library is busy (it answers "too many requests" or has a temporary error), the plugin waits and tries again up to two more times before it logs a failure. Bulk Generate pauses and continues by itself when a service keeps saying it is busy.
 
 ## Keeping keys out of the database
 

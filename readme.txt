@@ -4,7 +4,7 @@ Tags: featured image, auto featured image, ai image generator, thumbnail, stock 
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.3
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -187,6 +187,9 @@ By default, it's stored in the `aimg_settings` option in the WordPress database.
 = Will this plugin generate featured images for existing posts? =
 Yes. Go to **Image Generator → Bulk Generate**, choose which posts (post type, status, category, date range) and the method, preview the list, and start. By default only posts without a featured image are included. Single posts can still get one from the **AI Featured Image** panel in the block editor.
 
+= A post didn't get an image. How do I find out why? =
+Open **Image Generator → Settings → Log**. It lists the last 500 attempts — automatic, bulk, from the editor or by an AI agent — with the reason for each failure, such as a missing API key, the hourly AI limit or an error from the service. Busy services are retried automatically before anything is logged as failed.
+
 = Can I undo a bulk run? =
 Yes. A bulk run never deletes images. When you choose to replace existing featured images, the old ones stay in the Media Library, so you can set them back on any post. You can also pause or cancel a run at any time.
 
@@ -289,6 +292,18 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 16. Settings — stock photo API keys with Test Connection, and the library, orientation, size and credit options.
 
 == Changelog ==
+= 2.0.0 =
+* New: **Generation log** under **Settings → Log**: every attempt to make an image (automatic, bulk, editor, AI agents) with its post, source, service and the reason when it failed. Keeps the last 500.
+* New: Requests to OpenAI, Gemini and the stock libraries are retried when the service is busy (429 and 5xx), waiting as long as the service asks. Bulk Generate pauses on rate limits instead of failing posts.
+* New: **Template Studio**: zoom (10–400%, fit), pan with Space + drag, select several layers (Shift + click, drag a box, Ctrl/⌘ + A) to move, resize and nudge them together, align and distribute.
+* New: The Template Studio keeps unsaved changes in your browser and offers to restore them after a closed tab or a crash.
+* New: The template list is a faster app: search as you type, duplicate, set the default template, export and delete without page reloads.
+* New: Settings → General can remove the version 1 data of converted templates, once you no longer need to go back to an older version.
+* Enhance: Every template now draws from its Template Studio design. Templates from before 1.7 are converted automatically on update; any that may look slightly different are listed in Site Health until you save them in the Template Studio.
+* Fix: Template overlays that are not PNG files are skipped, as 1.x always did.
+* Dev: `Generator::get_overlay_paths()` is deprecated; `aimg_template_render_args` no longer changes rendering. New: `Log`, `Http::request()` (filters `aimg_http_retries`, `aimg_http_skip_wait`, action `aimg_http_retry`), filters `aimg_log_entry` and `aimg_log_keep`, REST `/log`, `/templates/library`, `/templates/{id}/default`, `/settings/legacy-data`.
+* Dev: End-to-end tests (Playwright) and a canvas/server parity check run in CI.
+
 = 1.9.3 =
 * New: **Google Gemini** as a second AI service, free: choose OpenAI or Gemini under **Settings → AI Service** or in the setup screen, with the Nano Banana 3, Nano Banana 2.1, Nano Banana 2 Lite and Nano Banana Pro models. Key in the settings or the `AIMG_GEMINI_KEY` constant.
 * New: **Generate image** button in WordPress's own Featured image panel.
@@ -450,6 +465,9 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+Every template now draws from its Template Studio design; templates from before 1.7 are converted on update. If Site Health lists templates that may look different, open and save them in the Template Studio. Adds a generation log, automatic retries and multi-select in the Template Studio.
 
 = 1.9.1 =
 Adds Bulk Generate for existing posts and automatic images for any post type. Heads-up: 2.0.0 stops reading templates in the pre-1.7 format. Templates are converted automatically since 1.8.0; if Site Health lists any that were not, open and save them in the Template Studio before updating to 2.0.0.
