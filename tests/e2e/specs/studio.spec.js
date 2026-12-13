@@ -60,7 +60,7 @@ test.describe( 'Template Studio', () => {
 		];
 		const diffs = await page.evaluate( async ( names ) => {
 			const store = window.wp.data.select( 'aimg/template-studio' );
-			const { setDocument } = window.wp.data.dispatch(
+			const { setDocument, setSample } = window.wp.data.dispatch(
 				'aimg/template-studio'
 			);
 			const pixels = ( source, width, height ) => {
@@ -88,6 +88,14 @@ test.describe( 'Template Studio', () => {
 							: value
 				);
 				setDocument( pinned );
+				// One word: where GD breaks a line near the box edge depends on its FreeType version.
+				setSample( {
+					key: 'parity',
+					tags: {
+						...window.aimgStudio.sampleTags,
+						title: 'Tomatoes',
+					},
+				} );
 				// Let the Studio request the template's fonts, then redraw once they are in.
 				await new Promise( ( resolve ) => setTimeout( resolve, 300 ) );
 				await document.fonts.ready;
@@ -97,7 +105,7 @@ test.describe( 'Template Studio', () => {
 				const preview = await window.wp.apiFetch( {
 					path: '/aimg/v1/templates/preview',
 					method: 'POST',
-					data: { document: doc },
+					data: { document: doc, title: 'Tomatoes' },
 				} );
 				const image = new window.Image();
 				image.src = preview.image;
