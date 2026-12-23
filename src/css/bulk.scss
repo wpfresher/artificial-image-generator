@@ -191,3 +191,36 @@ $aimg-accent: #6d3df5;
 	}
 }
 
+
+.aimg-bulk__alt {
+	margin-top: 24px;
+
+	.aimg-bulk__alt-title {
+		margin: 0 0 8px;
+		font-size: 16px;
+	}
+
+	.aimg-bulk__alt-actions {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.aimg-bulk__alt-list {
+		max-height: 420px;
+		overflow: auto;
+
+		li {
+			align-items: center;
+			justify-content: flex-start;
+		}
+
+		img {
+			flex: none;
+			width: 48px;
+			height: 48px;
+			object-fit: cover;
+			border-radius: 4px;
+		}
+	}
+}

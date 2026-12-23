@@ -3,6 +3,7 @@
 namespace ArtificialImageGenerator\Stock;
 
 use ArtificialImageGenerator\Generator;
+use ArtificialImageGenerator\Naming;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
@@ -100,9 +101,11 @@ class Importer {
 
 		$provider->track_download( $photo );
 
-		$alt  = '' !== $photo->description ? $photo->description : aimg_plain_text( $args['query'] );
-		$slug = sanitize_title( mb_substr( '' !== $alt ? $alt : $provider->get_label(), 0, 60 ) );
-		$post = array();
+		$alt   = '' !== $photo->description ? $photo->description : aimg_plain_text( $args['query'] );
+		$slug  = sanitize_title( mb_substr( '' !== $alt ? $alt : $provider->get_label(), 0, 60 ) );
+		$name  = Naming::filename( '' !== $alt ? $alt : $provider->get_label(), absint( $args['post_id'] ) );
+		$title = Naming::title( $alt, absint( $args['post_id'] ) );
+		$post  = array();
 
 		if ( 'yes' === aimg_get_settings( 'stock_attribution', 'yes' ) ) {
 			$post['post_excerpt'] = $provider->get_attribution( $photo );
@@ -110,11 +113,11 @@ class Importer {
 
 		$id = media_handle_sideload(
 			array(
-				'name'     => ( '' !== $slug ? $slug : 'photo' ) . '-' . $provider_id . '-' . sanitize_file_name( $photo->id ) . '.' . $checked,
+				'name'     => ( '' !== $name ? $name : ( '' !== $slug ? $slug : 'photo' ) . '-' . $provider_id . '-' . sanitize_file_name( $photo->id ) ) . '.' . $checked,
 				'tmp_name' => $tmp,
 			),
 			absint( $args['post_id'] ),
-			'' !== $alt ? $alt : null,
+			'' !== $title ? $title : null,
 			$post
 		);
 

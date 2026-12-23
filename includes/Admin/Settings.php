@@ -8,8 +8,10 @@ use ArtificialImageGenerator\Providers\Gemini;
 use ArtificialImageGenerator\Providers\OpenAI;
 use ArtificialImageGenerator\Providers\ProviderInterface;
 use ArtificialImageGenerator\Providers\Registry as ProviderRegistry;
+use ArtificialImageGenerator\Rendering\Hybrid;
 use ArtificialImageGenerator\Stock\Registry as StockRegistry;
 use ArtificialImageGenerator\Templates\Migrator;
+use ArtificialImageGenerator\Templates\Repository;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
@@ -170,6 +172,10 @@ class Settings {
 			array(
 				'id'    => 'stock',
 				'title' => __( 'Stock Photos', 'artificial-image-generator' ),
+			),
+			array(
+				'id'    => 'seo',
+				'title' => __( 'Image SEO', 'artificial-image-generator' ),
 			),
 			array(
 				'id'    => 'log',
@@ -401,6 +407,7 @@ class Settings {
 			)
 		);
 
+		$fields = array_merge( $fields, self::seo_fields( $templates ) );
 		$legacy = count( Migrator::legacy_templates() );
 
 		if ( $legacy ) {
@@ -472,6 +479,8 @@ class Settings {
 			'stock_orientation'   => 'landscape',
 			'stock_size'          => 'large',
 			'stock_attribution'   => 'yes',
+			'archive_template'    => 0,
+			'social_template'     => 0,
 		);
 		$values   = array_merge( $defaults, $saved );
 
@@ -503,6 +512,79 @@ class Settings {
 		}
 
 		return $values;
+	}
+
+	/**
+	 * Fields of the Image SEO tab.
+	 *
+	 * @param array $templates Published templates as ID => title; 0 is the random one.
+	 *
+	 * @return array[]
+	 */
+	private static function seo_fields( $templates ) {
+		$local = array();
+
+		// Stock and AI layers cost a request per image, so those templates are not offered here.
+		foreach ( array_slice( $templates, 1, null, true ) as $id => $title ) {
+			if ( ! Hybrid::document_is_remote( Repository::get_document( $id ) ) ) {
+				$local[ $id ] = $title;
+			}
+		}
+
+		$fields = array(
+			array(
+				'id'          => 'image_filename_pattern',
+				'tab'         => 'seo',
+				'type'        => 'text',
+				'label'       => __( 'File name pattern', 'artificial-image-generator' ),
+				'placeholder' => '{title}-{site_name}',
+				'help'        => __( 'For new images only. Tags: {title} {category} {tags} {author} {site_name} {custom_field:key}. Leave empty to keep the standard names.', 'artificial-image-generator' ),
+			),
+			array(
+				'id'          => 'image_title_pattern',
+				'tab'         => 'seo',
+				'type'        => 'text',
+				'label'       => __( 'Image title pattern', 'artificial-image-generator' ),
+				'placeholder' => '{title} | {site_name}',
+				'help'        => __( 'Title of new images in the Media Library. The same tags work. Leave empty to use the post title or the photo description.', 'artificial-image-generator' ),
+			),
+			array(
+				'id'    => 'social_images',
+				'tab'   => 'seo',
+				'type'  => 'toggle',
+				'label' => __( 'Create a social sharing image for every post', 'artificial-image-generator' ),
+				'help'  => __( 'A 1200 × 630 image drawn from a template and used as og:image and twitter:image, through Yoast SEO, Rank Math, All in One SEO or SEOPress when one is active. An image you chose in the SEO plugin is kept. Older posts get theirs after their next visit.', 'artificial-image-generator' ),
+			),
+			array(
+				'id'      => 'social_template',
+				'tab'     => 'seo',
+				'type'    => 'select',
+				'label'   => __( 'Social image template', 'artificial-image-generator' ),
+				'options' => array( 0 => __( 'Choose a template', 'artificial-image-generator' ) ) + $local,
+				'help'    => __( 'No social images are made until you choose one. Templates of another shape are fitted into 1200 × 630. Templates with stock photo or AI layers are not listed.', 'artificial-image-generator' ),
+				'show_if' => array( 'social_images' => array( true ) ),
+			),
+			array(
+				'id'      => 'archive_template',
+				'tab'     => 'seo',
+				'type'    => 'select',
+				'label'   => __( 'Archive image template', 'artificial-image-generator' ),
+				'options' => array( 0 => __( 'Default template', 'artificial-image-generator' ) ) + $local,
+				'help'    => __( 'For category, tag and author images, which you generate from the Categories, Tags and Users screens.', 'artificial-image-generator' ),
+			),
+		);
+
+		if ( class_exists( 'WooCommerce' ) ) {
+			$fields[] = array(
+				'id'    => 'woo_category_images',
+				'tab'   => 'seo',
+				'type'  => 'toggle',
+				'label' => __( 'Show a category image for products without an image', 'artificial-image-generator' ),
+				'help'  => __( 'Replaces the grey WooCommerce placeholder in your shop with an image of the product\'s category, drawn from the archive template. The product itself is not changed.', 'artificial-image-generator' ),
+			);
+		}
+
+		return $fields;
 	}
 
 	/**
@@ -997,6 +1079,19 @@ class Settings {
 			} elseif ( '' === $sanitized_settings[ $key ] && ( ! empty( $settings[ $key . '_form' ] ) || ! isset( $settings[ $key ] ) ) ) {
 				$sanitized_settings[ $key ] = (string) aimg_get_settings( $key, '' );
 			}
+		}
+
+		foreach ( array( 'image_filename_pattern', 'image_title_pattern' ) as $key ) {
+			$sanitized_settings[ $key ] = isset( $settings[ $key ] ) ? sanitize_text_field( $settings[ $key ] ) : '';
+		}
+
+		foreach ( array( 'social_images', 'woo_category_images' ) as $key ) {
+			$sanitized_settings[ $key ] = aimg_sanitize_checkbox( isset( $settings[ $key ] ) ? $settings[ $key ] : '' );
+		}
+
+		foreach ( array( 'social_template', 'archive_template' ) as $key ) {
+			$template_id                = isset( $settings[ $key ] ) ? absint( $settings[ $key ] ) : 0;
+			$sanitized_settings[ $key ] = $template_id && aimg_get_template( $template_id ) ? $template_id : 0;
 		}
 
 		$stock_choices = array(

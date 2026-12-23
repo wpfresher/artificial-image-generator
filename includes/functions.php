@@ -502,6 +502,52 @@ function aimg_uploads_path( $path ) {
 }
 
 /**
+ * Image of a term's archive.
+ *
+ * @param int $term_id Term ID.
+ *
+ * @since 2.1.0
+ * @return int Attachment ID, or 0.
+ */
+function aimg_get_term_image_id( $term_id ) {
+	return \ArtificialImageGenerator\Archives::term_image_id( $term_id );
+}
+
+/**
+ * Image of an author's archive.
+ *
+ * @param int $user_id User ID.
+ *
+ * @since 2.1.0
+ * @return int Attachment ID, or 0.
+ */
+function aimg_get_author_image_id( $user_id ) {
+	return \ArtificialImageGenerator\Archives::author_image_id( $user_id );
+}
+
+/**
+ * Image of the term or author archive being viewed.
+ *
+ * @since 2.1.0
+ * @return int Attachment ID, or 0.
+ */
+function aimg_get_archive_image_id() {
+	return \ArtificialImageGenerator\Archives::current_image_id();
+}
+
+/**
+ * Social sharing image of a post.
+ *
+ * @param int $post_id Post ID.
+ *
+ * @since 2.1.0
+ * @return array|false `url`, `width` and `height`, or false when there is none yet.
+ */
+function aimg_get_social_image( $post_id ) {
+	return \ArtificialImageGenerator\Social::get( $post_id );
+}
+
+/**
  * Delete a file inside the uploads directory given its URL.
  *
  * Used to clear the previous template preview when a new one is rendered, so

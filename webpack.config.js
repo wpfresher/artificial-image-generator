@@ -21,6 +21,7 @@ module.exports = [
             'css/bulk': './src/css/bulk.scss',
             'js/setup': './src/js/setup/index.js',
             'css/setup': './src/css/setup.scss',
+            'js/alt-text': './src/js/alt-text.js',
             'js/notices': './src/js/notices.js',
             'js/templates': './src/js/templates/index.js',
             'css/templates': './src/css/templates.scss',

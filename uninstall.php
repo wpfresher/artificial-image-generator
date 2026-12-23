@@ -29,7 +29,7 @@ function aimg_uninstall_site() {
 	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_aimg\_flash\_notices\_%' OR option_name LIKE '\_transient\_timeout\_aimg\_flash\_notices\_%' OR option_name LIKE '\_transient\_aimg\_ai\_usage\_%' OR option_name LIKE '\_transient\_timeout\_aimg\_ai\_usage\_%' OR option_name LIKE '\_transient\_aimg\_kick\_%' OR option_name LIKE '\_transient\_timeout\_aimg\_kick\_%' OR option_name LIKE '\_transient\_aimg\_previews\_%' OR option_name LIKE '\_transient\_timeout\_aimg\_previews\_%' OR option_name LIKE '\_transient\_aimg\_stock\_%' OR option_name LIKE '\_transient\_timeout\_aimg\_stock\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
 	// Pending background jobs would otherwise fire with no handler.
-	foreach ( array( 'aimg_generate_featured_image', 'aimg_migrate_templates', 'aimg_bulk_batch' ) as $aimg_hook ) {
+	foreach ( array( 'aimg_generate_featured_image', 'aimg_migrate_templates', 'aimg_bulk_batch', 'aimg_make_social_image', 'aimg_product_category_image' ) as $aimg_hook ) {
 		wp_unschedule_hook( $aimg_hook );
 		if ( function_exists( 'as_unschedule_all_actions' ) ) {
 			as_unschedule_all_actions( $aimg_hook );
@@ -93,6 +93,18 @@ function aimg_uninstall_site() {
 			wp_delete_file( $path );
 		}
 	}
+
+	// Social images are not attachments; nothing else uses them.
+	$social_folder = trailingslashit( $upload_dir['basedir'] ) . 'aimg-social';
+	if ( empty( $upload_dir['error'] ) && is_dir( $social_folder ) ) {
+		foreach ( (array) glob( $social_folder . '/*.jpg' ) as $social_file ) {
+			wp_delete_file( $social_file );
+		}
+		@rmdir( $social_folder ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Stays when something else is in it.
+	}
+	delete_post_meta_by_key( '_aimg_social_image' );
+	delete_metadata( 'term', 0, '_aimg_archive_image', '', true );
+	delete_metadata( 'user', 0, '_aimg_archive_image', '', true );
 
 	delete_option( 'aimg_uploaded_fonts' );
 	delete_option( 'aimg_settings' );
