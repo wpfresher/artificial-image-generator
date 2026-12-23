@@ -366,11 +366,20 @@ class Settings {
 		$stock = array_merge( array_intersect_key( array_flip( array( 'pixabay', 'pexels', 'unsplash' ) ), $stock ), $stock );
 
 		foreach ( $stock as $provider ) {
+			$key_mode = StockRegistry::key_mode( $provider );
+
+			if ( 'none' === $key_mode ) {
+				continue;
+			}
+
 			$fields[] = self::secret_field(
 				$provider->get_id() . '_key',
 				'stock',
-				/* translators: %s: provider name, e.g. Unsplash */
-				sprintf( __( '%s API key', 'artificial-image-generator' ), $provider->get_label() ),
+				sprintf(
+					/* translators: %s: provider name, e.g. Unsplash */
+					'optional' === $key_mode ? __( '%s API key (optional)', 'artificial-image-generator' ) : __( '%s API key', 'artificial-image-generator' ),
+					$provider->get_label()
+				),
 				'AIMG_' . strtoupper( $provider->get_id() ) . '_KEY',
 				$provider->get_signup_url(),
 				$provider->get_label(),

@@ -10,7 +10,7 @@
   Meta Description: Image Generator Pro adds scheduled bulk runs, regeneration on title change, a monthly AI spend cap, usage reports, rating, badge and progress layers, WooCommerce tags and premium designs.
   Focus Keyword: Image Generator Pro
 
-  Every fact here comes from Image Generator Pro 1.1.0 (P-001 to P-019 in the roadmap). Publish with v1.1.0,
+  Every fact here comes from Image Generator Pro 1.3.0. Publish with v1.3.0,
   and remove any feature that did not ship.
 -->
 
@@ -55,6 +55,15 @@ The free plugin makes featured images from templates, AI and stock photos, and f
 | `library` | Prompt library | Save prompts by name and reuse them on any post; compare one image from up to four services side by side. |
 | `images` | Images for sections | One click adds an AI image under every H2 heading in the block editor. |
 
+### Stock photos
+
+| Icon | Feature | Description |
+|---|---|---|
+| `globe` | Two more libraries | Openverse and Wikimedia Commons next to Unsplash, Pexels and Pixabay, usable without an API key. |
+| `search` | One search, all libraries | See photos from every library together, in the editor and for automatic images. |
+| `scale` | License control | Public domain photos only, or CC BY too, with the required credit added for you. |
+| `brain` | Smart photo keywords | GPT-6 Luna reads the post and searches for what it is about, not just the words in its title. |
+
 ### Cost control
 
 | Icon | Feature | Description |
@@ -70,6 +79,7 @@ The free plugin makes featured images from templates, AI and stock photos, and f
 | `star` | Rating layer | Star or dot ratings, up to 10, with the value typed in or read from a tag such as `{rating}`, so every product or review shows its own score. |
 | `gauge` | Progress bar layer | Progress for courses, series and challenges, filled from tags such as `{custom_field:part}`. |
 | `badge-percent` | Badge layer | Circle, starburst, pill or rectangle badges for "NEW", "-30%" or "Best pick", with text that sizes itself to the badge. |
+| `blend` | Photo effects | Soft focus, gradient map and color matching make photos from anywhere look like one set. |
 | `shopping-cart` | WooCommerce tags | `{price}`, `{regular_price}`, `{sale_percent}` and `{rating}` put live product data on your images. |
 | `layout-template` | 10 premium designs | Product review, sale announcement, course part, recipe card, product price tag, event, podcast episode, quote, listicle and product spotlight. |
 | `shield-check` | Templates keep working | Pro layers and tags keep rendering if your license lapses, so existing images never break. |
@@ -176,7 +186,7 @@ Every Image Generator Pro plan comes with a **14-day money-back guarantee**: if 
 # FAQ
 
 **Do I need the free plugin?**
-Yes. Image Generator Pro is an add-on for the free Image Generator (version 2.0.0 or later). Keep both active.
+Yes. Image Generator Pro is an add-on for the free Image Generator (version 2.1.0 or later). Keep both active.
 
 **What happens if my license expires?**
 Templates that use Pro layers and tags keep rendering, and your images stay. Schedules pause, and you stop getting Pro updates and support until you renew.
@@ -188,7 +198,7 @@ The cap counts AI images. Enter what one image costs you and the usage report sh
 No. Schedules only fill in posts without a featured image, unless you tell them to replace images. Old images are never deleted.
 
 **Does Pro add AI services?**
-Google Gemini and OpenAI are both in the free plugin. Pro adds the spend cap, role limits and usage report for whichever you use.
+Yes. OpenAI and Google Gemini are in the free plugin; Pro adds FLUX (through Replicate) and Ideogram, plus the spend cap, role limits and usage report for whichever you use.
 
 **Can I use Pro on client sites?**
 Yes. The Agency plan covers unlimited sites, and WP-CLI commands let you run schedules from your own cron.
@@ -205,7 +215,7 @@ Schedule it, cap it, and design images that sell. Image Generator Pro takes care
 
 ## Requirements
 
-- Image Generator **2.0.0+** (free, from WordPress.org)
+- Image Generator **2.1.0+** (free, from WordPress.org)
 - WordPress **6.0+** (tested up to 7.2)
 - PHP **7.4+** with the **GD** extension and **FreeType** support
 

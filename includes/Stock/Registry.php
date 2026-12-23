@@ -65,7 +65,19 @@ class Registry {
 	}
 
 	/**
-	 * Providers with an API key.
+	 * Whether a provider needs an API key: required, optional or none.
+	 *
+	 * @param ProviderInterface $provider Provider.
+	 *
+	 * @since 2.1.0
+	 * @return string
+	 */
+	public static function key_mode( ProviderInterface $provider ) {
+		return $provider instanceof Provider ? $provider->key_mode() : 'required';
+	}
+
+	/**
+	 * Providers ready to search.
 	 *
 	 * @return ProviderInterface[]
 	 */

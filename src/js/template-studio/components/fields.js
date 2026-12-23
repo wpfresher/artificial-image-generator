@@ -404,7 +404,12 @@ export function AdjustmentsField( { value, onChange } ) {
 					onChange: ( light ) =>
 						set( { duotone: { ...adjust.duotone, light } } ),
 				} )
-			)
+			),
+		wp.hooks.applyFilters( 'aimg.studio.adjustmentFields', null, {
+			effects: adjust.effects || {},
+			setEffects: ( effects ) => set( { effects } ),
+			fields: { ColorField, Range, Select, Toggle },
+		} )
 	);
 }
 

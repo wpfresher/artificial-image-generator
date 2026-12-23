@@ -86,7 +86,7 @@ On the list of every post type with featured images:
 
 ## What's saved
 
-Each generated image is a normal Media Library attachment, attached to its post, with the post title as alt text. SEO plugins (Yoast SEO, Rank Math, AIOSEO), image optimizers and CDNs treat it like any other image. The plugin also records how each image was made (template, AI or stock, the prompt and model) — see the [Developer Reference](https://beautifulplugins.com/docs/image-generator/developers/).
+Each generated image is a normal Media Library attachment, attached to its post, with the post title as alt text. You can set file name and title patterns, or write alt text with AI, under [Image SEO & Social Images](https://beautifulplugins.com/docs/image-generator/image-seo/). SEO plugins (Yoast SEO, Rank Math, AIOSEO), image optimizers and CDNs treat it like any other image. The plugin also records how each image was made (template, AI or stock, the prompt and model) — see the [Developer Reference](https://beautifulplugins.com/docs/image-generator/developers/).
 
 ## Related
 

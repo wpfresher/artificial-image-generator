@@ -10,7 +10,7 @@ Focus Keyword: Image Generator Pro
 
 # Pro Features
 
-[Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/) is an add-on that extends the free plugin (v2.0.0+ required, both plugins active). It runs the free plugin for you, keeps AI costs in check, and adds new building blocks to the [Template Studio](https://beautifulplugins.com/docs/image-generator/template-studio/). Everything in the free plugin stays free.
+[Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/) is an add-on that extends the free plugin (v2.1.0+ required, both plugins active). It runs the free plugin for you, keeps AI costs in check, and adds new building blocks to the [Template Studio](https://beautifulplugins.com/docs/image-generator/template-studio/). Everything in the free plugin stays free.
 
 ## More AI services
 
@@ -27,6 +27,14 @@ Turn on **Smart prompts** and, before an AI featured image is made, GPT-6 Luna r
 ## Prompt library and comparing services
 
 The **Prompt library (Pro)** tab of the image window (editor and Media Library) saves prompts by name for everyone on the site, so a house style is one click away. Tick up to four services to get one image from each and pick the best.
+
+## More stock libraries
+
+**Openverse** and **Wikimedia Commons** join Unsplash, Pexels and Pixabay, both usable without a key, and **All libraries** searches every one of them at once. Choose public domain photos only, or allow CC BY with its credit added for you. **Smart keywords** picks a search from what the post is about. See [Stock Photos](https://beautifulplugins.com/docs/image-generator/stock-photos/).
+
+## Photo effects
+
+**Soft focus**, **Gradient map** and **Match a color** on background and image layers make photos from different sources look like one set. See [Photo Templates](https://beautifulplugins.com/docs/image-generator/photo-templates/).
 
 ## Images for sections
 

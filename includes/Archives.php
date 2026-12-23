@@ -83,11 +83,12 @@ class Archives {
 		}
 
 		$name = aimg_plain_text( $term->name );
+		$text = aimg_plain_text( $term->description );
 		$id   = self::generate(
 			$name,
 			array(
 				'title'    => $name,
-				'excerpt'  => aimg_plain_text( $term->description ),
+				'excerpt'  => '' !== $text ? $text : $name,
 				'category' => $name,
 			)
 		);
@@ -115,11 +116,12 @@ class Archives {
 		}
 
 		$name = aimg_plain_text( $user->display_name );
+		$text = aimg_plain_text( $user->description );
 		$id   = self::generate(
 			$name,
 			array(
 				'title'   => $name,
-				'excerpt' => aimg_plain_text( $user->description ),
+				'excerpt' => '' !== $text ? $text : $name,
 				'author'  => $name,
 			)
 		);

@@ -315,11 +315,14 @@ class Social {
 		if ( $contain / $cover < 0.9 ) {
 			// Blurring a small copy and enlarging it is far quicker than blurring the full size.
 			$small = imagescale( $canvas, 120, 63 );
-			for ( $i = 0; $i < 4; $i++ ) {
+			for ( $i = 0; $i < 12; $i++ ) {
 				imagefilter( $small, IMG_FILTER_GAUSSIAN_BLUR );
 			}
 			imagefilter( $small, IMG_FILTER_BRIGHTNESS, -30 );
-			imagecopyresampled( $canvas, $small, 0, 0, 0, 0, self::WIDTH, self::HEIGHT, 120, 63 );
+			// imagescale() interpolates when enlarging; imagecopyresampled() would leave visible blocks.
+			$large = imagescale( $small, self::WIDTH, self::HEIGHT, IMG_BICUBIC );
+			imagecopy( $canvas, $large, 0, 0, 0, 0, self::WIDTH, self::HEIGHT );
+			imagedestroy( $large );
 			imagedestroy( $small );
 			self::place( $canvas, $image, $contain );
 		}

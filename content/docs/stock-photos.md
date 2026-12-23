@@ -30,6 +30,18 @@ define( 'AIMG_PEXELS_KEY', 'your-key' );
 define( 'AIMG_PIXABAY_KEY', 'your-key' );
 ```
 
+## More libraries (Pro)
+
+[Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/) 1.3 adds two libraries that work without a key:
+
+- **Openverse** — openly licensed photos from Flickr, Wikimedia Commons and StockSnap. Without a key, Openverse allows about 10 searches a day per site; a free key raises that. Paste it as `client_id:client_secret`, or define `AIMG_OPENVERSE_KEY`.
+- **Wikimedia Commons** — strong for places, history, science and well-known things. No key.
+- **All libraries** — one search across every library you can use, with a badge that shows where each photo is from. It can also be the **Library for Automatic Images**.
+
+**Licenses for Openverse and Wikimedia Commons** decides what Openverse and Wikimedia Commons may return: public domain photos only (CC0), or also CC BY photos, which require a credit. The credit of a CC BY photo is always added to its caption, even when **Credit** is off, and the license is saved with the image.
+
+**Smart keywords** reads the post with GPT-6 Luna and picks a search that fits what it is about, for example "balcony tomato plants" instead of the words of the title. It uses your OpenAI key, costs a fraction of a cent, and is kept until the post changes.
+
 ## Searching and inserting
 
 Open the image modal from the ✨ block button, the **AI Featured Image** panel, or **Media → Library → Generate Image**, and choose the **Unsplash**, **Pexels** or **Pixabay** tab:

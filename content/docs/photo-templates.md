@@ -26,6 +26,16 @@ To turn any template into a photo template:
 
 In the Studio, the canvas shows a sample photo — the real one is picked when an image is generated for a post.
 
+## Matching photos to your brand (Pro)
+
+With [Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/) 1.3, background and image layers get three more effects, so photos from different places look like one set:
+
+- **Soft focus** — a soft blur that keeps the text in front easy to read.
+- **Gradient map** — recolors the photo with three colors: shadows, midtones and highlights.
+- **Match a color** — pulls the photo's colors towards one of yours, as strongly as you like.
+
+Images with these effects keep rendering if your license lapses.
+
 ## What you need
 
 - **Stock photos** — a free API key for at least one library under **Settings → Stock Photos**. Photos come from the library set in **Library for Automatic Images**. See [Stock Photos](https://beautifulplugins.com/docs/image-generator/stock-photos/).
