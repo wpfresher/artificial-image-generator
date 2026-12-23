@@ -168,6 +168,16 @@ class Test_Social extends AIMG_TestCase {
 	}
 
 	/**
+	 * Rank Math counts only once it prints sharing tags, which it does not do before its setup.
+	 */
+	public function test_rank_math_before_setup() {
+		$this->assertFalse( Seo::has_seo_plugin() );
+
+		add_action( 'rank_math/opengraph/facebook', '__return_null' );
+		$this->assertTrue( Seo::has_seo_plugin() );
+	}
+
+	/**
 	 * SEO plugins get the image, unless the post has one chosen by hand.
 	 */
 	public function test_seo_plugins() {

@@ -50,9 +50,12 @@ class Seo {
 	public static function has_seo_plugin() {
 		$active = false;
 
-		foreach ( array( 'WPSEO_VERSION', 'RANK_MATH_VERSION', 'AIOSEO_VERSION', 'SEOPRESS_VERSION', 'THE_SEO_FRAMEWORK_VERSION', 'SLIM_SEO_VER' ) as $constant ) {
+		foreach ( array( 'WPSEO_VERSION', 'AIOSEO_VERSION', 'SEOPRESS_VERSION', 'THE_SEO_FRAMEWORK_VERSION', 'SLIM_SEO_VER' ) as $constant ) {
 			$active = $active || defined( $constant );
 		}
+
+		// Rank Math prints nothing until its setup is finished or skipped.
+		$active = $active || has_action( 'rank_math/opengraph/facebook' );
 
 		// Jetpack prints Open Graph tags on its own terms.
 		$active = $active || ( class_exists( 'Jetpack' ) && has_action( 'wp_head', 'jetpack_og_tags' ) );
