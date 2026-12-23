@@ -320,6 +320,7 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 * New: WooCommerce products without an image can show their category's image instead of the grey placeholder.
 * New: **Image SEO** tab in Settings.
 * Enhance: Stock photos under a Creative Commons Attribution license always keep their credit in the caption.
+* Fix: Stock photos were labelled "AI" in the post list and the Media Library.
 * Dev: Filters `aimg_alt_text`, `aimg_alt_text_instructions`, `aimg_social_image`, `aimg_social_image_applies`, `aimg_social_tags_handled`, `aimg_archive_image_id` and `aimg_image_adjustments`, action `aimg_image_effects`, JS filters `aimg.studio.imageEffects` and `aimg.studio.adjustmentFields`.
 * Dev: Stock libraries can work without a key (`Provider::key_mode()`), carry a photo license, and search several libraries at once (`Stock\AggregateInterface`). REST `/alt-text`, and `post_id` for `/stock/keywords`.
 

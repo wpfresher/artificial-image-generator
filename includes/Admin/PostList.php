@@ -156,12 +156,13 @@ class PostList {
 	public static function source_label( $attachment_id ) {
 		$data = (array) get_post_meta( $attachment_id, Generator::GENERATED_DATA_META, true );
 
-		if ( ! empty( $data['provider'] ) ) {
-			return __( 'AI', 'artificial-image-generator' );
-		}
-
+		// Stock photos name their library as the provider, too.
 		if ( isset( $data['source'] ) && Stock\Registry::get( (string) $data['source'] ) ) {
 			return __( 'Stock', 'artificial-image-generator' );
+		}
+
+		if ( ! empty( $data['provider'] ) ) {
+			return __( 'AI', 'artificial-image-generator' );
 		}
 
 		return __( 'Template', 'artificial-image-generator' );
