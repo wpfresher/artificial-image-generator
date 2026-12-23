@@ -76,14 +76,14 @@ class Notices {
 	public function get_notices() {
 		$notices = array(
 			array(
-				'id'          => 'black_friday_sale_2026',
+				'id'          => 'christmas_new_year_sale_2026',
 				'type'        => 'promotional',
-				'title'       => __( '🖤 Black Friday Mega Sale - Flat 70% OFF Image Generator Pro!', 'artificial-image-generator' ),
-				'description' => __( 'Get a massive 70% OFF everything at BeautifulPlugins! Use code "<strong>MEGASALE70</strong>" at checkout to unlock your discount across all premium plugins. Don’t miss out! The Mega Sale ends December 1, 2026, at 11:59 PM.', 'artificial-image-generator' ),
-				'button_text' => __( 'Claim Flat 70% Off Now', 'artificial-image-generator' ),
-				'button_url'  => 'https://beautifulplugins.com/plugins/image-generator-pro/?utm_source=plugin&utm_medium=notice&utm_campaign=black-friday-mega-sale&discount=MEGASALE70',
-				'start_date'  => '2026-11-06',
-				'end_date'    => '2026-12-01',
+				'title'       => __( '🎄 Christmas & New Year Sale: 60% OFF every Pro plugin', 'artificial-image-generator' ),
+				'description' => __( 'Upgrade to Image Generator Pro with code <strong>XMAS60</strong> at checkout, until January 3. The code works for every BeautifulPlugins Pro plugin.', 'artificial-image-generator' ),
+				'button_text' => __( 'Upgrade to Pro with 60% OFF', 'artificial-image-generator' ),
+				'button_url'  => 'https://beautifulplugins.com/plugins/image-generator-pro/?utm_source=plugin&utm_medium=notice&utm_campaign=christmas-new-year-sale&discount=XMAS60',
+				'start_date'  => '2026-12-23',
+				'end_date'    => '2027-01-03',
 				'remind_days' => 2,
 			),
 		);

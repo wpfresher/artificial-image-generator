@@ -45,6 +45,16 @@ The free plugin makes featured images from templates, AI and stock photos, and f
 | `download` | Images after imports | When a WP All Import run finishes, the imported posts get their images in one background run instead of hundreds of single jobs. Other importers can hook in with two actions. |
 | `terminal` | WP-CLI commands | `wp aimg schedule list`, `run`, `pause` and `resume`, so your host's cron can trigger schedules. |
 
+### More AI
+
+| Icon | Feature | Description |
+|---|---|---|
+| `sparkles` | Two more AI services | FLUX (through Replicate) and Ideogram next to OpenAI and Gemini, each with your own key. |
+| `shield-check` | Backup services | When your AI service fails or is busy, the next one in your list makes the image, and the log says why. |
+| `brain` | Smart prompts | GPT-6 Luna reads each post and describes a scene that fits it, so AI images match what the post is about, not just its title. |
+| `library` | Prompt library | Save prompts by name and reuse them on any post; compare one image from up to four services side by side. |
+| `images` | Images for sections | One click adds an AI image under every H2 heading in the block editor. |
+
 ### Cost control
 
 | Icon | Feature | Description |
@@ -166,7 +176,7 @@ Every Image Generator Pro plan comes with a **14-day money-back guarantee**: if 
 # FAQ
 
 **Do I need the free plugin?**
-Yes. Image Generator Pro is an add-on for the free Image Generator (version 1.9.3 or later). Keep both active.
+Yes. Image Generator Pro is an add-on for the free Image Generator (version 2.0.0 or later). Keep both active.
 
 **What happens if my license expires?**
 Templates that use Pro layers and tags keep rendering, and your images stay. Schedules pause, and you stop getting Pro updates and support until you renew.
@@ -195,7 +205,7 @@ Schedule it, cap it, and design images that sell. Image Generator Pro takes care
 
 ## Requirements
 
-- Image Generator **1.9.3+** (free, from WordPress.org)
+- Image Generator **2.0.0+** (free, from WordPress.org)
 - WordPress **6.0+** (tested up to 7.2)
 - PHP **7.4+** with the **GD** extension and **FreeType** support
 

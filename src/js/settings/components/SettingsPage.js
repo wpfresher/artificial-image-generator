@@ -6,6 +6,7 @@ const { applyFilters } = wp.hooks;
 const { Button, Notice, Spinner, TabPanel } = wp.components;
 
 import Field from './Field';
+import GenerationLog from './GenerationLog';
 import ProTip from '../../components/pro-tip';
 
 const PATH = '/aimg/v1/settings';
@@ -181,6 +182,7 @@ export default function SettingsPage() {
 									) }
 								/>
 							) }
+							{ tab.name === 'log' && <GenerationLog /> }
 							{ applyFilters(
 								'aimg.settings.tab',
 								null,
@@ -188,7 +190,10 @@ export default function SettingsPage() {
 								values,
 								update
 							) }
-							<div className="aimg-settings__footer">
+							<div
+								className="aimg-settings__footer"
+								hidden={ tab.name === 'log' }
+							>
 								{ dirty && (
 									<span className="aimg-settings__unsaved">
 										{ __(

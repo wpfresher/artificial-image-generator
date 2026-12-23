@@ -22,6 +22,8 @@ module.exports = [
             'js/setup': './src/js/setup/index.js',
             'css/setup': './src/css/setup.scss',
             'js/notices': './src/js/notices.js',
+            'js/templates': './src/js/templates/index.js',
+            'css/templates': './src/css/templates.scss',
         },
         // Fonts are copied for the server and loaded only when a layer uses one; keep size hints for bundles.
         performance: {

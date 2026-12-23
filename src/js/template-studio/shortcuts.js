@@ -2,9 +2,11 @@
  * Keyboard shortcuts, active while focus isn't in a form field:
  * Ctrl/⌘+Z undo, Ctrl/⌘+Shift+Z or Ctrl+Y redo, Ctrl/⌘+D duplicate,
  * Delete/Backspace remove, Ctrl/⌘+] and Ctrl/⌘+[ move up/down,
- * Escape deselect, Ctrl/⌘+S save (also inside fields).
+ * Ctrl/⌘+A select every layer on the canvas, Escape deselect, Ctrl/⌘+S save
+ * (also inside fields).
  */
 import { STORE } from './store';
+import { isBoxed } from './registry';
 
 const { useEffect, useRef } = wp.element;
 const { useDispatch, select } = wp.data;
@@ -22,6 +24,7 @@ export default function useShortcuts( onSave ) {
 		removeLayer,
 		moveLayer,
 		select: pick,
+		selectMany,
 	} = useDispatch( STORE );
 	const save = useRef( onSave );
 	save.current = onSave;
@@ -50,6 +53,15 @@ export default function useShortcuts( onSave ) {
 				undo();
 			} else if ( mod && key === 'y' ) {
 				redo();
+			} else if ( mod && key === 'a' ) {
+				selectMany(
+					select( STORE )
+						.getDocument()
+						.layers.filter(
+							( layer ) => layer.visible && isBoxed( layer.type )
+						)
+						.map( ( layer ) => layer.id )
+				);
 			} else if ( mod && key === 'd' && selectedId ) {
 				duplicateLayer( selectedId );
 			} else if ( mod && event.key === ']' && selectedId ) {
@@ -74,5 +86,13 @@ export default function useShortcuts( onSave ) {
 
 		window.addEventListener( 'keydown', handle );
 		return () => window.removeEventListener( 'keydown', handle );
-	}, [ undo, redo, duplicateLayer, removeLayer, moveLayer, pick ] );
+	}, [
+		undo,
+		redo,
+		duplicateLayer,
+		removeLayer,
+		moveLayer,
+		pick,
+		selectMany,
+	] );
 }

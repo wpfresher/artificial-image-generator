@@ -3,7 +3,7 @@
  * Plugin Name:       Image Generator
  * Plugin URI:        https://beautifulplugins.com/plugins/image-generator-pro/
  * Description:       Generate AI-powered images automatically across your WordPress site. Create stunning visuals for posts, pages, and more with ease.
- * Version:           1.9.4
+ * Version:           2.0.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Tested up to:      7.2
@@ -32,7 +32,7 @@ require_once __DIR__ . '/vendor/autoload.php';
  * @return Plugin The plugin instance.
  */
 function artificial_image_generator() {
-	return Plugin::create( __FILE__, '1.9.4' );
+	return Plugin::create( __FILE__, '2.0.0' );
 }
 
 // Initialize the plugin.

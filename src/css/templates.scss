@@ -1,0 +1,24 @@
+.aimg-templates__bulk {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.aimg-templates__search {
+	min-width: 240px;
+}
+
+.aimg-templates .aimg-card__actions .components-button.is-link {
+	font-size: 13px;
+	text-decoration: none;
+}
+
+.aimg-templates .aimg-card__check .components-checkbox-control__input-container {
+	margin-right: 0;
+}
+
+.aimg-templates__confirm {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}

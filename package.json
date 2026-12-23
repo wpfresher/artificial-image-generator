@@ -1,7 +1,7 @@
 {
     "name": "artificial-image-generator",
     "title": "Image Generator",
-    "version": "1.9.4",
+    "version": "2.0.0",
     "description": "Generate AI-powered images automatically across your WordPress site. Create stunning visuals for posts, pages, and more with ease.",
     "homepage": "https://beautifulplugins.com/plugins/image-generator-pro/",
     "license": "GPL-2.0-or-later",
@@ -22,12 +22,14 @@
         "packages-update": "wp-scripts packages-update",
         "plugin-zip": "wp-scripts plugin-zip",
         "start": "wp-scripts start --webpack-src-dir=src",
-        "test:e2e": "wp-scripts test-e2e",
+        "test:e2e": "playwright test -c tests/e2e",
         "test:unit": "wp-scripts test-unit-js"
     },
     "devDependencies": {
         "@babel/runtime": "^8.0.5",
+        "@playwright/test": "^1.66.0",
         "@wordpress/scripts": "^37.3.0",
+        "@wp-playground/cli": "^3.1.68",
         "copy-webpack-plugin": "^14.0.0",
         "webpack-remove-empty-scripts": "^1.1.1"
     },

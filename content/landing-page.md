@@ -35,7 +35,7 @@ Never publish a post with a missing or generic thumbnail again. Design your look
 
 **Do more with Image Generator Pro**
 
-The free plugin is complete: the Template Studio, AI images, stock photos, automatic featured images and Bulk Generate. Image Generator Pro adds design pieces for product, review, sale and course images.
+The free plugin is complete: the Template Studio, AI images, stock photos, automatic featured images and Bulk Generate. Image Generator Pro adds design pieces for product, review, sale and course images, and runs it all for you on a schedule with a monthly AI budget.
 
 | Icon | Feature | Description |
 |---|---|---|
@@ -43,7 +43,10 @@ The free plugin is complete: the Template Studio, AI images, stock photos, autom
 | `gauge` | Progress bar layer | "Part 3 of 8" for courses, series and challenges. |
 | `badge-percent` | Badge layer | "NEW", "-30%" or "Best pick" badges with text that sizes itself. |
 | `shopping-cart` | WooCommerce tags | Live price, regular price, sale percentage and rating on product images. |
-| `layout-template` | Premium designs | Product review, sale announcement, course part, recipe card and price tag. |
+| `layout-template` | Premium designs | Ten designs, from product reviews and sales to podcast episodes, quotes and listicles. |
+| `calendar-clock` | Scheduled bulk runs | Save Bulk Generate filters as a daily or weekly schedule, with an email summary. |
+| `refresh-cw` | Regenerate on title change | Template images follow the post title; the old image is kept. |
+| `wallet` | Monthly AI budget | Bulk runs pause at your limit, with hourly limits per role and a usage report. |
 
 [See Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/)
 
@@ -55,7 +58,7 @@ The free plugin is complete: the Template Studio, AI images, stock photos, autom
 
 Image Generator gives every post a featured image from your own designs, from AI or from free stock libraries, inside the editor or fully automatic. Images land in the Media Library with alt text, like any upload.
 
-- **Visual Template Studio**: design on a canvas. Drag, resize and rotate layers with snapping guides, undo and redo, and keyboard shortcuts.
+- **Visual Template Studio**: design on a canvas. Drag, resize and rotate layers with snapping guides, zoom and pan, select several layers to align and distribute them, undo and redo, keyboard shortcuts, and unsaved work kept safe if the tab closes.
 - **Seven layer types**: backgrounds (color, random palette, gradient, image), images with masks and adjustments, overlays and fades, text, shapes, patterns and frames.
 - **Text that fits itself**: titles shrink and wrap to their box, with max lines, letter case, outline, shadow and highlight boxes. 11 bundled fonts, or upload your own .ttf or .otf.
 - **Dynamic tags**: `{title}`, `{excerpt}`, `{category}`, `{tags}`, `{author}`, `{date}`, `{site_name}`, `{reading_time}` and `{custom_field:key}`, plus layers that show only when a tag has a value.
@@ -67,10 +70,12 @@ Image Generator gives every post a featured image from your own designs, from AI
 - **Template rules**: pick a template by category, tag, any taxonomy or author. The first matching rule wins.
 - **Bulk Generate**: featured images for the posts you already have. Filter by post type, status, category and date, preview the matching posts and the number of AI requests, then let it run in the background with pause, resume and cancel. Old images are never deleted.
 - **Image column on post lists**: see each featured image and where it came from (Template, AI or Stock), and regenerate one post or a selection in a click.
-- **Block editor integration**: a ✨ button on Image and Media & Text blocks, and an **AI Featured Image** panel in the sidebar.
-- **Media Library generator**: the same modal from **Media → Library → Generate Image**, so it works with any page builder.
+- **Block editor integration**: a **Generate image** button in WordPress's own Featured image panel, a ✨ button on Image and Media & Text blocks, and an **AI Featured Image** panel in the sidebar.
+- **Media Library generator**: the same modal from **Media → Library → Generate Image**, so it works with any page builder, plus a **Made by Image Generator** filter that shows each image's source.
 - **Guided setup**: choose where images come from, add a key if needed, pick a design and preview it on your latest post. A ready-made template is installed so automatic images work right away.
 - **Cost control**: choose which roles can use AI, set an hourly limit per user, and only spend credits once a post is published.
+- **Generation log and retries**: see every image attempt and why one failed, in Settings → Log. Busy AI and stock services are retried automatically, and Bulk Generate waits out rate limits.
+- **Ready for AI agents**: on WordPress 6.9+, Claude, ChatGPT or Cursor can list your templates and generate featured images through the MCP Adapter, with the same permissions as the REST API.
 - **Developer friendly**: REST API, PHP and JS filters to add AI providers, stock libraries, layer types, merge tags, modal tabs and Bulk Generate panels.
 
 ---

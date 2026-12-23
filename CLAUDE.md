@@ -33,10 +33,16 @@ composer run makepot   # Regenerate languages/artificial-image-generator.pot
 ```bash
 bin/install-wp-tests.sh <db-name> <db-user> <db-pass> [db-host] [wp-version]   # once; use a dedicated DB, it gets emptied
 composer test                                                                 # PHPUnit (tests/test-*.php)
+npm run test:e2e                                                              # Playwright (tests/e2e), see below
 ```
 
+End-to-end tests start a throwaway WordPress Playground site with the plugin mounted (no Docker;
+`AIMG_E2E_CHANNEL=chrome` uses an installed Chrome). Playground's FreeType draws no text, so the
+canvas/GD parity spec only runs against a real site: CI sets `AIMG_E2E_URL` to WordPress on PHP's built-in
+server. Never point `AIMG_E2E_URL` at a site with real data: the specs create posts, templates and images.
+
 **CI** (`.github/workflows/ci.yml`) runs phpcs, `wp-scripts lint-js src/js`, `wp-scripts lint-style`,
-the asset build and PHPUnit (PHP 7.4 + 8.3) on every PR. `npm run build` also regenerates the `.pot`;
+the asset build, PHPUnit (PHP 7.4, 8.3, 8.4) and the Playwright suite on every PR. `npm run build` also regenerates the `.pot`;
 for asset-only rebuilds during development use `npx wp-scripts build --webpack-src-dir=src`.
 
 ## Architecture
@@ -62,10 +68,10 @@ for asset-only rebuilds during development use `npx wp-scripts build --webpack-s
 | `Admin\Setup` | `includes/Admin/Setup.php` | First-run setup (`aimg-setup`, no menu item; React app `src/js/setup/` on `#aimg-setup`): method (template / AI→template / stock→template), post types, key, design, preview via `/templates/{id}/preview`; saves through `POST /settings`, then `POST /setup/done`. Fresh installs get option `aimg_setup_pending` → notice on the dashboard, Plugins and plugin pages until finished or dismissed; "Run setup" button in Settings |
 | `Templates\Installer` | `includes/Templates/Installer.php` | First activation only (`aimg_version` absent): option `aimg_install_starter` → on `init` creates the published "Classic centered" starter when the site has no templates |
 | `Admin\PostList` | `includes/Admin/PostList.php` | Post lists of types with thumbnails: "Image" column (thumb + Template/AI/Stock badge from `_aimg_generated_data`, queue status), "Generate/Regenerate image" row action (`admin_post_aimg_regenerate`; inline for templates, `Queue::enqueue( …, true )` for remote methods), "Regenerate featured images" bulk action → `Runner::start()` with `ids` + `replace` |
-| `Providers\*` | `includes/Providers/` | `ProviderInterface`, `Result`, `OpenAI`, `Gemini` (Interactions API, one image per request), `Registry` (`aimg_providers` filter); setting `ai_provider` picks one, `aimg_get_ai_model()` reads its model (`api_model` for OpenAI, `{id}_model` otherwise) |
+| `Providers\*` | `includes/Providers/` | `ProviderInterface`, `Result`, `OpenAI`, `Gemini` (Interactions API, one image per request), `Registry` (`aimg_providers` filter); setting `ai_provider` picks one, `aimg_get_ai_model()` reads its model (`api_model` for OpenAI, `{id}_model` otherwise); added providers get `{id}_key` / `{id}_model` fields automatically (`Settings::extra_provider_fields()`, optional `get_key_url()`); `aimg_ai_provider_chain` filters the providers `generate_ai()` tries in turn |
 | `Stock\*` | `includes/Stock/` | Stock photos: `Unsplash`, `Pexels`, `Pixabay` (base `Provider`: key from `AIMG_{ID}_KEY` or `{id}_key` setting, cached GETs; Pixabay 24 h as its terms require), `Registry` (`aimg_stock_providers`), `Importer` (allowlisted hosts, size/type check, reuse by `_aimg_stock_key`, credit in caption + `_aimg_stock_data`), `Keywords`, `RestController` (`/stock`, `/stock/keywords`, `/stock/{p}/search`, `/import`, `/test`) |
 | `Rendering\Hybrid` | `includes/Rendering/Hybrid.php` | `stock` / `ai` layer sources: fetched only inside `Hybrid::fetching()` (generation), cached per post in `_aimg_hybrid_images`; previews and the Studio use a GD-made sample in `uploads/aimg-cache/` |
-| `Templates\Migrator` | `includes/Templates/Migrator.php` | 1.8.0 background migration of 1.x templates to v2 (only when byte-identical per color × overlay); state in `aimg_templates_migrated`, Site Health test |
+| `Templates\Migrator` | `includes/Templates/Migrator.php` | Background migration of 1.x templates to v2, rerun on every version change; since 2.0.0 every template is migrated (`migrate( $id, true )`), ones that are not byte-identical per color × overlay are listed in `changed` (option `aimg_templates_migrated`) and in Site Health until saved in the Studio |
 | `GenerateImages` | `includes/GenerateImages.php` | Hooks `wp_after_insert_post`; auto-generates featured images when none exists (per-post opt-out `_aimg_disable_auto`) |
 | `RestAPI` | `includes/RestAPI.php` | `aimg/v1/generate`, `/templates`, `/templates/{id}/preview`, `/prompt`, `/status/{post}`, `/featured/{post}` |
 | `Templates\RestController` | `includes/Templates/RestController.php` | Template CRUD (`POST /templates`, `GET/PUT/PATCH/DELETE /templates/{id}`), `POST /templates/preview` (unsaved document → data URI, 60/min per user), `GET /capabilities`; capability filter `aimg_manage_templates_capability` (default `manage_options`) |
@@ -79,7 +85,7 @@ for asset-only rebuilds during development use `npx wp-scripts build --webpack-s
 | `Admin\MediaLibrary` | `includes/Admin/MediaLibrary.php` | Enqueues the generator modal on `upload.php` / `media-new.php`; "Made by Image Generator" filter (`aimg_generated`, list + grid) and Made by field |
 | `Templates\Starters` | `includes/Templates/Starters.php` | Starter designs for new templates (`aimg_template_starters`) |
 | `Templates\Schema` | `includes/Templates/Schema.php` | Template document v2 and its sanitizer; layer type registry (`aimg_template_layers`) |
-| `Templates\Repository` | `includes/Templates/Repository.php` | v2 document in `_aimg_template_data`; falls back to `Migration::from_template()` (never writes on read) |
+| `Templates\Repository` | `includes/Templates/Repository.php` | v2 document in `_aimg_template_data`, the only thing templates render from; a template without one is migrated when read |
 | `Templates\Migration` | `includes/Templates/Migration.php` | Builds v2 documents from 1.x meta (`from_template`) or render args (`from_render_args`, the bridge `aimg_generate_thumbnail()` uses) |
 | `Rendering\GdRenderer` | `includes/Rendering/GdRenderer.php` | Draws a document layer by layer; `save()` writes PNG/JPEG/WebP into uploads |
 | `Rendering\Layers\*` | `includes/Rendering/Layers/` | One class per layer type (`sanitize()` + `draw()`): `Background`, `Image`, `Overlay`, `Text`, `Shape`, `Pattern`, `Frame` |
@@ -91,9 +97,9 @@ for asset-only rebuilds during development use `npx wp-scripts build --webpack-s
 
 Templates are stored as the hidden CPT `aimg_template`. A template saved in the Template Studio holds a
 v2 document in `_aimg_template_data` (`Templates\Repository`). The Studio is the only editor (the
-classic form was removed in 1.7.1); 1.8.0 migrates 1.x templates in the background (`Templates\Migrator`);
-ones skipped there are still read from their 1.x meta, and that meta is kept for downgrades (read path
-removed in 2.0.0). The 1.x meta on each
+classic form was removed in 1.7.1). Since 2.0.0 templates render only from that document: 1.x templates
+are migrated in the background on upgrade and on first read (`Templates\Migrator`), and their 1.x meta is
+kept for downgrades (Settings → General can remove it from templates that draw the same, `Migrator::remove_legacy()`) but only `Migration::from_template()` reads it. The 1.x meta on each
 template post: `_aimg_bg_colors` (comma separated list, one picked at random per render),
 `_aimg_width`, `_aimg_height`, `_aimg_title_font_size`, `_aimg_is_overlay_image`,
 `_aimg_overlay_images` (JSON array of attachment IDs), `_aimg_overlay_position`, and
@@ -128,19 +134,19 @@ Generated attachments are stamped with `_aimg_generated` (`'1'`, queryable) and
    its post type's template, `default_template_id`; else a random published template. A fresh install
    gets one published starter (`Templates\Installer`, once, only with no templates, filter
    `aimg_install_starter`). `Generator::get_render_args()`
-   maps its meta to render arguments (this mapping lives only here — the REST endpoint uses it too);
-   it returns `false` for templates that are not published.
-3. `Generator::render()` renders a template's v2 document when it has one (`Repository`);
-   otherwise `aimg_generate_thumbnail()` turns the render args into a v2 document
-   (`Migration::from_render_args()`) and draws it with `Rendering\GdRenderer`. The 1.x look:
+   gives a template in the 1.x render-argument shape, built from its document (kept for add-ons; it no
+   longer changes rendering); it returns `false` for templates that are not published.
+3. `Generator::render()` renders a template's v2 document (`Repository`). `aimg_generate_thumbnail()`
+   still turns 1.x render args into a v2 document (`Migration::from_render_args()`) and draws it with
+   `Rendering\GdRenderer`; `Migration::from_template()` builds the same layer stack. The 1.x look:
    - Fill background with one of the template's colors, chosen at random
    - Composite an optional PNG overlay at the chosen position
    - Tint the whole canvas with the same background colour at ~70% opacity (GD alpha 38), so
      overlays show through at ~30%. Keep this value: changing it changes every existing image
    - Render the post title using the bundled Roboto Bold font (`assets/fonts/`)
 
-   **Golden tests** (`tests/test-renderer-parity.php`) compare every v1 path byte-for-byte with the
-   frozen 1.6.0 renderer in `tests/legacy/` (excluded from phpcs; never edit it). Text `size` in
+   **Golden tests** (`tests/test-renderer-parity.php`) compare the migration path and `aimg_generate_thumbnail()`
+   byte-for-byte with the frozen 1.6.0 renderer in `tests/legacy/` (excluded from phpcs; never edit it). Text `size` in
    documents uses the template font size field's unit (GD size, ≈ 96/72 CSS px) so v1 values map 1:1.
 4. `Generator::create_attachment()` imports the file, sets alt text, stamps provenance meta, and
    fires `aimg_generated_image`. `GenerateImages` then sets it as the post thumbnail.

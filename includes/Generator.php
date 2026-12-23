@@ -283,7 +283,7 @@ class Generator {
 
 		$template_id = self::get_template_id_for_post( $post_id );
 
-		return $template_id && Templates\Repository::has_document( $template_id ) && Rendering\Hybrid::document_is_remote( Templates\Repository::get_document( $template_id ) );
+		return $template_id && Rendering\Hybrid::document_is_remote( Templates\Repository::get_document( $template_id ) );
 	}
 
 	/**
@@ -353,26 +353,49 @@ class Generator {
 				return self::generate_ai_for_post( $post_id );
 
 			case self::METHOD_TEMPLATE_AI:
-				$result = self::generate_template_for_post( $post_id );
+				$result = self::logged( self::generate_template_for_post( $post_id ), 'template', $post_id );
 
 				return is_wp_error( $result ) ? self::generate_ai_for_post( $post_id ) : $result;
 
 			case self::METHOD_AI_TEMPLATE:
 				$result = self::generate_ai_for_post( $post_id );
 
-				return is_wp_error( $result ) ? self::generate_template_for_post( $post_id ) : $result;
+				return is_wp_error( $result ) ? self::logged( self::generate_template_for_post( $post_id ), 'template', $post_id ) : $result;
 
 			case self::METHOD_STOCK:
-				return self::generate_stock_for_post( $post_id );
+				return self::logged( self::generate_stock_for_post( $post_id ), 'stock', $post_id );
 
 			case self::METHOD_STOCK_TEMPLATE:
-				$result = self::generate_stock_for_post( $post_id );
+				$result = self::logged( self::generate_stock_for_post( $post_id ), 'stock', $post_id );
 
-				return is_wp_error( $result ) ? self::generate_template_for_post( $post_id ) : $result;
+				return is_wp_error( $result ) ? self::logged( self::generate_template_for_post( $post_id ), 'template', $post_id ) : $result;
 
 			default:
-				return self::generate_template_for_post( $post_id );
+				return self::logged( self::generate_template_for_post( $post_id ), 'template', $post_id );
 		}
+	}
+
+	/**
+	 * Log a failed attempt and pass the result on.
+	 *
+	 * @param int|\WP_Error $result  Attachment ID or error.
+	 * @param string        $source  template or stock.
+	 * @param int           $post_id Post ID.
+	 *
+	 * @return int|\WP_Error The result.
+	 */
+	private static function logged( $result, $source, $post_id ) {
+		Log::add_error(
+			$result,
+			array(
+				'post_id'     => $post_id,
+				'source'      => $source,
+				'provider'    => 'stock' === $source ? (string) aimg_get_settings( 'stock_provider', '' ) : '',
+				'template_id' => 'template' === $source ? self::get_template_id_for_post( $post_id ) : 0,
+			)
+		);
+
+		return $result;
 	}
 
 	/**
@@ -530,13 +553,24 @@ class Generator {
 	public static function generate_ai_for_post( $post_id ) {
 		$provider = Providers\Registry::get();
 
+		$context = array(
+			'post_id'  => $post_id,
+			'source'   => 'ai',
+			'provider' => $provider ? $provider->get_id() : '',
+		);
+
 		if ( ! $provider || ! $provider->is_configured() ) {
-			return new \WP_Error( 'aimg_no_api_key', __( 'No API key configured. Please add your API key on the Image Generator settings page.', 'artificial-image-generator' ), array( 'status' => 400 ) );
+			$error = new \WP_Error( 'aimg_no_api_key', __( 'No API key configured. Please add your API key on the Image Generator settings page.', 'artificial-image-generator' ), array( 'status' => 400 ) );
+			Log::add_error( $error, $context );
+
+			return $error;
 		}
 
 		$quota = aimg_consume_ai_quota( (int) get_post_field( 'post_author', $post_id ) );
 
 		if ( is_wp_error( $quota ) ) {
+			Log::add_error( $quota, $context );
+
 			return $quota;
 		}
 
@@ -568,10 +602,12 @@ class Generator {
 	 *     @type int    $n       Number of images. Default 1.
 	 *     @type string $title   Attachment title and alt text. Defaults to the prompt.
 	 *     @type int    $parent  Parent post ID.
-	 *     @type string $source  Provenance source. Default 'prompt'.
+	 *     @type string $source   Provenance source. Default 'prompt'.
+	 *     @type string $provider Provider ID to use alone, without the fallback chain.
 	 * }
 	 *
 	 * @since 1.6.0
+	 * @since 2.0.0 Added `$provider` and the `aimg_ai_provider_chain` filter.
 	 * @return int[]|\WP_Error Attachment IDs.
 	 */
 	public static function generate_ai( $prompt, $args = array() ) {
@@ -587,23 +623,68 @@ class Generator {
 			)
 		);
 
-		$provider = Providers\Registry::get();
+		$provider = Providers\Registry::get( isset( $args['provider'] ) ? (string) $args['provider'] : '' );
 
 		if ( ! $provider ) {
-			return new \WP_Error( 'aimg_no_provider', __( 'No AI image provider is available.', 'artificial-image-generator' ), array( 'status' => 500 ) );
+			$error = new \WP_Error( 'aimg_no_provider', __( 'No AI image provider is available.', 'artificial-image-generator' ), array( 'status' => 500 ) );
+			Log::add_error(
+				$error,
+				array(
+					'post_id' => (int) $args['parent'],
+					'source'  => 'ai',
+				)
+			);
+
+			return $error;
 		}
 
-		$model = aimg_get_ai_model( $provider );
+		$chain = array( $provider );
 
-		$results = $provider->generate(
-			$prompt,
-			array(
-				'model'   => $model,
-				'size'    => $args['size'],
-				'quality' => $args['quality'],
-				'n'       => (int) $args['n'],
-			)
-		);
+		if ( empty( $args['provider'] ) ) {
+			/**
+			 * Filter the AI providers tried in turn: when one fails, the next is asked.
+			 *
+			 * @param ProviderInterface[] $chain Providers, the configured one first.
+			 * @param array               $args  Generation arguments.
+			 *
+			 * @since 2.0.0
+			 */
+			$chain = array_values(
+				array_filter(
+					(array) apply_filters( 'aimg_ai_provider_chain', $chain, $args ),
+					function ( $item ) {
+						return $item instanceof Providers\ProviderInterface;
+					}
+				)
+			);
+		}
+
+		foreach ( $chain as $provider ) {
+			$model   = aimg_get_ai_model( $provider );
+			$results = $provider->generate(
+				$prompt,
+				array(
+					'model'   => $model,
+					'size'    => $args['size'],
+					'quality' => $args['quality'],
+					'n'       => (int) $args['n'],
+				)
+			);
+
+			if ( ! is_wp_error( $results ) ) {
+				break;
+			}
+
+			Log::add_error(
+				$results,
+				array(
+					'post_id'  => (int) $args['parent'],
+					'source'   => 'ai',
+					'provider' => $provider->get_id(),
+					'model'    => $model,
+				)
+			);
+		}
 
 		if ( is_wp_error( $results ) ) {
 			return $results;
@@ -740,15 +821,16 @@ class Generator {
 	}
 
 	/**
-	 * Build the render arguments for a template.
+	 * A template in the 1.x render-argument shape, for code that still reads it.
 	 *
-	 * Reads the template meta and resolves overlay attachment IDs to absolute
-	 * paths, picking a single overlay at random when several are configured.
+	 * Built from the template's document: its size, background colors and one of its
+	 * image layer's files. Templates are rendered from the document, not from these.
 	 *
 	 * @param int    $template_id Template post ID.
 	 * @param string $title       Title rendered onto the image. Falls back to the template title.
 	 *
 	 * @since 1.5.0
+	 * @since 2.0.0 Read from the document instead of the 1.x meta.
 	 * @return array|false Render arguments, or false when the template is invalid.
 	 */
 	public static function get_render_args( $template_id, $title = '' ) {
@@ -759,23 +841,39 @@ class Generator {
 		}
 
 		$template_id = (int) $template->ID;
+		$document    = Templates\Repository::get_document( $template_id );
+		$colors      = array();
+		$overlays    = array();
 
-		$colors = get_post_meta( $template_id, '_aimg_bg_colors', true );
-		if ( is_string( $colors ) ) {
-			$colors = array_filter( array_map( 'trim', explode( ',', $colors ) ) );
+		foreach ( $document['layers'] as $layer ) {
+			if ( 'background' === $layer['type'] && ! $colors && isset( $layer['fill']['kind'] ) ) {
+				if ( 'palette' === $layer['fill']['kind'] ) {
+					$colors = (array) $layer['fill']['colors'];
+				} elseif ( 'solid' === $layer['fill']['kind'] ) {
+					$colors = array( $layer['fill']['color'] );
+				}
+			} elseif ( 'image' === $layer['type'] && ! $overlays && ! empty( $layer['attachments'] ) ) {
+				foreach ( (array) $layer['attachments'] as $id ) {
+					$path = get_attached_file( (int) $id );
+					if ( $path && file_exists( $path ) ) {
+						$overlays[] = $path;
+					}
+				}
+			}
 		}
 
 		$args = array(
 			'template_id' => $template_id,
 			'title'       => '' !== trim( (string) $title ) ? $title : aimg_get_plain_title( $template_id ),
-			'colors'      => is_array( $colors ) ? $colors : array(),
-			'width'       => (int) get_post_meta( $template_id, '_aimg_width', true ),
-			'height'      => (int) get_post_meta( $template_id, '_aimg_height', true ),
-			'overlays'    => self::get_overlay_paths( $template_id ),
+			'colors'      => $colors,
+			'width'       => (int) $document['canvas']['width'],
+			'height'      => (int) $document['canvas']['height'],
+			'overlays'    => count( $overlays ) > 1 ? array( $overlays[ array_rand( $overlays ) ] ) : $overlays,
 		);
 
 		/**
-		 * Filter the arguments used to render an image from a template.
+		 * Filter a template's render arguments. Since 2.0.0 they no longer change how it is drawn:
+		 * use `aimg_template_document` for that.
 		 *
 		 * @param array $args        Render arguments.
 		 * @param int   $template_id Template post ID.
@@ -794,9 +892,12 @@ class Generator {
 	 * @param int $template_id Template post ID.
 	 *
 	 * @since 1.5.0
+	 * @deprecated 2.0.0 Templates are drawn from their document; read its image layer instead.
 	 * @return array List of absolute file paths.
 	 */
 	public static function get_overlay_paths( $template_id ) {
+		_deprecated_function( __METHOD__, '2.0.0', 'ArtificialImageGenerator\\Templates\\Repository::get_document()' );
+
 		if ( 'yes' !== get_post_meta( $template_id, '_aimg_is_overlay_image', true ) ) {
 			return array();
 		}
@@ -835,17 +936,7 @@ class Generator {
 	 * @return string|false Absolute path to the rendered file, or false on failure.
 	 */
 	public static function render( $template_id, $title = '', $post_id = 0 ) {
-		if ( Templates\Repository::has_document( $template_id ) ) {
-			return self::render_document( $template_id, $title, $post_id );
-		}
-
-		$args = self::get_render_args( $template_id, $title );
-
-		if ( ! $args ) {
-			return false;
-		}
-
-		return aimg_generate_thumbnail( $args );
+		return self::render_document( $template_id, $title, $post_id );
 	}
 
 	/**
@@ -854,7 +945,6 @@ class Generator {
 	 * Like render(), but every tag can be overridden, not just `{title}`, so one
 	 * template can make several different images for the same post (one per
 	 * section of an article, for example). Tags not given keep the post's values.
-	 * 1.x templates only draw `{title}`, so other tags do not change them.
 	 *
 	 * Never fetches remote images: it does not enter Rendering\Hybrid::fetching(),
 	 * so `stock` and `ai` layers draw from the post's cache or the local sample.
@@ -870,15 +960,11 @@ class Generator {
 		$tags  = is_array( $tags ) ? $tags : array();
 		$title = isset( $tags['title'] ) ? (string) $tags['title'] : '';
 
-		if ( Templates\Repository::has_document( $template_id ) ) {
-			return self::render_document( $template_id, $title, $post_id, $tags );
-		}
-
-		return self::render( $template_id, $title, $post_id );
+		return self::render_document( $template_id, $title, $post_id, $tags );
 	}
 
 	/**
-	 * Render a template that has a v2 document.
+	 * Render a template's document.
 	 *
 	 * @param int    $template_id Template post ID.
 	 * @param string $title       Title for the `{title}` tag. Falls back to the template title.

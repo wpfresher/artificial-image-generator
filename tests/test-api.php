@@ -108,7 +108,7 @@ class Test_Api extends AIMG_TestCase {
 	public function test_summary_of_legacy_template_is_landscape() {
 		$summary = aimg_get_template_summary( $this->create_template() );
 
-		$this->assertFalse( $summary['has_document'] );
+		$this->assertTrue( $summary['has_document'], 'Reading a 1.x template migrates it.' );
 		$this->assertSame( 'landscape', $summary['aspect'] );
 		$this->assertContains( 'title', $summary['merge_tags'] );
 	}

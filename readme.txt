@@ -4,7 +4,7 @@ Tags: featured image, auto featured image, ai image generator, thumbnail, stock 
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.4
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -176,7 +176,7 @@ Background and image layers can show an image from your **Media Library**, the *
 Unsplash, Pexels and Pixabay photos are free to use, and the libraries ask you to credit photographers where you can. The plugin adds a credit with links to the image caption (you can turn this off under Settings → Stock Photos) and always saves it with the image.
 
 = Which AI image generation service is supported? =
-Choose the service under **Image Generator → Settings → AI Service**: **OpenAI** or **Google Gemini**. With Gemini you can pick Nano Banana 3 (default), Nano Banana 2.1, Nano Banana 2 Lite or Nano Banana Pro; every Gemini image carries Google's invisible SynthID watermark. With OpenAI the plugin calls **OpenAI's Images API** using **GPT Image 2.5 Flare** by default — you can switch to GPT Image 2.5 Sunburst or GPT Image 2 under **Image Generator → Settings**. Models OpenAI has retired (GPT Image 1, DALL·E 2 and DALL·E 3) are no longer offered; sites that used them switch to GPT Image 2.5 Flare automatically. Developers can swap the endpoint, model, or request body via the `aimg_generate_endpoint` and `aimg_generate_request_body` filters — so you can point it at compatible services (Stability AI, self-hosted SDXL via a compatible proxy, etc.).
+Choose the service under **Image Generator → Settings → AI Service**: **OpenAI** or **Google Gemini**. With Gemini you can pick Nano Banana 3 (default), Nano Banana 2.1, Nano Banana 2 Lite or Nano Banana Pro; every Gemini image carries Google's invisible SynthID watermark. With OpenAI the plugin calls **OpenAI's Images API** using **GPT Image 2.5 Flare** by default — you can switch to GPT Image 2.5 Sunburst or GPT Image 2 under **Image Generator → Settings**. Models OpenAI has retired (GPT Image 1, DALL·E 2 and DALL·E 3) are no longer offered; sites that used them switch to GPT Image 2.5 Flare automatically. Developers can swap the endpoint, model, or request body via the `aimg_generate_endpoint` and `aimg_generate_request_body` filters — so you can point it at compatible services (such as self-hosted SDXL behind a compatible proxy).
 
 = How much does AI image generation cost? =
 You pay OpenAI or Google directly for usage, based on the model, image size and quality; see the provider's pricing page for current rates. Larger shapes, higher quality and more variations cost more. The plugin itself is free; you only pay your AI provider for the images it creates. To keep costs predictable, limit AI to certain roles, set an hourly limit per user, and use templates for everyday posts. Automatic AI images are only created when a post is published or scheduled, not for drafts.
@@ -187,6 +187,9 @@ By default, it's stored in the `aimg_settings` option in the WordPress database.
 = Will this plugin generate featured images for existing posts? =
 Yes. Go to **Image Generator → Bulk Generate**, choose which posts (post type, status, category, date range) and the method, preview the list, and start. By default only posts without a featured image are included. Single posts can still get one from the **AI Featured Image** panel in the block editor.
 
+= A post didn't get an image. How do I find out why? =
+Open **Image Generator → Settings → Log**. It lists the last 500 attempts — automatic, bulk, from the editor or by an AI agent — with the reason for each failure, such as a missing API key, the hourly AI limit or an error from the service. Busy services are retried automatically before anything is logged as failed.
+
 = Can I undo a bulk run? =
 Yes. A bulk run never deletes images. When you choose to replace existing featured images, the old ones stay in the Media Library, so you can set them back on any post. You can also pause or cancel a run at any time.
 
@@ -194,7 +197,10 @@ Yes. A bulk run never deletes images. When you choose to replace existing featur
 Yes. Under **Settings → Automatic Images → Template rules**, pick a template for a category, a tag, a product category or an author. The first rule a post matches decides; posts that match no rule use their post type's template, then the default template.
 
 = Does it work with the Gutenberg block editor? =
-**Yes.** The block editor integration is the plugin's flagship feature. You'll find the ✨ button on Image and Media & Text block toolbars and a dedicated **AI Featured Image** panel in the document sidebar.
+**Yes.** The block editor integration is the plugin's flagship feature. You'll find a **Generate image** button in the Featured image panel, the ✨ button on Image and Media & Text block toolbars and a dedicated **AI Featured Image** panel in the document sidebar.
+
+= Can AI agents like Claude or ChatGPT use it? =
+Yes. On WordPress 6.9 or later the plugin registers abilities to list templates, render a template and generate a featured image. Connect an agent through the WordPress MCP Adapter; it gets the same permissions as the REST API, so it can only do what the connected user may do.
 
 = Does it work with the Classic Editor, Elementor, Divi, Beaver Builder, or Bricks? =
 The editor buttons are built for Gutenberg, but the same modal is available in **Media → Library → Generate Image**, so you can create template, AI and stock images there and use them in any builder. **Automatic featured image generation works with every editor**, because it runs whenever WordPress saves a post — so Classic Editor, Elementor, Divi, Beaver Builder, Bricks, and any other builder all benefit from auto-generated thumbnails.
@@ -286,6 +292,19 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 16. Settings — stock photo API keys with Test Connection, and the library, orientation, size and credit options.
 
 == Changelog ==
+= 2.0.0 =
+* New: **Generation log** under **Settings → Log**: every attempt to make an image (automatic, bulk, editor, AI agents) with its post, source, service and the reason when it failed. Keeps the last 500.
+* New: Requests to OpenAI, Gemini and the stock libraries are retried when the service is busy (429 and 5xx), waiting as long as the service asks. Bulk Generate pauses on rate limits instead of failing posts.
+* New: **Template Studio**: zoom (10–400%, fit), pan with Space + drag, select several layers (Shift + click, drag a box, Ctrl/⌘ + A) to move, resize and nudge them together, align and distribute.
+* New: The Template Studio keeps unsaved changes in your browser and offers to restore them after a closed tab or a crash.
+* New: The template list is a faster app: search as you type, duplicate, set the default template, export and delete without page reloads.
+* New: Settings → General can remove the version 1 data of converted templates, once you no longer need to go back to an older version.
+* Enhance: Every template now draws from its Template Studio design. Templates from before 1.7 are converted automatically on update; any that may look slightly different are listed in Site Health until you save them in the Template Studio.
+* Fix: Template overlays that are not PNG files are skipped, as 1.x always did.
+* Dev: `Generator::get_overlay_paths()` is deprecated; `aimg_template_render_args` no longer changes rendering. New: `Log`, `Http::request()` (filters `aimg_http_retries`, `aimg_http_skip_wait`, action `aimg_http_retry`), filters `aimg_log_entry` and `aimg_log_keep`, REST `/log`, `/templates/library`, `/templates/{id}/default`, `/settings/legacy-data`.
+* Dev: Providers added with `aimg_providers` get API key (`{id}_key` or `AIMG_{ID}_KEY`) and model settings automatically; filter `aimg_ai_provider_chain` tries further providers when one fails; `Generator::generate_ai()` takes `provider`.
+* Dev: End-to-end tests (Playwright) and a canvas/server parity check run in CI.
+
 = 1.9.3 =
 * New: **Google Gemini** as a second AI service, free: choose OpenAI or Gemini under **Settings → AI Service** or in the setup screen, with the Nano Banana 3, Nano Banana 2.1, Nano Banana 2 Lite and Nano Banana Pro models. Key in the settings or the `AIMG_GEMINI_KEY` constant.
 * New: **Generate image** button in WordPress's own Featured image panel.
@@ -447,6 +466,9 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+Every template now draws from its Template Studio design; templates from before 1.7 are converted on update. If Site Health lists templates that may look different, open and save them in the Template Studio. Adds a generation log, automatic retries and multi-select in the Template Studio.
 
 = 1.9.1 =
 Adds Bulk Generate for existing posts and automatic images for any post type. Heads-up: 2.0.0 stops reading templates in the pre-1.7 format. Templates are converted automatically since 1.8.0; if Site Health lists any that were not, open and save them in the Template Studio before updating to 2.0.0.
