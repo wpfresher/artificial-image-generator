@@ -14,7 +14,7 @@ Focus Keyword: Image Generator Pro
 
 ## More AI services
 
-Pro adds **Stability AI** (Stable Image Core and Ultra, Stable Diffusion 3.5), **FLUX** through Replicate (FLUX.2 Pro, Max and Klein, FLUX 1.1 Pro) and **Ideogram** (4.5 and 4.0, strong at text inside images) to **Settings → AI Service**. Choose one as your AI service and add its API key there, or define `AIMG_STABILITY_KEY`, `AIMG_REPLICATE_KEY` or `AIMG_IDEOGRAM_KEY` in `wp-config.php`. Each service bills you directly.
+Pro adds **FLUX** through Replicate (FLUX.2 Pro, Max and Klein, FLUX 1.1 Pro) and **Ideogram** (4.5 and 4.0, strong at text inside images) to **Settings → AI Service**. Choose one as your AI service and add its API key there, or define `AIMG_REPLICATE_KEY` or `AIMG_IDEOGRAM_KEY` in `wp-config.php`. Each service bills you directly.
 
 ## Backup services
 

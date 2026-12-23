@@ -49,7 +49,7 @@ The free plugin makes featured images from templates, AI and stock photos, and f
 
 | Icon | Feature | Description |
 |---|---|---|
-| `sparkles` | Three more AI services | Stability AI, FLUX (through Replicate) and Ideogram next to OpenAI and Gemini, each with your own key. |
+| `sparkles` | Two more AI services | FLUX (through Replicate) and Ideogram next to OpenAI and Gemini, each with your own key. |
 | `shield-check` | Backup services | When your AI service fails or is busy, the next one in your list makes the image, and the log says why. |
 | `brain` | Smart prompts | GPT-6 Luna reads each post and describes a scene that fits it, so AI images match what the post is about, not just its title. |
 | `library` | Prompt library | Save prompts by name and reuse them on any post; compare one image from up to four services side by side. |
