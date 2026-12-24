@@ -67,7 +67,13 @@ class Test_Post_List extends AIMG_TestCase {
 		);
 		$this->assertSame( 'AI', PostList::source_label( $attachment ) );
 
-		Generator::mark_generated( $attachment, array( 'source' => 'unsplash' ) );
+		Generator::mark_generated(
+			$attachment,
+			array(
+				'source'   => 'unsplash',
+				'provider' => 'unsplash',
+			)
+		);
 		$this->assertSame( 'Stock', PostList::source_label( $attachment ) );
 	}
 

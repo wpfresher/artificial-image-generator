@@ -33,7 +33,8 @@ All endpoints use cookie authentication with a `wp_rest` nonce (or application p
 | `POST /aimg/v1/featured/{post}` | Generate a post's featured image with the automatic method |
 | `GET /aimg/v1/status/{post}` | Background job status for a post |
 | `GET /aimg/v1/stock` | Stock libraries and whether each has a key |
-| `GET /aimg/v1/stock/keywords` | Search keywords for a post |
+| `GET /aimg/v1/stock/keywords` | Search keywords for a title; add `post_id` to apply add-on keywords for that post |
+| `POST /aimg/v1/alt-text/{id}` | Write alt text for an image with AI |
 | `GET /aimg/v1/stock/{library}/search` | Search a library |
 | `POST /aimg/v1/stock/{library}/import` | Import a photo into the Media Library |
 | `POST /aimg/v1/stock/{library}/test` | Test a key |
@@ -84,7 +85,7 @@ add_filter( 'aimg_style_presets', function ( $styles ) {
 
 ## Stock photos
 
-- `aimg_stock_providers` *(filter)* — register a library (extend `ArtificialImageGenerator\Stock\Provider`).
+- `aimg_stock_providers` *(filter)* — register a library (extend `ArtificialImageGenerator\Stock\Provider`). Since 2.1.0 `key_mode()` may return `optional` or `none`, a `Photo` can carry `license` and `license_url`, and a provider that searches several libraries implements `Stock\AggregateInterface`.
 - `aimg_stock_keywords` / `aimg_stock_stop_words` *(filters)* — how keywords are taken from a title.
 - `aimg_stock_max_bytes` *(filter)* — the maximum download size.
 - `aimg_unsplash_app_name` *(filter)* — the app name in Unsplash attribution links.
@@ -110,6 +111,20 @@ add_filter( 'aimg_merge_tag_names', function ( $names ) {
     return $names;
 } );
 ```
+
+## Image effects (since 2.1.0)
+
+- `aimg_image_adjustments` *(filter)* — `( $clean, $adjust )`: sanitize your own adjustments, stored under `effects`.
+- `aimg_image_effects` *(action)* — `( $image, $effects, $canvas )`: change the GD image of a background or image layer.
+- `aimg.studio.imageEffects` / `aimg.studio.adjustmentFields` *(JS filters)* — the same effects on the Studio canvas, and their controls.
+
+## Image SEO (since 2.1.0)
+
+- `aimg_alt_text` *(filter)* — `( $alt, $attachment_id )`: AI alt text before it is saved. `aimg_alt_text_instructions` changes the instructions.
+- `aimg_social_image_applies` *(filter)* — `( $applies, $post_id )`: whether a post gets a social image. `aimg_social_image` filters the image, and `aimg_get_social_image( $post_id )` returns it.
+- `aimg_social_tags_handled` *(filter)* — return true when your theme or plugin prints the Open Graph tags.
+- `aimg_archive_image_id` *(filter)* — `( $image_id, $type, $id )`: the image of a term or author.
+- `aimg_get_archive_image_id()`, `aimg_get_term_image_id( $term_id )`, `aimg_get_author_image_id( $user_id )` — attachment IDs for theme files.
 
 ## Image modal
 

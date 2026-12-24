@@ -247,7 +247,12 @@ class Hybrid {
 	 * @return string
 	 */
 	private static function query( $layer, $post_id, $canvas ) {
-		$query = isset( $layer['query'] ) ? (string) $layer['query'] : '';
+		$query = isset( $layer['query'] ) ? trim( (string) $layer['query'] ) : '';
+
+		if ( $post_id && '{title}' === $query ) {
+			return Stock\Keywords::for_post( $post_id );
+		}
+
 		$query = $canvas && '' !== $query ? $canvas->merge( $query ) : $query;
 		$query = Stock\Keywords::from_text( $query );
 
@@ -290,6 +295,7 @@ class Hybrid {
 			array(
 				'per_page'    => 10,
 				'orientation' => $shape,
+				'no_credit'   => true, // The credit is not shown on the finished design.
 			)
 		);
 

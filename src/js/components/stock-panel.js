@@ -22,6 +22,10 @@ import { radioGridKeyDown, radioTabIndex } from './radio-grid';
 
 const data = () => window.aimgData || {};
 
+const providerLabel = ( id ) =>
+	( data().stock || [] ).find( ( provider ) => provider.id === id )?.label ||
+	id;
+
 const request = ( path, params ) => {
 	const query = new URLSearchParams( params || {} ).toString();
 
@@ -77,6 +81,7 @@ function NoKey( { provider } ) {
 export function StockPanel( {
 	provider,
 	postTitle,
+	postId = 0,
 	selected,
 	onSelect,
 	onInsert,
@@ -141,7 +146,7 @@ export function StockPanel( {
 		if ( ! provider.configured || ! postTitle ) {
 			return;
 		}
-		request( '/keywords', { title: postTitle } )
+		request( '/keywords', { title: postTitle, post_id: postId } )
 			.then( ( res ) => {
 				const terms = res?.query || '';
 				if ( terms ) {
@@ -318,6 +323,16 @@ export function StockPanel( {
 									)
 								: provider.label
 						),
+						photo.provider &&
+							photo.provider !== provider.id &&
+							el(
+								'span',
+								{
+									className:
+										'aimg-stock__badge aimg-stock__badge--source',
+								},
+								providerLabel( photo.provider )
+							),
 						photo.imported > 0 &&
 							el(
 								'span',

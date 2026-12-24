@@ -267,9 +267,16 @@ class Plugin {
 		new Bulk\Runner();
 		new Templates\Migrator();
 		new Log();
+		new Social();
+		new Archives();
 		new Templates\Installer();
 		new RestAPI();
 		new Abilities();
+
+		if ( class_exists( 'WooCommerce' ) ) {
+			new Compat\WooCommerce();
+		}
+
 		add_action( 'aimg_bulk_finished', array( Admin\ReviewRequest::class, 'record_bulk_run' ) );
 
 		// Load the admin classes if it's an admin area.
@@ -278,6 +285,7 @@ class Plugin {
 			new Admin\Bulk();
 			new Admin\Setup();
 			new Admin\PostList();
+			new Admin\Archives();
 			new Admin\Settings();
 			new Admin\Actions();
 			new Admin\Editor();

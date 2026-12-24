@@ -242,6 +242,10 @@ class Setup {
 
 		$stock = array();
 		foreach ( \ArtificialImageGenerator\Stock\Registry::all() as $provider ) {
+			if ( 'required' !== \ArtificialImageGenerator\Stock\Registry::key_mode( $provider ) ) {
+				continue;
+			}
+
 			$stock[] = array(
 				'id'    => $provider->get_id(),
 				'label' => $provider->get_label(),

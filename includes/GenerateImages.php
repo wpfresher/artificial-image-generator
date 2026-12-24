@@ -31,7 +31,7 @@ class GenerateImages {
 		// Runs after the post's meta (including a featured image chosen in the
 		// block editor) has been saved. On save_post the REST controller has not
 		// set the featured image yet, so has_post_thumbnail() would be false.
-		add_action( 'wp_after_insert_post', array( $this, 'generate_thumbnails' ) );
+		add_action( 'wp_after_insert_post', array( __CLASS__, 'generate_thumbnails' ) );
 		add_action( 'before_delete_post', array( $this, 'mark_deleting' ) );
 		add_action( 'delete_post_meta', array( $this, 'maybe_disable_auto_generation' ), 10, 3 );
 	}
@@ -79,7 +79,7 @@ class GenerateImages {
 	 *
 	 * @since 1.0.0
 	 */
-	public function generate_thumbnails( $post_id ) {
+	public static function generate_thumbnails( $post_id ) {
 		$post_type = get_post_type( $post_id );
 
 		if ( ! $post_type || ! Generator::get_post_type_rule( $post_type )['enabled'] ) {

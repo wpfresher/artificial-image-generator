@@ -112,7 +112,7 @@ class Background implements LayerInterface {
 		}
 
 		if ( isset( $layer['adjust'] ) ) {
-			Paint::adjust( $canvas->image, $layer['adjust'] );
+			Paint::adjust( $canvas->image, $layer['adjust'], $canvas );
 		}
 	}
 

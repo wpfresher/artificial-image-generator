@@ -1,10 +1,10 @@
 === Image Generator – AI Featured Images, Auto Thumbnails & Bulk Generate ===
 Contributors: beautifulplugins
-Tags: featured image, auto featured image, ai image generator, thumbnail, stock photos
+Tags: featured image, auto featured image, ai image generator, alt text, stock photos
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,7 @@ Stop switching between design tools, AI apps and stock photo sites. Stop publish
 - **Search free stock photos** from **Unsplash, Pexels and Pixabay** without leaving WordPress, imported with the photographer's credit.
 - **Combine them**: put a stock photo or an AI image under your own template design, so each post gets a different picture with your logo, colors and title.
 - **Auto-generate featured images** whenever a post or page is saved without one — from a template, AI or a stock photo.
+- **Look after image SEO**: AI alt text for images that have none, a 1200 × 630 social sharing image for every post, and images for categories, tags and authors.
 - **Insert images** straight into Image and Media & Text blocks while you write, or **set the featured image** with one click from the **AI Featured Image** sidebar panel.
 
 = Where Your Images Come From =
@@ -83,6 +84,18 @@ Write your prompt template once with tags like `{title}`, `{excerpt}`, `{categor
 
 ✅ **Image Shape, Quality and Variations**
 Choose square, landscape or portrait images and the quality level (and so the cost). In the editor, generate up to 4 variations and keep the one you like — the others are removed from the Media Library.
+
+✅ **AI Alt Text**
+Write alt text for one image in the Media Library, or for every image that has none from the Bulk Generate page, in your site's language. Uses your OpenAI or Gemini key; alt text you wrote is never changed.
+
+✅ **Social Sharing Images (Open Graph)**
+Give every post its own 1200 × 630 image for Facebook, X, LinkedIn and WhatsApp, drawn from the template you choose. Works with Yoast SEO, Rank Math, All in One SEO and SEOPress, or on its own.
+
+✅ **Category, Tag and Author Images**
+Draw an image for any category, tag, product category or author, and show it with a block pattern, the `[aimg_archive_image]` shortcode or a template function. WooCommerce products without an image can show their category's image instead of the grey placeholder.
+
+✅ **File Name and Title Patterns**
+Name new images after their post with patterns like `{title}-{site_name}`.
 
 ✅ **Cost Control**
 Decide which roles can use AI and set an hourly limit per user. Automatic AI images wait until a post is published, so drafts don't spend credit.
@@ -211,6 +224,12 @@ The editor buttons are built for Gutenberg, but the same modal is available in *
 = Does it work with SEO plugins like Yoast SEO, Rank Math, and All in One SEO? =
 **Yes.** Generated images are stored as standard Media Library attachments with proper alt text, so SEO plugins can read them, expose them in Open Graph and Twitter Card tags, and include them in sitemaps.
 
+= Can it write alt text for my images? =
+**Yes.** Click **Write alt text** next to an image in the Media Library, or use **Missing alt text** on the Bulk Generate page for all images without any. It needs an OpenAI or Gemini API key; each image is one small request to that service.
+
+= Can it create Open Graph images for social sharing? =
+**Yes.** Turn on social images under **Settings → Image SEO** and choose a template. Each post gets a 1200 × 630 `og:image` and `twitter:image`, through Yoast SEO, Rank Math, All in One SEO or SEOPress when one is active. An image you chose in the SEO plugin is kept.
+
 = Will it slow down my site? =
 **No.** Template rendering uses PHP's GD library (already loaded) and only runs when a post is saved without a featured image — or when you explicitly trigger it from the editor. Automatic AI images and stock photos are fetched in a single background task per post (Action Scheduler when available, otherwise WP-Cron), so saving a post never waits for an outside service. There's no frontend overhead.
 
@@ -266,6 +285,7 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 
 - **Template-based generation** runs entirely on your server. No data is sent to third parties, unless a template has a stock photo or AI image layer (then the same rules as below apply).
 - **AI generation** sends a prompt to OpenAI or Google Gemini, whichever you chose (or your configured endpoint): the prompt you type, or — for automatic AI images — one built from your prompt template, which by default includes the post's title and excerpt. No user or visitor data is transmitted.
+- **AI alt text** sends a copy of the image, and the title of the published post it belongs to, to OpenAI or Google Gemini. Only when you ask for it.
 - **Stock photo searches** send search terms to the library you use (Unsplash, Pexels or Pixabay). No user or visitor data is transmitted.
 - The plugin does not set cookies, track users, or load any external scripts on the frontend.
 
@@ -292,6 +312,18 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 16. Settings — stock photo API keys with Test Connection, and the library, orientation, size and credit options.
 
 == Changelog ==
+= 2.1.0 =
+* New: **AI alt text** for one image in the Media Library, or for every image without any on the Bulk Generate page, with your OpenAI or Gemini key. **Missing alt text** filter in the Media Library.
+* New: **Social sharing images**: a 1200 × 630 image per post from a template you choose, for og:image and twitter:image, with Yoast SEO, Rank Math, All in One SEO, SEOPress or on its own.
+* New: **Category, tag and author images** from a template, one at a time or in bulk, with a block pattern, the `[aimg_archive_image]` shortcode and `aimg_get_archive_image_id()`.
+* New: File name and image title patterns for new images, such as `{title}-{site_name}`.
+* New: WooCommerce products without an image can show their category's image instead of the grey placeholder.
+* New: **Image SEO** tab in Settings.
+* Enhance: Stock photos under a Creative Commons Attribution license always keep their credit in the caption.
+* Fix: Stock photos were labelled "AI" in the post list and the Media Library.
+* Dev: Filters `aimg_alt_text`, `aimg_alt_text_instructions`, `aimg_social_image`, `aimg_social_image_applies`, `aimg_social_tags_handled`, `aimg_archive_image_id` and `aimg_image_adjustments`, action `aimg_image_effects`, JS filters `aimg.studio.imageEffects` and `aimg.studio.adjustmentFields`.
+* Dev: Stock libraries can work without a key (`Provider::key_mode()`), carry a photo license, and search several libraries at once (`Stock\AggregateInterface`). REST `/alt-text`, and `post_id` for `/stock/keywords`.
+
 = 2.0.0 =
 * New: **Generation log** under **Settings → Log**: every attempt to make an image (automatic, bulk, editor, AI agents) with its post, source, service and the reason when it failed. Keeps the last 500.
 * New: Requests to OpenAI, Gemini and the stock libraries are retried when the service is busy (429 and 5xx), waiting as long as the service asks. Bulk Generate pauses on rate limits instead of failing posts.
@@ -466,6 +498,9 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+Adds AI alt text, social sharing images, and category and author images, all free under Settings → Image SEO. Everything is off until you turn it on or click the button.
 
 = 2.0.0 =
 Every template now draws from its Template Studio design; templates from before 1.7 are converted on update. If Site Health lists templates that may look different, open and save them in the Template Studio. Adds a generation log, automatic retries and multi-select in the Template Studio.

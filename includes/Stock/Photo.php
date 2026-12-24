@@ -69,6 +69,22 @@ class Photo {
 	public $photographer_url = '';
 
 	/**
+	 * License name, e.g. CC BY 4.0, or '' for the library's own license.
+	 *
+	 * @since 2.1.0
+	 * @var string
+	 */
+	public $license = '';
+
+	/**
+	 * License text URL.
+	 *
+	 * @since 2.1.0
+	 * @var string
+	 */
+	public $license_url = '';
+
+	/**
 	 * Description, used as alt text.
 	 *
 	 * @var string
@@ -130,6 +146,7 @@ class Photo {
 			'photographerUrl' => esc_url_raw( $this->photographer_url ),
 			'description'     => $this->description,
 			'color'           => $this->color,
+			'license'         => $this->license,
 		);
 	}
 }

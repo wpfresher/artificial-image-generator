@@ -685,6 +685,7 @@ export function AIMGModal( {
 					title: photo.description,
 				} );
 				return el( StockPanel, {
+					postId: postContext ? postContext.postId : 0,
 					provider,
 					postTitle,
 					isLoading: props.isLoading,

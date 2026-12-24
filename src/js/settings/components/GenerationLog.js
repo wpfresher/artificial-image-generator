@@ -14,6 +14,7 @@ const SOURCES = {
 	stock: __( 'Stock', 'artificial-image-generator' ),
 	prompt: __( 'AI', 'artificial-image-generator' ),
 	auto: __( 'AI', 'artificial-image-generator' ),
+	alt: __( 'Alt text', 'artificial-image-generator' ),
 };
 
 export default function GenerationLog() {

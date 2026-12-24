@@ -383,6 +383,16 @@ $aimg-muted:         #6b7280;
 	font-size: 11px;
 }
 
+.aimg-stock__badge--source,
+.aimg-stock__badge--source + .aimg-stock__badge {
+	left: auto;
+	right: 4px;
+}
+
+.aimg-stock__badge--source + .aimg-stock__badge {
+	top: 26px;
+}
+
 .aimg-stock__sentinel {
 	grid-column: 1 / -1;
 	height: 1px;

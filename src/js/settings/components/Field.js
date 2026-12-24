@@ -206,6 +206,9 @@ function SecretField( {
 				</p>
 			) }
 			<p className="components-base-control__help">{ help }</p>
+			{ field.help && (
+				<p className="components-base-control__help">{ field.help }</p>
+			) }
 			{ secret.saved && ! secret.constant && (
 				<CheckboxControl
 					__nextHasNoMarginBottom

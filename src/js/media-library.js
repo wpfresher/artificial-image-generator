@@ -41,6 +41,14 @@ import { AIMGModal, useGenerator } from './components/aimg-modal';
 					props: { aimg_generated: '1' },
 					priority: 20,
 				},
+				noAlt: {
+					text: __(
+						'Missing alt text',
+						'artificial-image-generator'
+					),
+					props: { aimg_generated: 'no_alt' },
+					priority: 30,
+				},
 			};
 		},
 	} );

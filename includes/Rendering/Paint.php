@@ -308,10 +308,11 @@ class Paint {
 	 *
 	 * @param \GdImage|resource $image  Image.
 	 * @param array|null        $adjust Adjustments from Schema::adjustments().
+	 * @param Canvas|null       $canvas Canvas the image is for.
 	 *
 	 * @return void
 	 */
-	public static function adjust( $image, $adjust ) {
+	public static function adjust( $image, $adjust, $canvas = null ) {
 		if ( ! $adjust || ! function_exists( 'imagefilter' ) ) {
 			return;
 		}
@@ -357,6 +358,20 @@ class Paint {
 			}
 
 			imagealphablending( $image, true );
+		}
+
+		if ( ! empty( $adjust['effects'] ) ) {
+			/**
+			 * Fires to apply an add-on's image effects, in place. The Template Studio's
+			 * counterpart is the JS filter `aimg.studio.imageEffects`.
+			 *
+			 * @param \GdImage|resource $image   Image.
+			 * @param array             $effects Effects from the layer's adjustments.
+			 * @param Canvas|null       $canvas  Canvas; `background` is the template's color.
+			 *
+			 * @since 2.1.0
+			 */
+			do_action( 'aimg_image_effects', $image, $adjust['effects'], $canvas );
 		}
 	}
 

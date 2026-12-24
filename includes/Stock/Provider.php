@@ -57,12 +57,22 @@ abstract class Provider implements ProviderInterface {
 	}
 
 	/**
-	 * Whether an API key is set.
+	 * Whether the library needs an API key: 'required', 'optional' (more requests with one) or 'none'.
+	 *
+	 * @since 2.1.0
+	 * @return string
+	 */
+	public function key_mode() {
+		return 'required';
+	}
+
+	/**
+	 * Whether the library can be searched: it has its API key, or needs none.
 	 *
 	 * @return bool
 	 */
 	public function is_configured() {
-		return '' !== $this->get_key();
+		return 'required' !== $this->key_mode() || '' !== $this->get_key();
 	}
 
 	/**
