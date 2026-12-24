@@ -41,6 +41,7 @@ class RestAPI {
 		( new Admin\LogController() )->register_routes( self::REST_NAMESPACE );
 		( new Bulk\RestController() )->register_routes( self::REST_NAMESPACE );
 		Admin\Setup::register_routes( self::REST_NAMESPACE );
+		AltText::register_routes( self::REST_NAMESPACE );
 
 		register_rest_route(
 			self::REST_NAMESPACE,

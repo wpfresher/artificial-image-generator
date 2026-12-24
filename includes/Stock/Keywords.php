@@ -22,12 +22,13 @@ class Keywords {
 	/**
 	 * Search terms from a post's title, falling back to its first tag or category.
 	 *
-	 * @param int $post_id Post ID.
+	 * @param int    $post_id Post ID.
+	 * @param string $title   Title to use instead of the saved one, e.g. while editing.
 	 *
 	 * @return string
 	 */
-	public static function for_post( $post_id ) {
-		$query = self::from_text( aimg_get_plain_title( $post_id ) );
+	public static function for_post( $post_id, $title = '' ) {
+		$query = self::from_text( '' !== $title ? $title : aimg_get_plain_title( $post_id ) );
 
 		if ( '' === $query ) {
 			foreach ( array( 'post_tag', 'category' ) as $taxonomy ) {

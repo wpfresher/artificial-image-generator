@@ -10,7 +10,7 @@ Focus Keyword: Image Generator settings
 
 # Settings
 
-All settings live under **Image Generator → Settings**, in five tabs. Click **Save settings** at the bottom to save them. The **Log** tab has nothing to save.
+All settings live under **Image Generator → Settings**, in six tabs. Click **Save settings** at the bottom to save them. The **Log** tab has nothing to save.
 
 ## General Settings
 
@@ -57,6 +57,17 @@ Search free photos from Unsplash, Pexels and Pixabay in the editor and the Media
 - **Photo Orientation** — Landscape (default), Portrait or Square, for automatic stock images.
 - **Import Size** — Regular (about 1080–1900 px wide), Large (up to 2400 px wide, default) or Original (largest file).
 - **Credit** — add the photographer credit to the image caption. The credit is always saved with the image, even when this is off.
+- **Openverse API key (optional)**, **Licenses for Openverse and Wikimedia Commons** and **Smart keywords** (Pro) — see [Stock Photos](https://beautifulplugins.com/docs/image-generator/stock-photos/).
+
+## Image SEO
+
+Alt text, social sharing images, archive images and file names. See [Image SEO & Social Images](https://beautifulplugins.com/docs/image-generator/image-seo/).
+
+- **File name pattern** and **Image title pattern** — names for new images, with tags such as `{title}` and `{site_name}`. Empty keeps the standard names.
+- **Create a social sharing image for every post** — a 1200 × 630 image used as `og:image` and `twitter:image`. Off by default.
+- **Social image template** — the template it is drawn from. No social images are made until you choose one.
+- **Archive image template** — for category, tag and author images.
+- **Show a category image for products without an image** — shown when WooCommerce is active.
 
 ## Log
 

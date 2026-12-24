@@ -159,7 +159,7 @@ function duotoneFilter( dark, light ) {
 	};
 }
 
-function applyAdjustments( node, adjust ) {
+function applyAdjustments( node, adjust, ctx ) {
 	if ( ! adjust ) {
 		return;
 	}
@@ -183,6 +183,17 @@ function applyAdjustments( node, adjust ) {
 	if ( adjust.duotone ) {
 		filters.push(
 			duotoneFilter( adjust.duotone.dark, adjust.duotone.light )
+		);
+	}
+	if ( adjust.effects ) {
+		// Add-ons return functions that change ImageData in place, like Konva filters.
+		filters.push(
+			...wp.hooks.applyFilters(
+				'aimg.studio.imageEffects',
+				[],
+				adjust.effects,
+				ctx
+			)
 		);
 	}
 	if ( filters.length ) {
@@ -283,7 +294,7 @@ function drawBackground( layer, ctx ) {
 	}
 
 	if ( layer.adjust && Object.values( layer.adjust ).some( Boolean ) ) {
-		applyAdjustments( group, layer.adjust );
+		applyAdjustments( group, layer.adjust, ctx );
 	}
 	return group;
 }
@@ -322,7 +333,7 @@ function drawImage( layer, ctx ) {
 		placeImage( img, w, h, layer.fit, layer.anchor, layer.focal )
 	);
 	node.opacity( layer.opacity );
-	applyAdjustments( node, layer.adjust );
+	applyAdjustments( node, layer.adjust, ctx );
 
 	if ( layer.mask && layer.mask !== 'none' ) {
 		const clip = new Konva.Group( {

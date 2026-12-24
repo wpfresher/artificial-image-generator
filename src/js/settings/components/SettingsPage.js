@@ -100,7 +100,7 @@ export default function SettingsPage() {
 					</h1>
 					<p className="aimg-page__subtitle">
 						{ __(
-							'Automatic featured images, the AI service and stock photo libraries.',
+							'Automatic featured images, the AI service, stock photos and image SEO.',
 							'artificial-image-generator'
 						) }
 					</p>

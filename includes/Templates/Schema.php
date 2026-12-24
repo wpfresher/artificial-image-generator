@@ -349,7 +349,7 @@ class Schema {
 		$dark    = self::color( isset( $duotone['dark'] ) ? $duotone['dark'] : '' );
 		$light   = self::color( isset( $duotone['light'] ) ? $duotone['light'] : '' );
 
-		return array(
+		$clean = array(
 			'brightness' => self::number( isset( $adjust['brightness'] ) ? $adjust['brightness'] : 0, -100, 100 ),
 			'contrast'   => self::number( isset( $adjust['contrast'] ) ? $adjust['contrast'] : 0, -100, 100 ),
 			'blur'       => (int) self::number( isset( $adjust['blur'] ) ? $adjust['blur'] : 0, 0, 10 ),
@@ -359,6 +359,21 @@ class Schema {
 				'light' => $light,
 			) : null,
 		);
+
+		// Effects of add-ons; drawn on the aimg_image_effects action.
+		if ( ! empty( $adjust['effects'] ) && is_array( $adjust['effects'] ) ) {
+			$clean['effects'] = self::unknown_value( $adjust['effects'] );
+		}
+
+		/**
+		 * Filter the cleaned image adjustments, e.g. to check an add-on's `effects`.
+		 *
+		 * @param array $clean  Clean adjustments.
+		 * @param array $adjust Submitted adjustments.
+		 *
+		 * @since 2.1.0
+		 */
+		return apply_filters( 'aimg_image_adjustments', $clean, $adjust );
 	}
 
 	/**

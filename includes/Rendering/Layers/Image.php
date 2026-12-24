@@ -120,7 +120,7 @@ class Image implements LayerInterface {
 			imagedestroy( $source );
 
 			if ( isset( $layer['adjust'] ) ) {
-				Paint::adjust( $image, $layer['adjust'] );
+				Paint::adjust( $image, $layer['adjust'], $canvas );
 			}
 
 			if ( isset( $layer['mask'] ) && 'none' !== $layer['mask'] ) {

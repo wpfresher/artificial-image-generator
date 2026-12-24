@@ -40,10 +40,15 @@ class RestController {
 				'callback'            => array( $this, 'keywords' ),
 				'permission_callback' => array( $this, 'can_upload' ),
 				'args'                => array(
-					'title' => array(
+					'title'   => array(
 						'type'              => 'string',
 						'default'           => '',
 						'sanitize_callback' => 'aimg_plain_text',
+					),
+					'post_id' => array(
+						'type'              => 'integer',
+						'default'           => 0,
+						'sanitize_callback' => 'absint',
 					),
 				),
 			)
@@ -211,7 +216,11 @@ class RestController {
 	 * @return \WP_REST_Response
 	 */
 	public function keywords( \WP_REST_Request $request ) {
-		return rest_ensure_response( array( 'query' => Keywords::from_text( (string) $request->get_param( 'title' ) ) ) );
+		$title   = (string) $request->get_param( 'title' );
+		$post_id = absint( $request->get_param( 'post_id' ) );
+		$query   = $post_id && current_user_can( 'edit_post', $post_id ) ? Keywords::for_post( $post_id, $title ) : Keywords::from_text( $title );
+
+		return rest_ensure_response( array( 'query' => $query ) );
 	}
 
 	/**

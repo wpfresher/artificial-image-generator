@@ -47,6 +47,14 @@ Use **Image Generator → Bulk Generate**: pick the posts, preview and start. Fo
 **Can it cover products and custom post types?**
 Yes. Every post type with featured images — WooCommerce products included — can be turned on under **Settings → Automatic Images**, each with its own method and template.
 
+## Alt text and social images
+
+**Can it write alt text for images I already have?**
+Yes, with an OpenAI or Gemini key: use **Missing alt text** on the Bulk Generate page. See [Image SEO & Social Images](https://beautifulplugins.com/docs/image-generator/image-seo/).
+
+**A shared post shows the old image, or none.**
+Social sites keep the first image they saw. Refresh the post in Facebook's Sharing Debugger or LinkedIn's Post Inspector. Also check that a **Social image template** is chosen under **Settings → Image SEO**; older posts get their image after their next visit.
+
 ## Templates
 
 **The title is too small or cut off with "…".**

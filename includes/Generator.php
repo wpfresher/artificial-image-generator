@@ -791,18 +791,22 @@ class Generator {
 			$ext = 'webp';
 		}
 
-		$slug = sanitize_title( $title );
+		$named = Naming::filename( $title, (int) $parent_id );
+		$slug  = sanitize_title( $title );
 		if ( '' === $slug ) {
 			$slug = 'ai-generated';
+		}
+		if ( '' === $named ) {
+			$named = mb_substr( $slug, 0, 80 ) . '-' . wp_generate_password( 6, false, false );
 		}
 
 		$id = media_handle_sideload(
 			array(
-				'name'     => mb_substr( $slug, 0, 80 ) . '-' . wp_generate_password( 6, false, false ) . '.' . $ext,
+				'name'     => $named . '.' . $ext,
 				'tmp_name' => $tmp,
 			),
 			(int) $parent_id,
-			$title
+			Naming::title( $title, (int) $parent_id )
 		);
 
 		if ( is_wp_error( $id ) ) {
@@ -1071,13 +1075,14 @@ class Generator {
 			)
 		);
 
-		$title = '' !== $args['title'] ? $args['title'] : basename( $filepath );
-		$mime  = function_exists( 'mime_content_type' ) ? mime_content_type( $filepath ) : '';
+		$title    = '' !== $args['title'] ? $args['title'] : basename( $filepath );
+		$filepath = Naming::rename( $filepath, $title, (int) $args['parent'] );
+		$mime     = function_exists( 'mime_content_type' ) ? mime_content_type( $filepath ) : '';
 
 		$attachment_id = wp_insert_attachment(
 			array(
 				'post_mime_type' => $mime ? $mime : 'image/png',
-				'post_title'     => $title,
+				'post_title'     => Naming::title( $title, (int) $args['parent'] ),
 				'post_content'   => '',
 				'post_status'    => 'inherit',
 			),

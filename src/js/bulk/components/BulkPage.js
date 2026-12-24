@@ -4,6 +4,7 @@ const apiFetch = wp.apiFetch;
 const { Notice, Spinner } = wp.components;
 const { applyFilters } = wp.hooks;
 
+import AltText from './AltText';
 import Filters from './Filters';
 import Progress from './Progress';
 import ProTeaser from './ProTeaser';
@@ -70,6 +71,7 @@ export default function BulkPage() {
 		body = (
 			<>
 				<Filters data={ data } onStart={ setRun } />
+				<AltText />
 				<ProTeaser />
 			</>
 		);
@@ -84,7 +86,7 @@ export default function BulkPage() {
 					</h1>
 					<p className="aimg-page__subtitle">
 						{ __(
-							'Create featured images for posts you already have. Runs in the background; you can leave this page.',
+							'Create featured images for posts you already have, in the background, and write missing alt text.',
 							'artificial-image-generator'
 						) }
 					</p>

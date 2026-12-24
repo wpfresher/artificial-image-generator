@@ -10,7 +10,7 @@
   Meta Description: Give every WordPress post a featured image: on-brand templates drawn on your server, AI images with OpenAI or Google Gemini, free Unsplash, Pexels and Pixabay photos, and Bulk Generate for old posts — free.
   Focus Keyword: featured image generator for WordPress
 
-  Every fact here comes from Image Generator 1.9.3. Do not add features that haven't shipped.
+  Every fact here comes from Image Generator 2.1.0. Do not add features that haven't shipped.
 -->
 
 # Hero
@@ -46,6 +46,8 @@ The free plugin is complete: the Template Studio, AI images, stock photos, autom
 | `layout-template` | Premium designs | Ten designs, from product reviews and sales to podcast episodes, quotes and listicles. |
 | `calendar-clock` | Scheduled bulk runs | Save Bulk Generate filters as a daily or weekly schedule, with an email summary. |
 | `refresh-cw` | Regenerate on title change | Template images follow the post title; the old image is kept. |
+| `search` | More stock libraries | Openverse and Wikimedia Commons without a key, and one search across all five libraries. |
+| `blend` | Photo effects | Soft focus, gradient map and color matching, so every photo fits your brand. |
 | `wallet` | Monthly AI budget | Bulk runs pause at your limit, with hourly limits per role and a usage report. |
 
 [See Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/)
@@ -73,6 +75,10 @@ Image Generator gives every post a featured image from your own designs, from AI
 - **Block editor integration**: a **Generate image** button in WordPress's own Featured image panel, a ✨ button on Image and Media & Text blocks, and an **AI Featured Image** panel in the sidebar.
 - **Media Library generator**: the same modal from **Media → Library → Generate Image**, so it works with any page builder, plus a **Made by Image Generator** filter that shows each image's source.
 - **Guided setup**: choose where images come from, add a key if needed, pick a design and preview it on your latest post. A ready-made template is installed so automatic images work right away.
+- **AI alt text**: write missing alt text for one image or your whole Media Library, in your site's language, with your own OpenAI or Gemini key.
+- **Social sharing images**: a 1200 × 630 Open Graph image for every post, drawn from your template, with Yoast SEO, Rank Math, All in One SEO, SEOPress or on its own.
+- **Category, tag and author images**: draw one for every archive, and show a category image for WooCommerce products that have none.
+- **File name patterns**: new images named after their post, such as `{title}-{site_name}`.
 - **Cost control**: choose which roles can use AI, set an hourly limit per user, and only spend credits once a post is published.
 - **Generation log and retries**: see every image attempt and why one failed, in Settings → Log. Busy AI and stock services are retried automatically, and Bulk Generate waits out rate limits.
 - **Ready for AI agents**: on WordPress 6.9+, Claude, ChatGPT or Cursor can list your templates and generate featured images through the MCP Adapter, with the same permissions as the REST API.
@@ -180,8 +186,11 @@ Yes. Automatic featured images work with every editor because they run when Word
 **Does it work with WooCommerce?**
 Yes. Turn on automatic images for products, with their own method and template. With Pro, templates can show the price, sale percentage and rating.
 
+**Can it write alt text and Open Graph images?**
+Yes, both are free. Alt text needs your own OpenAI or Gemini key; social images are drawn on your server from a template.
+
 **What is sent to outside services?**
-Nothing for template images. AI generation sends only the prompt to the AI service you chose. Stock photo searches send only the search terms. No visitor data is ever sent.
+Nothing for template images. AI generation sends only the prompt to the AI service you chose, and AI alt text sends the image and its post's title. Stock photo searches send only the search terms. No visitor data is ever sent.
 
 ---
 

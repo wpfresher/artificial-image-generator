@@ -3,6 +3,7 @@
 namespace ArtificialImageGenerator\Stock;
 
 use ArtificialImageGenerator\Generator;
+use ArtificialImageGenerator\Naming;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
@@ -55,6 +56,8 @@ class Importer {
 			)
 		);
 
+		list( $provider_id, $photo_id ) = self::resolve( $provider_id, $photo_id );
+
 		$provider = Registry::get( $provider_id );
 
 		if ( ! $provider ) {
@@ -100,21 +103,24 @@ class Importer {
 
 		$provider->track_download( $photo );
 
-		$alt  = '' !== $photo->description ? $photo->description : aimg_plain_text( $args['query'] );
-		$slug = sanitize_title( mb_substr( '' !== $alt ? $alt : $provider->get_label(), 0, 60 ) );
-		$post = array();
+		$alt   = '' !== $photo->description ? $photo->description : aimg_plain_text( $args['query'] );
+		$slug  = sanitize_title( mb_substr( '' !== $alt ? $alt : $provider->get_label(), 0, 60 ) );
+		$name  = Naming::filename( '' !== $alt ? $alt : $provider->get_label(), absint( $args['post_id'] ) );
+		$title = Naming::title( $alt, absint( $args['post_id'] ) );
+		$post  = array();
 
-		if ( 'yes' === aimg_get_settings( 'stock_attribution', 'yes' ) ) {
+		// CC BY photos may only be used with a visible credit.
+		if ( 'yes' === aimg_get_settings( 'stock_attribution', 'yes' ) || 0 === strpos( $photo->license, 'CC BY' ) ) {
 			$post['post_excerpt'] = $provider->get_attribution( $photo );
 		}
 
 		$id = media_handle_sideload(
 			array(
-				'name'     => ( '' !== $slug ? $slug : 'photo' ) . '-' . $provider_id . '-' . sanitize_file_name( $photo->id ) . '.' . $checked,
+				'name'     => ( '' !== $name ? $name : ( '' !== $slug ? $slug : 'photo' ) . '-' . $provider_id . '-' . sanitize_file_name( $photo->id ) ) . '.' . $checked,
 				'tmp_name' => $tmp,
 			),
 			absint( $args['post_id'] ),
-			'' !== $alt ? $alt : null,
+			'' !== $title ? $title : null,
 			$post
 		);
 
@@ -141,6 +147,8 @@ class Importer {
 				'photographer_url' => esc_url_raw( $photo->photographer_url ),
 				'page_url'         => esc_url_raw( $photo->page_url ),
 				'size'             => $size,
+				'license'          => sanitize_text_field( $photo->license ),
+				'license_url'      => esc_url_raw( $photo->license_url ),
 				'attribution'      => wp_kses( $provider->get_attribution( $photo ), array( 'a' => array( 'href' => true ) ) ),
 			)
 		);
@@ -158,6 +166,21 @@ class Importer {
 	}
 
 	/**
+	 * The library a photo really comes from, for providers that search several.
+	 *
+	 * @param string $provider_id Provider ID.
+	 * @param string $photo_id    Photo ID.
+	 *
+	 * @return string[] Provider ID and photo ID.
+	 */
+	private static function resolve( $provider_id, $photo_id ) {
+		$provider = Registry::get( $provider_id );
+		$resolved = $provider instanceof AggregateInterface ? $provider->resolve( (string) $photo_id ) : null;
+
+		return $resolved ? $resolved : array( $provider_id, $photo_id );
+	}
+
+	/**
 	 * The attachment already imported for a photo.
 	 *
 	 * @param string $provider_id Provider ID.
@@ -166,6 +189,8 @@ class Importer {
 	 * @return int Attachment ID, or 0.
 	 */
 	public static function find( $provider_id, $photo_id ) {
+		list( $provider_id, $photo_id ) = self::resolve( $provider_id, $photo_id );
+
 		$ids = get_posts(
 			array(
 				'post_type'        => 'attachment',
