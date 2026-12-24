@@ -614,13 +614,7 @@ class RestController {
 		$format = $document['output']['format'];
 
 		ob_start();
-		if ( 'jpeg' === $format ) {
-			imagejpeg( $image, null, $document['output']['quality'] );
-		} elseif ( 'webp' === $format ) {
-			imagewebp( $image, null, $document['output']['quality'] );
-		} else {
-			imagepng( $image );
-		}
+		GdRenderer::write( $image, null, $format, $document['output']['quality'] );
 		$bytes = (string) ob_get_clean();
 		imagedestroy( $image );
 

@@ -69,6 +69,14 @@ Alt text, social sharing images, archive images and file names. See [Image SEO &
 - **Archive image template** — for category, tag and author images.
 - **Show a category image for products without an image** — shown when WooCommerce is active.
 
+## Optimize
+
+Conversion and the watermark. Nothing is changed until you start it. See [Optimize Images](https://beautifulplugins.com/docs/image-generator/optimize-images/).
+
+- **Convert images to** — WebP or AVIF, preselected on the Optimize Images page.
+- **Quality** — 1–100, 82 by default.
+- **Watermark** — none, a text or a logo, with its position, width (in percent of the image) and opacity.
+
 ## Log
 
 The **Log** tab lists the last 500 attempts to make an image — automatic, Bulk Generate, the editor buttons and AI agents — newest first. Each row shows when it happened, the post, the source (template, AI or stock photo), the service and model, and the result: a thumbnail of the image that was made, or the reason it failed (for example a missing API key, the hourly AI limit or an error from the service).

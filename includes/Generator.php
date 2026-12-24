@@ -789,6 +789,8 @@ class Generator {
 			$ext = 'jpg';
 		} elseif ( 'image/webp' === $mime ) {
 			$ext = 'webp';
+		} elseif ( 'image/avif' === $mime ) {
+			$ext = 'avif';
 		}
 
 		$named = Naming::filename( $title, (int) $parent_id );

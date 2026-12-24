@@ -104,16 +104,34 @@ class GdRenderer {
 		$filename = wp_unique_filename( $upload_dir['path'], $basename . '.' . $extension );
 		$filepath = aimg_uploads_path( trailingslashit( $upload_dir['path'] ) . $filename );
 
-		if ( 'jpeg' === $format ) {
-			$saved = imagejpeg( $image, $filepath, $quality );
-		} elseif ( 'webp' === $format ) {
-			$saved = imagewebp( $image, $filepath, $quality );
-		} else {
-			$saved = imagepng( $image, $filepath );
-		}
+		$saved = self::write( $image, $filepath, $format, $quality );
 
 		imagedestroy( $image );
 
 		return $saved ? $filepath : false;
+	}
+
+	/**
+	 * Write an image to a file, or to the output when there is no path.
+	 *
+	 * @param \GdImage|resource $image   Image.
+	 * @param string|null       $path    Path, or null for the output.
+	 * @param string            $format  png, jpeg, webp or avif.
+	 * @param int               $quality Quality, 1–100. Not used for PNG.
+	 *
+	 * @since 2.2.0
+	 * @return bool
+	 */
+	public static function write( $image, $path, $format, $quality ) {
+		switch ( $format ) {
+			case 'jpeg':
+				return imagejpeg( $image, $path, $quality );
+			case 'webp':
+				return imagewebp( $image, $path, $quality );
+			case 'avif':
+				return imageavif( $image, $path, $quality );
+			default:
+				return imagepng( $image, $path );
+		}
 	}
 }

@@ -1,0 +1,94 @@
+// Optimize Images page.
+$aimg-accent: #6d3df5;
+
+.aimg-optimise {
+	margin-bottom: 48px;
+
+	.components-notice {
+		margin: 16px 0;
+	}
+
+	&__card {
+		margin-bottom: 24px;
+		padding: 24px;
+		background: #fff;
+		border: 1px solid #e0e0e0;
+		border-radius: 8px;
+
+		h2 {
+			margin: 0 0 8px;
+			font-size: 16px;
+		}
+	}
+
+	&__fields {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px 24px;
+		margin: 16px 0;
+
+		@media (max-width: 782px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	&__count {
+		font-weight: 600;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+		margin-top: 16px;
+	}
+
+	&__bar {
+		height: 8px;
+		overflow: hidden;
+		background: #f0f0f0;
+		border-radius: 4px;
+
+		span {
+			display: block;
+			height: 100%;
+			background: $aimg-accent;
+			transition: width 0.3s ease;
+		}
+	}
+
+	&__images {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+		gap: 16px;
+		max-height: 560px;
+		margin: 12px 0;
+		overflow: auto;
+
+		li {
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+			margin: 0;
+			color: #757575;
+			font-size: 12px;
+		}
+
+		img {
+			display: block;
+			width: 100%;
+			aspect-ratio: 16 / 9;
+			object-fit: cover;
+			background: #f0f0f0;
+			border-radius: 4px;
+		}
+
+		.components-checkbox-control__label {
+			overflow: hidden;
+			color: #1e1e1e;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+	}
+}

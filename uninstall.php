@@ -103,6 +103,8 @@ function aimg_uninstall_site() {
 		@rmdir( $social_folder ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Stays when something else is in it.
 	}
 	delete_post_meta_by_key( '_aimg_social_image' );
+	// What an edited image was made from (_aimg_original) stays, so its original can still be restored after a reinstall.
+	delete_post_meta_by_key( '_aimg_optimise_skipped' );
 	delete_metadata( 'term', 0, '_aimg_archive_image', '', true );
 	delete_metadata( 'user', 0, '_aimg_archive_image', '', true );
 
