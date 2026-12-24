@@ -2,24 +2,27 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Image Generator 1.8.5\n"
+"Project-Id-Version: Image Generator 2.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/artificial-image-generator\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-15T15:11:23+00:00\n"
+"POT-Creation-Date: 2026-12-24T20:06:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: artificial-image-generator\n"
 
 #. Plugin Name of the plugin
 #: artificial-image-generator.php
-#: includes/Admin/Admin.php:37
-#: includes/Admin/Admin.php:38
-#: includes/Admin/Settings.php:88
-#: includes/Templates/Migrator.php:249
+#: includes/Abilities.php:46
+#: includes/Admin/Admin.php:187
+#: includes/Admin/Admin.php:188
+#: includes/Admin/Archives.php:173
+#: includes/Admin/views/header.php:22
+#: includes/Admin/views/header.php:25
+#: includes/Templates/Migrator.php:338
 msgid "Image Generator"
 msgstr ""
 
@@ -43,450 +46,722 @@ msgstr ""
 msgid "https://beautifulplugins.com"
 msgstr ""
 
-#: includes/Admin/Actions.php:61
-msgid "You do not have permission to process this action"
+#: includes/Abilities.php:47
+msgid "Featured images from templates, AI and stock photos."
 msgstr ""
 
-#: includes/Admin/Actions.php:72
-msgid "Template duplicated as a draft."
+#: includes/Abilities.php:61
+msgid "List image templates"
 msgstr ""
 
-#: includes/Admin/Actions.php:83
-msgid "Automatic featured images now use this template."
+#: includes/Abilities.php:62
+msgid "Lists the published image templates with their size, the merge tags they use and whether they are the default. Use an ID with render-template."
 msgstr ""
 
-#: includes/Admin/Actions.php:84
-msgid "Automatic featured images now use a random template."
+#: includes/Abilities.php:85
+msgid "Render an image template"
 msgstr ""
 
-#: includes/Admin/Actions.php:100
-msgid "Template deleted."
+#: includes/Abilities.php:86
+msgid "Draws a template on the server with the given merge-tag values (or a post's values) and adds the image to the Media Library. Templates with stock or AI photo layers are refused. Does not set a featured image."
 msgstr ""
 
-#: includes/Admin/Admin.php:48
-#: includes/Admin/Admin.php:49
-#: includes/Admin/views/img-templates.php:22
-msgid "Image Templates"
+#: includes/Abilities.php:93
+msgid "Template ID from list-templates; 0 picks the template the plugin would use for the post."
 msgstr ""
 
-#: includes/Admin/Admin.php:72
-#: includes/Admin/Admin.php:73
-msgid "Upgrade to Pro"
+#: includes/Abilities.php:98
+msgid "Post that supplies the values of tags not given, and the attachment parent."
 msgstr ""
 
-#: includes/Admin/Admin.php:89
-#: includes/Admin/Settings.php:64
-#: includes/Admin/Settings.php:65
-#: includes/Admin/Settings.php:87
+#: includes/Abilities.php:103
+msgid "Merge-tag values, e.g. {\"title\": \"Step 1\", \"custom_field:price\": \"$9\"}."
+msgstr ""
+
+#: includes/Abilities.php:136
+msgid "Generate a featured image"
+msgstr ""
+
+#: includes/Abilities.php:137
+msgid "Makes a post's featured image with its configured method and sets it. Templates finish at once; AI and stock photos run in the background and return status \"queued\". May use the site's AI credits."
+msgstr ""
+
+#: includes/Abilities.php:144
+msgid "Post ID."
+msgstr ""
+
+#: includes/Admin/Actions.php:57
+msgid "You do not have permission to export this template."
+msgstr ""
+
+#: includes/Admin/Admin.php:96
+#: includes/Admin/views/sidebar.php:37
+msgid "Templates"
+msgstr ""
+
+#: includes/Admin/Admin.php:97
+msgid "Add New"
+msgstr ""
+
+#: includes/Admin/Admin.php:98
+#: includes/Admin/Bulk.php:38
+#: includes/Admin/Bulk.php:39
+#: includes/Admin/Bulk.php:96
+msgid "Bulk Generate"
+msgstr ""
+
+#: includes/Admin/Admin.php:99
+#: includes/Admin/Admin.php:236
+#: includes/Admin/Settings.php:93
+#: includes/Admin/Settings.php:94
+#: includes/Admin/Settings.php:112
 msgid "Settings"
 msgstr ""
 
-#: includes/Admin/Admin.php:93
+#: includes/Admin/Admin.php:198
+#: includes/Admin/Admin.php:199
+#: includes/Admin/views/img-templates.php:19
+msgid "Image Templates"
+msgstr ""
+
+#: includes/Admin/Admin.php:219
+#: includes/Admin/Admin.php:220
+#: includes/Admin/views/sidebar.php:63
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/Admin/Admin.php:240
+#: includes/Admin/views/sidebar.php:55
 msgid "Go Pro"
 msgstr ""
 
-#: includes/Admin/Admin.php:156
-msgid "Image templates per page"
+#: includes/Admin/Archives.php:131
+msgid "Generate again"
 msgstr ""
 
-#: includes/Admin/Admin.php:228
-msgid "You do not have permission to perform this action."
+#: includes/Admin/Archives.php:131
+#: includes/Admin/Archives.php:197
+#: includes/Admin/PostList.php:198
+#: assets/js/block-editor.js:9
+msgid "Generate image"
 msgstr ""
 
-#. translators: %s: number of accounts.
-#: includes/Admin/Admin.php:252
+#: includes/Admin/Archives.php:133
+#: assets/js/settings.js:7
+msgid "Remove"
+msgstr ""
+
+#: includes/Admin/Archives.php:136
+msgid "Drawn from your archive template. Save other changes on this page first. Show it with the Archive image pattern or the [aimg_archive_image] shortcode."
+msgstr ""
+
+#: includes/Admin/Archives.php:154
+#: includes/Archives.php:268
+#: includes/Archives.php:278
+#: includes/Archives.php:282
+msgid "Archive image"
+msgstr ""
+
+#: includes/Admin/Archives.php:176
+msgid "Author archive image"
+msgstr ""
+
+#: includes/Admin/Archives.php:197
+#: includes/Admin/PostList.php:198
+msgid "Regenerate image"
+msgstr ""
+
+#: includes/Admin/Archives.php:213
+msgid "Generate archive images"
+msgstr ""
+
+#: includes/Admin/Archives.php:310
+msgid "You are not allowed to change this image."
+msgstr ""
+
+#. translators: %d: number of images
+#: includes/Admin/Archives.php:388
 #, php-format
-msgid "%s item(s) deleted successfully."
-msgstr ""
+msgid "%d archive image generated."
+msgid_plural "%d archive images generated."
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/Admin/ListTables/TemplatesTable.php:90
-msgid "No templates found."
-msgstr ""
-
-#: includes/Admin/ListTables/TemplatesTable.php:103
-msgid "Name"
-msgstr ""
-
-#: includes/Admin/ListTables/TemplatesTable.php:104
-msgid "Preview Image"
-msgstr ""
-
-#: includes/Admin/ListTables/TemplatesTable.php:105
-#: includes/Templates/MergeTags.php:37
-msgid "Date"
-msgstr ""
-
-#. translators: %d: template ID.
-#: includes/Admin/ListTables/TemplatesTable.php:163
+#. translators: %d: number of items
+#: includes/Admin/Archives.php:392
 #, php-format
-msgid "ID: %d"
+msgid "%d item was not reached in time; run the action again for it."
+msgid_plural "%d items were not reached in time; run the action again for them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/Bulk.php:98
+#: includes/Admin/Setup.php:315
+msgid "Loading… If this message does not go away, make sure JavaScript is enabled and reload the page."
 msgstr ""
 
-#: includes/Admin/ListTables/TemplatesTable.php:164
-#: includes/Admin/views/img-templates.php:95
-msgid "Edit"
+#: includes/Admin/LogController.php:71
+msgid "You do not have permission to see the generation log."
 msgstr ""
 
-#: includes/Admin/ListTables/TemplatesTable.php:165
-#: includes/Admin/ListTables/TemplatesTable.php:178
-#: includes/Admin/views/img-templates.php:38
-#: includes/Admin/views/img-templates.php:103
-msgid "Delete"
+#: includes/Admin/MediaLibrary.php:117
+#: assets/js/media-library.js:7
+msgid "Filter by Image Generator"
 msgstr ""
 
-#: includes/Admin/Notices.php:76
-msgid "🖤 Black Friday Mega Sale - Flat 70% OFF Image Generator Pro!"
+#. translators: %d: variation number
+#: includes/Admin/MediaLibrary.php:119
+#: assets/js/media-library.js:7
+msgid "All sources"
 msgstr ""
 
-#: includes/Admin/Notices.php:77
-msgid "Get a massive 70% OFF everything at BeautifulPlugins! Use code \"<strong>MEGASALE70</strong>\" at checkout to unlock your discount across all premium plugins. Don’t miss out! The Mega Sale ends December 1, 2026, at 11:59 PM."
+#: includes/Admin/MediaLibrary.php:120
+#: assets/js/media-library.js:7
+msgid "Made by Image Generator"
 msgstr ""
 
-#: includes/Admin/Notices.php:78
-msgid "Claim Flat 70% Off Now"
+#: includes/Admin/MediaLibrary.php:121
+#: assets/js/bulk.js:1
+#: assets/js/media-library.js:7
+msgid "Missing alt text"
 msgstr ""
 
-#: includes/Admin/Notices.php:198
+#: includes/Admin/MediaLibrary.php:177
+msgid "Made by"
+msgstr ""
+
+#. translators: %s: Template, AI or Stock
+#: includes/Admin/MediaLibrary.php:179
+#, php-format
+msgid "Image Generator: %s"
+msgstr ""
+
+#: includes/Admin/MediaLibrary.php:221
+msgid "AI alt text"
+msgstr ""
+
+#: includes/Admin/MediaLibrary.php:227
+#: assets/js/alt-text.js:1
+msgid "Replace alt text"
+msgstr ""
+
+#: includes/Admin/MediaLibrary.php:227
+msgid "Write alt text"
+msgstr ""
+
+#: includes/Admin/Notices.php:81
+msgid "🎄 Christmas & New Year Sale: 60% OFF every Pro plugin"
+msgstr ""
+
+#: includes/Admin/Notices.php:82
+msgid "Upgrade to Image Generator Pro with code <strong>XMAS60</strong> at checkout, until January 3. The code works for every BeautifulPlugins Pro plugin."
+msgstr ""
+
+#: includes/Admin/Notices.php:83
+msgid "Upgrade to Pro with 60% OFF"
+msgstr ""
+
+#: includes/Admin/Notices.php:233
 msgid "Learn More"
 msgstr ""
 
-#: includes/Admin/Notices.php:219
+#: includes/Admin/Notices.php:254
 msgid "Remind Me Later"
 msgstr ""
 
-#: includes/Admin/Notices.php:223
+#: includes/Admin/Notices.php:258
 msgid "Dismiss (Never Show Again)"
 msgstr ""
 
-#: includes/Admin/Notices.php:292
+#: includes/Admin/Notices.php:327
 #: assets/js/block-editor.js:9
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: includes/Admin/Notices.php:350
+#: includes/Admin/Notices.php:385
 msgid "Notice dismissed successfully."
 msgstr ""
 
-#: includes/Admin/Notices.php:367
+#: includes/Admin/Notices.php:402
 msgid "You will be reminded later."
 msgstr ""
 
-#: includes/Admin/Notices.php:383
+#: includes/Admin/Notices.php:418
 msgid "Permission denied."
 msgstr ""
 
-#: includes/Admin/Notices.php:390
+#: includes/Admin/Notices.php:425
 msgid "Invalid notice ID."
 msgstr ""
 
-#: includes/Admin/Settings.php:81
-msgid "You do not have sufficient permissions to access this page."
+#: includes/Admin/PostList.php:103
+#: includes/Admin/PostList.php:108
+#: assets/js/template-studio.js:1
+msgid "Image"
 msgstr ""
 
-#: includes/Admin/Settings.php:90
-msgid "Configure the settings for the Image Generator plugin."
+#: includes/Admin/PostList.php:135
+msgid "No featured image"
 msgstr ""
 
-#: includes/Admin/Settings.php:115
-msgid "General Settings"
+#: includes/Admin/PostList.php:139
+msgid "Generating…"
 msgstr ""
 
-#: includes/Admin/Settings.php:123
-msgid "Default Background Color"
+#: includes/Admin/PostList.php:141
+msgid "Failed"
 msgstr ""
 
-#: includes/Admin/Settings.php:132
-msgid "Default Text Color"
+#: includes/Admin/PostList.php:161
+msgid "Stock"
 msgstr ""
 
-#: includes/Admin/Settings.php:141
-msgid "Remove Data on Uninstall"
+#: includes/Admin/PostList.php:165
+msgid "AI"
 msgstr ""
 
-#: includes/Admin/Settings.php:149
-msgid "Automatic Featured Images"
+#: includes/Admin/PostList.php:168
+#: assets/js/settings.js:4
+#: assets/js/settings.js:6
+msgid "Template"
 msgstr ""
 
-#: includes/Admin/Settings.php:157
-#: includes/Admin/Settings.php:740
-msgid "Enable Post Thumbnails"
+#: includes/Admin/PostList.php:215
+msgid "You are not allowed to generate an image for this post."
 msgstr ""
 
-#: includes/Admin/Settings.php:166
-#: includes/Admin/Settings.php:757
-msgid "Enable Page Thumbnails"
+#: includes/Admin/PostList.php:245
+msgid "The image method in Settings needs an API key."
 msgstr ""
 
-#: includes/Admin/Settings.php:173
-msgid "Generate With"
+#: includes/Admin/PostList.php:249
+msgid "Add a title to the post first."
 msgstr ""
 
-#: includes/Admin/Settings.php:174
-msgid "Image Template"
+#: includes/Admin/PostList.php:254
+msgid "You are not allowed to generate AI images."
 msgstr ""
 
-#: includes/Admin/Settings.php:175
-msgid "AI Image Shape"
+#: includes/Admin/PostList.php:258
+msgid "An image for this post is already being generated."
 msgstr ""
 
-#: includes/Admin/Settings.php:176
-msgid "AI Prompt"
+#: includes/Admin/PostList.php:285
+msgid "Regenerate featured images"
 msgstr ""
 
-#: includes/Admin/Settings.php:177
-msgid "AI Style"
+#: includes/Admin/PostList.php:353
+msgid "The featured image was generated."
 msgstr ""
 
-#: includes/Admin/Settings.php:178
-msgid "AI Instructions"
+#: includes/Admin/PostList.php:355
+msgid "The featured image is being generated in the background. Reload the page in a minute to see it."
 msgstr ""
 
-#: includes/Admin/Settings.php:188
-msgid "AI Service"
+#: includes/Admin/ReviewRequest.php:69
+msgid "Enjoying Image Generator?"
 msgstr ""
 
-#: includes/Admin/Settings.php:196
-msgid "API Key"
+#: includes/Admin/ReviewRequest.php:70
+msgid "Your posts are getting their featured images. A short review on WordPress.org helps other people find the plugin and keeps it free."
 msgstr ""
 
-#: includes/Admin/Settings.php:205
-msgid "Image Model"
+#: includes/Admin/ReviewRequest.php:71
+#: includes/Admin/views/sidebar.php:73
+msgid "Leave a review"
 msgstr ""
 
-#: includes/Admin/Settings.php:213
-msgid "Default Image Shape"
+#: includes/Admin/ReviewRequest.php:74
+msgid "Maybe later"
 msgstr ""
 
-#: includes/Admin/Settings.php:221
-msgid "Image Quality"
+#: includes/Admin/ReviewRequest.php:76
+msgid "I already did"
 msgstr ""
 
-#: includes/Admin/Settings.php:229
-msgid "Who Can Generate AI Images"
+#: includes/Admin/Settings.php:114
+msgid "Loading the settings… If this message does not go away, make sure JavaScript is enabled and reload the page."
 msgstr ""
 
-#: includes/Admin/Settings.php:237
-msgid "Hourly Limit per User"
-msgstr ""
-
-#: includes/Admin/Settings.php:245
-msgid "Stock Photos"
-msgstr ""
-
-#. translators: %s: provider name, e.g. Unsplash
-#: includes/Admin/Settings.php:254
-#, php-format
-msgid "%s API Key"
-msgstr ""
-
-#: includes/Admin/Settings.php:263
-msgid "Library for Automatic Images"
-msgstr ""
-
-#: includes/Admin/Settings.php:264
-msgid "Photo Orientation"
-msgstr ""
-
-#: includes/Admin/Settings.php:265
-msgid "Import Size"
-msgstr ""
-
-#: includes/Admin/Settings.php:266
-msgid "Credit"
-msgstr ""
-
-#: includes/Admin/Settings.php:281
-msgid "Search free photos from Unsplash, Pexels and Pixabay in the editor and the Media Library, or use them for automatic featured images. Each library needs its own free API key."
-msgstr ""
-
-#: includes/Admin/Settings.php:311
-msgid "Test Connection"
-msgstr ""
-
-#: includes/Admin/Settings.php:317
-#: includes/Admin/Settings.php:653
-msgid "Remove the saved API key"
-msgstr ""
-
-#. translators: %s: PHP constant name
-#: includes/Admin/Settings.php:325
-#, php-format
-msgid "Defined with the %s constant in wp-config.php."
-msgstr ""
-
-#: includes/Admin/Settings.php:327
-msgid "A key is saved. Leave the field empty to keep it, or enter a new key to replace it."
-msgstr ""
-
-#. translators: 1: link to the provider's API page, 2: PHP constant name
-#: includes/Admin/Settings.php:332
-#, php-format
-msgid "Get a free key at %1$s, or define the %2$s constant in wp-config.php."
-msgstr ""
-
-#: includes/Admin/Settings.php:350
-msgid "The first library with a key"
-msgstr ""
-
-#: includes/Admin/Settings.php:356
-msgid "Used when \"Generate With\" is a stock photo. The photo is found with keywords from the post title."
-msgstr ""
-
-#: includes/Admin/Settings.php:389
-msgid "Add the photographer credit to the image caption"
-msgstr ""
-
-#: includes/Admin/Settings.php:391
-msgid "Unsplash, Pexels and Pixabay ask you to credit photographers where you can. The credit is always saved with the image."
-msgstr ""
-
-#: includes/Admin/Settings.php:404
-msgid "Authors and above"
-msgstr ""
-
-#: includes/Admin/Settings.php:405
-msgid "Editors and above"
-msgstr ""
-
-#: includes/Admin/Settings.php:406
-msgid "Administrators only"
-msgstr ""
-
-#: includes/Admin/Settings.php:414
-msgid "AI images are paid for with your API key. Templates stay available to everyone who can upload files."
-msgstr ""
-
-#: includes/Admin/Settings.php:428
-msgid "Maximum AI images each user can generate per hour. Set to 0 for no limit."
-msgstr ""
-
-#: includes/Admin/Settings.php:450
-msgid "The AI service used for prompts in the editor and the Media Library, and for automatic AI featured images."
-msgstr ""
-
-#: includes/Admin/Settings.php:461
-#: includes/Stock/Registry.php:107
-msgid "Square"
-msgstr ""
-
-#: includes/Admin/Settings.php:462
-#: includes/Stock/Registry.php:105
-msgid "Landscape"
-msgstr ""
-
-#: includes/Admin/Settings.php:463
-#: includes/Stock/Registry.php:106
-msgid "Portrait"
-msgstr ""
-
-#: includes/Admin/Settings.php:475
-msgid "Automatic"
-msgstr ""
-
-#: includes/Admin/Settings.php:476
-msgid "Low (cheapest)"
-msgstr ""
-
-#: includes/Admin/Settings.php:477
-msgid "Medium"
-msgstr ""
-
-#: includes/Admin/Settings.php:478
-msgid "High"
-msgstr ""
-
-#: includes/Admin/Settings.php:479
-msgid "Extra high"
-msgstr ""
-
-#: includes/Admin/Settings.php:480
-msgid "Maximum (most expensive)"
-msgstr ""
-
-#: includes/Admin/Settings.php:515
-msgid "When a post or page is saved without a featured image, one is generated for it."
-msgstr ""
-
-#: includes/Admin/Settings.php:529
-msgid "AI images are created in the background once a post is published or scheduled, and use your API key. Templates are free and instant."
-msgstr ""
-
-#: includes/Admin/Settings.php:540
+#: includes/Admin/Settings.php:146
 msgid "A random template"
 msgstr ""
 
+#: includes/Admin/Settings.php:154
+msgid "The first library with a key"
+msgstr ""
+
+#: includes/Admin/Settings.php:162
+msgid "General"
+msgstr ""
+
+#: includes/Admin/Settings.php:166
+msgid "Automatic Images"
+msgstr ""
+
+#: includes/Admin/Settings.php:170
+msgid "AI Service"
+msgstr ""
+
+#: includes/Admin/Settings.php:174
+msgid "Stock Photos"
+msgstr ""
+
+#: includes/Admin/Settings.php:178
+msgid "Image SEO"
+msgstr ""
+
+#: includes/Admin/Settings.php:182
+msgid "Log"
+msgstr ""
+
+#: includes/Admin/Settings.php:191
+msgid "Default background color"
+msgstr ""
+
+#: includes/Admin/Settings.php:193
+msgid "Background color for new templates. Templates keep the colors they were saved with; change those in the Template Studio."
+msgstr ""
+
+#: includes/Admin/Settings.php:199
+msgid "Default text color"
+msgstr ""
+
+#: includes/Admin/Settings.php:201
+msgid "Title color for new templates. Templates keep the colors they were saved with; change those in the Template Studio."
+msgstr ""
+
+#: includes/Admin/Settings.php:207
+msgid "Delete templates and settings when the plugin is deleted"
+msgstr ""
+
+#: includes/Admin/Settings.php:208
+msgid "Leave this off to keep your image templates if you delete and later reinstall the plugin. Images already added to the Media Library are never removed."
+msgstr ""
+
+#: includes/Admin/Settings.php:214
+msgid "Post types"
+msgstr ""
+
+#: includes/Admin/Settings.php:215
+msgid "When an item of a turned-on type is saved without a featured image, one is generated for it. Each type can use its own method and template."
+msgstr ""
+
+#: includes/Admin/Settings.php:217
+#: includes/Admin/Settings.php:233
+msgid "Default method"
+msgstr ""
+
+#: includes/Admin/Settings.php:218
+#: includes/Admin/Settings.php:241
+#: includes/Admin/Settings.php:581
+msgid "Default template"
+msgstr ""
+
+#: includes/Admin/Settings.php:224
+msgid "Template rules"
+msgstr ""
+
+#: includes/Admin/Settings.php:225
+msgid "The first rule a post matches picks its template. Posts that match no rule use their post type's template, then the default template."
+msgstr ""
+
+#: includes/Admin/Settings.php:235
+msgid "AI images are created in the background once a post is published or scheduled, and use your API key. Templates are free and instant."
+msgstr ""
+
+#: includes/Admin/Settings.php:249
+msgid "AI image shape"
+msgstr ""
+
+#: includes/Admin/Settings.php:257
+msgid "AI prompt"
+msgstr ""
+
 #. translators: %s: list of merge tags
-#: includes/Admin/Settings.php:575
+#: includes/Admin/Settings.php:261
 #, php-format
 msgid "Leave empty to use the default shown. Available tags: %s"
 msgstr ""
 
-#: includes/Admin/Settings.php:590
+#: includes/Admin/Settings.php:270
+msgid "AI style"
+msgstr ""
+
+#: includes/Admin/Settings.php:272
 msgid "Added to the prompt of automatic AI images."
 msgstr ""
 
-#: includes/Admin/Settings.php:603
+#: includes/Admin/Settings.php:279
+msgid "AI instructions"
+msgstr ""
+
+#: includes/Admin/Settings.php:280
 msgid "Added to the end of every automatic AI prompt. AI models often draw garbled text, so the default asks for none."
 msgstr ""
 
-#: includes/Admin/Settings.php:614
+#: includes/Admin/Settings.php:287
+msgid "Stock photo library"
+msgstr ""
+
+#: includes/Admin/Settings.php:289
+msgid "The photo is found with keywords from the post title. Add API keys under Stock Photos."
+msgstr ""
+
+#: includes/Admin/Settings.php:296
+#: assets/js/setup.js:5
+msgid "AI service"
+msgstr ""
+
+#: includes/Admin/Settings.php:298
+msgid "The service that makes AI images, paid for with your own API key."
+msgstr ""
+
+#: includes/Admin/Settings.php:301
+msgid "OpenAI API key"
+msgstr ""
+
+#: includes/Admin/Settings.php:308
+#: includes/Admin/Settings.php:321
+#: includes/Admin/Settings.php:921
+msgid "Image model"
+msgstr ""
+
+#: includes/Admin/Settings.php:311
+msgid "GPT Image 2.5 Flare is fast and suited to everyday images; Sunburst is OpenAI's most capable model. Retired models (GPT Image 1 and DALL·E) are switched to GPT Image 2.5 Flare automatically."
+msgstr ""
+
+#: includes/Admin/Settings.php:314
+msgid "Gemini API key"
+msgstr ""
+
+#: includes/Admin/Settings.php:323
+msgid "Nano Banana 3 suits everyday images; Nano Banana Pro draws text and fine detail best. Every Gemini image carries Google's invisible SynthID watermark."
+msgstr ""
+
+#: includes/Admin/Settings.php:331
+msgid "Default image shape"
+msgstr ""
+
+#: includes/Admin/Settings.php:333
 msgid "Used for prompts in the editor and the Media Library; it can be changed per image there."
 msgstr ""
 
-#: includes/Admin/Settings.php:624
-msgid "Higher quality costs more. Extra high and Maximum need GPT Image 2.5; GPT Image 2 uses High instead."
+#: includes/Admin/Settings.php:339
+msgid "Image quality"
 msgstr ""
 
-#: includes/Admin/Settings.php:660
-msgid "Your API key is currently defined via the AIMG_API_KEY PHP constant and cannot be edited here."
+#: includes/Admin/Settings.php:341
+msgid "Higher quality costs more. With OpenAI, Extra high and Maximum need GPT Image 2.5 (GPT Image 2.6 uses High). With Gemini, Low is 1K, Medium and High are 2K, Extra high and Maximum are 4K."
 msgstr ""
 
-#: includes/Admin/Settings.php:662
-msgid "An API key is saved. Leave the field empty to keep it, or enter a new key to replace it."
+#: includes/Admin/Settings.php:347
+msgid "Who can generate AI images"
 msgstr ""
 
-#: includes/Admin/Settings.php:664
-msgid "Enter your image generation API key (an OpenAI API key). For maximum security you can instead define the AIMG_API_KEY constant in wp-config.php."
+#: includes/Admin/Settings.php:349
+msgid "Authors and above"
 msgstr ""
 
-#: includes/Admin/Settings.php:686
-msgid "The OpenAI model used for AI images. GPT Image 2.5 Flare is fast and suited to everyday images; Sunburst is OpenAI's most capable model. Retired models (GPT Image 1 and DALL·E) are switched to GPT Image 2.5 Flare automatically."
+#: includes/Admin/Settings.php:350
+msgid "Editors and above"
 msgstr ""
 
-#: includes/Admin/Settings.php:698
-msgid "Configure the Image Generator general settings."
+#: includes/Admin/Settings.php:351
+msgid "Administrators only"
 msgstr ""
 
-#: includes/Admin/Settings.php:710
-msgid "#008000"
+#: includes/Admin/Settings.php:353
+msgid "AI images are paid for with your API key. Templates stay available to everyone who can upload files."
 msgstr ""
 
-#: includes/Admin/Settings.php:711
-msgid "Background color for new templates. Templates keep the colors they were saved with; change those in the Template Studio."
+#: includes/Admin/Settings.php:360
+msgid "Hourly limit per user"
 msgstr ""
 
-#: includes/Admin/Settings.php:724
-msgid "#ffffff"
+#: includes/Admin/Settings.php:361
+msgid "Maximum AI images each user can generate per hour. Set to 0 for no limit."
 msgstr ""
 
-#: includes/Admin/Settings.php:725
-msgid "Title color for new templates. Templates keep the colors they were saved with; change those in the Template Studio."
+#. translators: %s: provider name, e.g. Unsplash
+#: includes/Admin/Settings.php:380
+#, php-format
+msgid "%s API key (optional)"
 msgstr ""
 
-#: includes/Admin/Settings.php:742
-msgid "Generate a featured image when a post is saved without one, using the method chosen below."
+#. translators: %s: provider name, e.g. Unsplash
+#. translators: %s: AI service name
+#: includes/Admin/Settings.php:380
+#: includes/Admin/Settings.php:910
+#, php-format
+msgid "%s API key"
 msgstr ""
 
-#: includes/Admin/Settings.php:759
-msgid "Generate a featured image when a page is saved without one, using the method chosen below."
+#: includes/Admin/Settings.php:398
+msgid "Photo orientation"
 msgstr ""
 
-#: includes/Admin/Settings.php:774
-msgid "Delete templates and settings when the plugin is deleted"
+#: includes/Admin/Settings.php:400
+msgid "Used for automatic featured images."
 msgstr ""
 
-#: includes/Admin/Settings.php:776
-msgid "Leave this unchecked to keep your image templates if you delete and later reinstall the plugin. Images already added to the Media Library are never removed."
+#: includes/Admin/Settings.php:406
+msgid "Import size"
+msgstr ""
+
+#: includes/Admin/Settings.php:413
+msgid "Add the photographer credit to the image caption"
+msgstr ""
+
+#: includes/Admin/Settings.php:414
+msgid "Unsplash, Pexels and Pixabay ask you to credit photographers where you can. The credit is always saved with the image."
+msgstr ""
+
+#: includes/Admin/Settings.php:427
+msgid "Data from version 1"
+msgstr ""
+
+#. translators: %d: number of templates
+#: includes/Admin/Settings.php:430
+#, php-format
+msgid "%d template still keeps its version 1 settings, so it works if you go back to an older version of the plugin. Image Generator no longer reads them."
+msgid_plural "%d templates still keep their version 1 settings, so they work if you go back to an older version of the plugin. Image Generator no longer reads them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/Settings.php:548
+msgid "File name pattern"
+msgstr ""
+
+#: includes/Admin/Settings.php:550
+msgid "For new images only. Tags: {title} {category} {tags} {author} {site_name} {custom_field:key}. Leave empty to keep the standard names."
+msgstr ""
+
+#: includes/Admin/Settings.php:556
+msgid "Image title pattern"
+msgstr ""
+
+#: includes/Admin/Settings.php:558
+msgid "Title of new images in the Media Library. The same tags work. Leave empty to use the post title or the photo description."
+msgstr ""
+
+#: includes/Admin/Settings.php:564
+msgid "Create a social sharing image for every post"
+msgstr ""
+
+#: includes/Admin/Settings.php:565
+msgid "A 1200 × 630 image drawn from a template and used as og:image and twitter:image, through Yoast SEO, Rank Math, All in One SEO or SEOPress when one is active. An image you chose in the SEO plugin is kept. Older posts get theirs after their next visit."
+msgstr ""
+
+#: includes/Admin/Settings.php:571
+msgid "Social image template"
+msgstr ""
+
+#: includes/Admin/Settings.php:572
+msgid "Choose a template"
+msgstr ""
+
+#: includes/Admin/Settings.php:573
+msgid "No social images are made until you choose one. Templates of another shape are fitted into 1200 × 630. Templates with stock photo or AI layers are not listed."
+msgstr ""
+
+#: includes/Admin/Settings.php:580
+msgid "Archive image template"
+msgstr ""
+
+#: includes/Admin/Settings.php:582
+msgid "For category, tag and author images, which you generate from the Categories, Tags and Users screens."
+msgstr ""
+
+#: includes/Admin/Settings.php:591
+msgid "Show a category image for products without an image"
+msgstr ""
+
+#: includes/Admin/Settings.php:592
+msgid "Replaces the grey WooCommerce placeholder in your shop with an image of the product's category, drawn from the archive template. The product itself is not changed."
+msgstr ""
+
+#: includes/Admin/Settings.php:621
+#: includes/Templates/MergeTags.php:36
+msgid "Author"
+msgstr ""
+
+#: includes/Admin/Settings.php:962
+#: includes/Stock/Registry.php:119
+msgid "Square"
+msgstr ""
+
+#: includes/Admin/Settings.php:963
+#: includes/Stock/Registry.php:117
+msgid "Landscape"
+msgstr ""
+
+#: includes/Admin/Settings.php:964
+#: includes/Stock/Registry.php:118
+msgid "Portrait"
+msgstr ""
+
+#: includes/Admin/Settings.php:976
+msgid "Automatic"
+msgstr ""
+
+#: includes/Admin/Settings.php:977
+msgid "Low (cheapest)"
+msgstr ""
+
+#: includes/Admin/Settings.php:978
+msgid "Medium"
+msgstr ""
+
+#: includes/Admin/Settings.php:979
+msgid "High"
+msgstr ""
+
+#: includes/Admin/Settings.php:980
+msgid "Extra high"
+msgstr ""
+
+#: includes/Admin/Settings.php:981
+msgid "Maximum (most expensive)"
+msgstr ""
+
+#: includes/Admin/SettingsController.php:80
+#: includes/Stock/RestController.php:193
+msgid "You do not have permission to change the settings."
+msgstr ""
+
+#: includes/Admin/Setup.php:67
+#: includes/Admin/Setup.php:100
+#: includes/Admin/Setup.php:313
+msgid "Set up Image Generator"
+msgstr ""
+
+#: includes/Admin/Setup.php:101
+msgid "Setup"
+msgstr ""
+
+#: includes/Admin/Setup.php:128
+msgid "Image Generator is ready."
+msgstr ""
+
+#: includes/Admin/Setup.php:129
+msgid "New posts already get a featured image from a starter template. Take two minutes to pick where images come from and how they look."
+msgstr ""
+
+#: includes/Admin/Setup.php:132
+msgid "Start setup"
+msgstr ""
+
+#: includes/Admin/Setup.php:133
+msgid "Dismiss"
+msgstr ""
+
+#: includes/Admin/Setup.php:148
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/Admin/Setup.php:294
+msgid "How to brew the perfect cup of coffee"
 msgstr ""
 
 #: includes/Admin/views/add-img-template.php:14
@@ -508,79 +783,169 @@ msgstr ""
 msgid "Edit Image Template"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:24
-msgid "Add New"
+#: includes/Admin/views/header.php:32
+msgid "Docs"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:35
-#: includes/Admin/views/img-templates.php:37
-msgid "Bulk actions"
+#: includes/Admin/views/header.php:35
+msgid "Support"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:40
-msgid "Apply"
+#: includes/Admin/views/header.php:39
+msgid "Get Pro"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:43
-msgid "Search templates"
+#: includes/Admin/views/img-templates.php:20
+msgid "Designs for featured images. Each one is drawn with the post title, image and other details."
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:45
-#: assets/js/block-editor.js:4
-#: assets/js/media-library.js:4
-msgid "Search"
+#: includes/Admin/views/img-templates.php:23
+msgid "Add New Template"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:51
-msgid "No templates match your search."
+#: includes/Admin/views/img-templates.php:29
+msgid "Loading templates…"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:51
-msgid "No templates yet. Create one to make on-brand featured images."
+#: includes/Admin/views/sidebar.php:16
+msgid "Forming Form Builder"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:52
-msgid "Create a template"
+#: includes/Admin/views/sidebar.php:16
+msgid "Contact forms built from native blocks in the block editor"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:71
-msgid "No preview yet"
+#: includes/Admin/views/sidebar.php:17
+msgid "AI Content Writer"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:79
-msgid "(no title)"
+#: includes/Admin/views/sidebar.php:17
+msgid "Automatic Content Generator and Auto Poster"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:82
-msgid "Draft"
+#: includes/Admin/views/sidebar.php:18
+msgid "Sokket – MCP Server"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:85
-msgid "Default"
+#: includes/Admin/views/sidebar.php:18
+msgid "Connect Claude, ChatGPT, Cursor & Any AI Agent to WordPress"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:88
-msgid "Studio"
+#: includes/Admin/views/sidebar.php:19
+msgid "Bloqra Blocks"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:96
-msgid "Duplicate"
+#: includes/Admin/views/sidebar.php:19
+msgid "Gutenberg Blocks & Page Builder for Block Editor"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:98
-msgid "Use a random template"
+#: includes/Admin/views/sidebar.php:20
+msgid "UTM Manager"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:100
-msgid "Set as default"
+#: includes/Admin/views/sidebar.php:20
+msgid "Track UTM Parameters & Lead Sources"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:102
-msgid "Export"
+#: includes/Admin/views/sidebar.php:21
+msgid "Send Emails"
 msgstr ""
 
-#: includes/Admin/views/img-templates.php:103
-msgid "Delete this template? Images already made with it stay in the Media Library."
+#: includes/Admin/views/sidebar.php:21
+msgid "Newsletters, Automation & Email Marketing for WordPress"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:22
+msgid "Bidra"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:22
+msgid "Auctions for WooCommerce"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:25
+msgid "Rating, Progress bar and Badge layers"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:26
+msgid "Review, sale, course, recipe and price tag designs"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:27
+msgid "WooCommerce price, sale and rating merge tags"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:28
+msgid "Priority support and updates"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:33
+msgid "At a glance"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:41
+msgid "Images made"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:45
+msgid "Posts without an image"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:49
+msgid "Fill them with Bulk Generate"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:56
+msgid "Make richer images in fewer clicks"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:57
+msgid "Image Generator Pro adds premium layers and ready-made designs to the Template Studio."
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:68
+msgid "Support & Documentation"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:69
+msgid "Have a question or run into an issue? Browse the docs or reach out. We are happy to help."
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:71
+msgid "Read the docs"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:72
+msgid "Get support"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:78
+msgid "Popular plugins you may like"
+msgstr ""
+
+#: includes/AltText.php:51
+msgid "Alt text can be written for JPEG, PNG, WebP and GIF images only."
+msgstr ""
+
+#: includes/AltText.php:55
+#: includes/AltText.php:110
+msgid "This image already has alt text."
+msgstr ""
+
+#: includes/AltText.php:103
+msgid "No alt text was written for this image."
+msgstr ""
+
+#: includes/AltText.php:247
+msgid "The image file could not be found on this server."
+msgstr ""
+
+#: includes/AltText.php:251
+msgid "The image file is too large to send to the AI service."
+msgstr ""
+
+#: includes/AltText.php:360
+msgid "You do not have permission to write alt text with AI."
 msgstr ""
 
 #: includes/Api.php:100
@@ -592,11 +957,13 @@ msgid "This server cannot render images: the GD extension with FreeType support 
 msgstr ""
 
 #: includes/Api.php:197
+#: includes/Api.php:368
 msgid "The post the image is for does not exist."
 msgstr ""
 
 #: includes/Api.php:212
-#: includes/Generator.php:279
+#: includes/Archives.php:148
+#: includes/Generator.php:457
 msgid "There is no published image template to use."
 msgstr ""
 
@@ -609,8 +976,9 @@ msgid "This template uses a stock photo or AI image layer, which needs an online
 msgstr ""
 
 #: includes/Api.php:233
-#: includes/Generator.php:289
-#: includes/RestAPI.php:521
+#: includes/Archives.php:158
+#: includes/Generator.php:467
+#: includes/RestAPI.php:569
 msgid "Failed to generate image from template."
 msgstr ""
 
@@ -618,30 +986,92 @@ msgstr ""
 msgid "The generated image could not be found in the uploads directory."
 msgstr ""
 
-#: includes/Api.php:321
+#: includes/Api.php:392
+msgid "Image Generator has no ready image method: add an AI or stock photo API key, or publish an image template."
+msgstr ""
+
+#: includes/Api.php:483
 msgid "Merge tags must be an object of name => text."
 msgstr ""
 
 #. translators: %d: maximum number of merge tags
-#: includes/Api.php:326
+#: includes/Api.php:488
 #, php-format
 msgid "At most %d merge tags can be given."
 msgstr ""
 
 #. translators: %s: merge tag name
-#: includes/Api.php:336
+#: includes/Api.php:498
 #, php-format
 msgid "Invalid merge tag name \"%s\". Use a-z and _, or custom_field:key."
 msgstr ""
 
 #. translators: %s: merge tag name
-#: includes/Api.php:341
+#: includes/Api.php:503
 #, php-format
 msgid "The value of merge tag \"%s\" must be text."
 msgstr ""
 
+#: includes/Archives.php:82
+msgid "This term cannot have an image."
+msgstr ""
+
+#: includes/Archives.php:115
+msgid "This author no longer exists."
+msgstr ""
+
+#: includes/Archives.php:152
+msgid "The template uses a stock photo or AI image layer. Choose another template for archive images under Settings → Image SEO."
+msgstr ""
+
+#: includes/Archives.php:279
+msgid "The Image Generator image of the category, tag or author being viewed."
+msgstr ""
+
+#: includes/Bulk/RestController.php:91
+msgid "You do not have permission to generate images in bulk."
+msgstr ""
+
+#: includes/Bulk/Runner.php:118
+msgid "Published"
+msgstr ""
+
+#: includes/Bulk/Runner.php:119
+msgid "Scheduled"
+msgstr ""
+
+#: includes/Bulk/Runner.php:120
+msgid "Private"
+msgstr ""
+
+#: includes/Bulk/Runner.php:121
+#: assets/js/templates.js:3
+#: src/js/templates/components/TemplatesPage.js:351
+msgid "Draft"
+msgstr ""
+
+#: includes/Bulk/Runner.php:122
+msgid "Pending"
+msgstr ""
+
+#: includes/Bulk/Runner.php:272
+msgid "A bulk run is already in progress."
+msgstr ""
+
+#: includes/Bulk/Runner.php:296
+msgid "No posts match these filters."
+msgstr ""
+
+#: includes/Bulk/Runner.php:335
+msgid "There is no bulk run."
+msgstr ""
+
+#: includes/Bulk/Runner.php:636
+msgid "This method needs an API key. Add one in Settings, or choose another method."
+msgstr ""
+
 #. translators: %d: number of AI images the user can still generate this hour
-#: includes/functions.php:325
+#: includes/functions.php:375
 #, php-format
 msgid "You can generate %d more AI image this hour. Request fewer images."
 msgid_plural "You can generate %d more AI images this hour. Request fewer images."
@@ -649,7 +1079,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: hourly limit, 2: minutes until the limit resets
-#: includes/functions.php:341
+#: includes/functions.php:391
 #, php-format
 msgid "You have reached the limit of %1$d AI image per hour. Try again in %2$d minutes."
 msgid_plural "You have reached the limit of %1$d AI images per hour. Try again in %2$d minutes."
@@ -680,40 +1110,40 @@ msgstr ""
 msgid "Stock photo, template if none is found"
 msgstr ""
 
-#: includes/Generator.php:319
+#: includes/Generator.php:499
 msgid "Add an Unsplash, Pexels or Pixabay API key on the Image Generator settings page."
 msgstr ""
 
-#: includes/Generator.php:325
+#: includes/Generator.php:505
 msgid "No search terms could be found in the post title."
 msgstr ""
 
 #. translators: 1: provider name, 2: search terms
-#: includes/Generator.php:342
+#: includes/Generator.php:522
 #, php-format
 msgid "%1$s has no photos for \"%2$s\"."
 msgstr ""
 
-#: includes/Generator.php:377
-#: includes/Providers/OpenAI.php:157
-#: includes/RestAPI.php:304
-#: includes/RestAPI.php:568
+#: includes/Generator.php:563
+#: includes/Providers/OpenAI.php:158
+#: includes/RestAPI.php:358
+#: includes/RestAPI.php:616
 msgid "No API key configured. Please add your API key on the Image Generator settings page."
 msgstr ""
 
-#: includes/Generator.php:436
+#: includes/Generator.php:629
 msgid "No AI image provider is available."
 msgstr ""
 
-#: includes/Generator.php:497
+#: includes/Generator.php:734
 msgid "The image returned by the API could not be decoded."
 msgstr ""
 
-#: includes/Generator.php:508
+#: includes/Generator.php:745
 msgid "Could not write the generated image to a temporary file."
 msgstr ""
 
-#: includes/Generator.php:811
+#: includes/Generator.php:1057
 msgid "The generated image could not be found on disk."
 msgstr ""
 
@@ -818,6 +1248,44 @@ msgstr ""
 msgid "Isometric"
 msgstr ""
 
+#: includes/Providers/Gemini.php:64
+msgid "Google Gemini"
+msgstr ""
+
+#: includes/Providers/Gemini.php:74
+msgid "Nano Banana 3 (recommended)"
+msgstr ""
+
+#: includes/Providers/Gemini.php:75
+msgid "Nano Banana 2.1 (fast)"
+msgstr ""
+
+#: includes/Providers/Gemini.php:76
+msgid "Nano Banana 2 Lite (fastest, lowest cost)"
+msgstr ""
+
+#: includes/Providers/Gemini.php:77
+msgid "Nano Banana Pro (best text and detail)"
+msgstr ""
+
+#: includes/Providers/Gemini.php:158
+msgid "No Gemini API key configured. Please add your API key on the Image Generator settings page."
+msgstr ""
+
+#: includes/Providers/Gemini.php:235
+#: includes/Providers/OpenAI.php:226
+msgid "The AI service did not respond in time. Please try again."
+msgstr ""
+
+#: includes/Providers/Gemini.php:247
+#: includes/Providers/OpenAI.php:238
+msgid "The image generation API returned an error."
+msgstr ""
+
+#: includes/Providers/Gemini.php:275
+msgid "No image returned by the API. The prompt may have been blocked by the service's safety filters."
+msgstr ""
+
 #: includes/Providers/OpenAI.php:55
 msgid "OpenAI"
 msgstr ""
@@ -831,25 +1299,33 @@ msgid "GPT Image 2.5 Sunburst (most capable)"
 msgstr ""
 
 #: includes/Providers/OpenAI.php:67
-msgid "GPT Image 2"
+msgid "GPT Image 2.6 Flare"
 msgstr ""
 
-#: includes/Providers/OpenAI.php:223
-msgid "The AI service did not respond in time. Please try again."
-msgstr ""
-
-#: includes/Providers/OpenAI.php:235
-msgid "The image generation API returned an error."
+#: includes/Providers/OpenAI.php:68
+msgid "GPT Image 2.6 Sunburst"
 msgstr ""
 
 #. translators: %s: model identifier, e.g. gpt-image-2.
-#: includes/Providers/OpenAI.php:242
+#: includes/Providers/OpenAI.php:245
 #, php-format
 msgid "Your API account may not have access to the \"%s\" model. Try selecting a different model under Image Generator → Settings → AI Service."
 msgstr ""
 
-#: includes/Providers/OpenAI.php:269
+#: includes/Providers/OpenAI.php:279
 msgid "No image returned by the API."
+msgstr ""
+
+#: includes/Providers/TextClient.php:74
+msgid "Add an OpenAI or Gemini API key under Image Generator → Settings → AI Service first."
+msgstr ""
+
+#: includes/Providers/TextClient.php:172
+msgid "The AI service returned an error."
+msgstr ""
+
+#: includes/Providers/TextClient.php:182
+msgid "The AI service returned no text. The image may have been blocked by its safety filters."
 msgstr ""
 
 #: includes/Queue.php:300
@@ -888,15 +1364,15 @@ msgstr ""
 msgid "AI image for the post"
 msgstr ""
 
-#: includes/Rendering/Hybrid.php:285
+#: includes/Rendering/Hybrid.php:290
 msgid "No stock photo library or search terms."
 msgstr ""
 
-#: includes/Rendering/Hybrid.php:297
+#: includes/Rendering/Hybrid.php:303
 msgid "No photos found."
 msgstr ""
 
-#: includes/Rendering/Hybrid.php:331
+#: includes/Rendering/Hybrid.php:337
 msgid "No AI service is configured."
 msgstr ""
 
@@ -924,159 +1400,168 @@ msgstr ""
 msgid "Author avatar (uploaded)"
 msgstr ""
 
-#: includes/RestAPI.php:185
-#: includes/RestAPI.php:409
-#: includes/Stock/RestController.php:172
-#: includes/Templates/RestController.php:319
+#: includes/RestAPI.php:202
+#: includes/RestAPI.php:254
+#: includes/RestAPI.php:463
+#: includes/Stock/RestController.php:177
+#: includes/Templates/RestController.php:359
 msgid "You do not have permission to edit this post."
 msgstr ""
 
-#: includes/RestAPI.php:211
-#: includes/RestAPI.php:380
+#: includes/RestAPI.php:258
+#: includes/RestAPI.php:434
 msgid "You do not have permission to generate images."
 msgstr ""
 
-#: includes/RestAPI.php:219
-#: includes/RestAPI.php:399
+#: includes/RestAPI.php:262
+#: includes/RestAPI.php:453
 msgid "You do not have permission to generate AI images."
 msgstr ""
 
-#: includes/RestAPI.php:239
-#: includes/RestAPI.php:501
+#: includes/RestAPI.php:280
+#: includes/RestAPI.php:554
 msgid "Invalid template ID."
 msgstr ""
 
-#: includes/RestAPI.php:308
+#: includes/RestAPI.php:362
 msgid "Add a title to the post first; it is used to generate the image."
 msgstr ""
 
-#: includes/RestAPI.php:358
+#: includes/RestAPI.php:412
 msgid "You do not have permission to access image templates."
 msgstr ""
 
-#: includes/RestAPI.php:391
+#: includes/RestAPI.php:445
 msgid "You must supply either a prompt or a template_id."
 msgstr ""
 
-#: includes/RestAPI.php:478
+#: includes/RestAPI.php:532
 msgid "No prompt or template_id provided."
 msgstr ""
 
-#: includes/Stock/Importer.php:61
-#: includes/Stock/RestController.php:319
-#: includes/Stock/RestController.php:370
+#: includes/Social.php:185
+msgid "This post gets no social image."
+msgstr ""
+
+#: includes/Social.php:193
+msgid "This template uses a stock photo or AI image layer. Choose a template without those layers for social images."
+msgstr ""
+
+#: includes/Social.php:200
+msgid "The social image could not be created."
+msgstr ""
+
+#: includes/Stock/Importer.php:64
+#: includes/Stock/RestController.php:328
+#: includes/Stock/RestController.php:379
 msgid "Unknown stock photo library."
 msgstr ""
 
-#: includes/Stock/Importer.php:80
+#: includes/Stock/Importer.php:83
 msgid "The photo is not hosted where this library serves its images."
 msgstr ""
 
-#: includes/Stock/Importer.php:225
+#: includes/Stock/Importer.php:250
 msgid "The photo file is too large. Choose a smaller import size."
 msgstr ""
 
-#: includes/Stock/Importer.php:236
+#: includes/Stock/Importer.php:261
 msgid "The downloaded file is not a JPEG, PNG or WebP image."
 msgstr ""
 
 #: includes/Stock/Pixabay.php:130
-#: includes/Stock/Provider.php:137
+#: includes/Stock/Provider.php:156
 msgid "The photo was not found."
 msgstr ""
 
 #. translators: %s: provider name, e.g. Unsplash
 #. translators: %s: provider name
-#: includes/Stock/Provider.php:99
-#: includes/Stock/RestController.php:375
+#: includes/Stock/Provider.php:109
+#: includes/Stock/RestController.php:384
 #, php-format
 msgid "Add your %s API key on the Image Generator settings page."
 msgstr ""
 
 #. translators: %s: provider name
-#: includes/Stock/Provider.php:128
+#: includes/Stock/Provider.php:140
 #, php-format
 msgid "%s did not accept the API key. Check it on the Image Generator settings page."
 msgstr ""
 
 #. translators: %s: provider name
-#: includes/Stock/Provider.php:133
+#: includes/Stock/Provider.php:147
 #, php-format
 msgid "%s has had too many requests from this site. Please try again later."
 msgstr ""
 
 #. translators: 1: provider name, 2: HTTP status code
-#: includes/Stock/Provider.php:142
+#: includes/Stock/Provider.php:161
 #, php-format
 msgid "%1$s returned an error (HTTP %2$d)."
 msgstr ""
 
 #. translators: %s: provider name, linked
-#: includes/Stock/Provider.php:179
+#: includes/Stock/Provider.php:198
 #, php-format
 msgid "Photo from %s"
 msgstr ""
 
 #. translators: 1: photographer name, 2: provider name, both linked
-#: includes/Stock/Provider.php:185
+#: includes/Stock/Provider.php:204
 #, php-format
 msgid "Photo by %1$s on %2$s"
 msgstr ""
 
-#: includes/Stock/Registry.php:118
+#: includes/Stock/Registry.php:130
 msgid "Black"
 msgstr ""
 
-#: includes/Stock/Registry.php:119
+#: includes/Stock/Registry.php:131
 msgid "White"
 msgstr ""
 
-#: includes/Stock/Registry.php:120
+#: includes/Stock/Registry.php:132
 msgid "Red"
 msgstr ""
 
-#: includes/Stock/Registry.php:121
+#: includes/Stock/Registry.php:133
 msgid "Orange"
 msgstr ""
 
-#: includes/Stock/Registry.php:122
+#: includes/Stock/Registry.php:134
 msgid "Yellow"
 msgstr ""
 
-#: includes/Stock/Registry.php:123
+#: includes/Stock/Registry.php:135
 msgid "Green"
 msgstr ""
 
-#: includes/Stock/Registry.php:124
+#: includes/Stock/Registry.php:136
 msgid "Blue"
 msgstr ""
 
-#: includes/Stock/Registry.php:135
+#: includes/Stock/Registry.php:147
 msgid "Regular (about 1080–1900 px wide)"
 msgstr ""
 
-#: includes/Stock/Registry.php:136
+#: includes/Stock/Registry.php:148
 msgid "Large (up to 2400 px wide)"
 msgstr ""
 
-#: includes/Stock/Registry.php:137
+#: includes/Stock/Registry.php:149
 msgid "Original (largest file)"
 msgstr ""
 
-#: includes/Stock/RestController.php:157
+#: includes/Stock/RestController.php:162
 msgid "You do not have permission to add photos to the Media Library."
 msgstr ""
 
-#: includes/Stock/RestController.php:188
-msgid "You do not have permission to change the settings."
-msgstr ""
-
-#: includes/Stock/RestController.php:330
+#: includes/Stock/RestController.php:339
 msgid "Enter an API key to test."
 msgstr ""
 
 #. translators: %s: provider name
-#: includes/Stock/RestController.php:340
+#: includes/Stock/RestController.php:349
 #, php-format
 msgid "Connected to %s."
 msgstr ""
@@ -1097,8 +1582,8 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-#: includes/Templates/MergeTags.php:36
-msgid "Author"
+#: includes/Templates/MergeTags.php:37
+msgid "Date"
 msgstr ""
 
 #: includes/Templates/MergeTags.php:38
@@ -1135,72 +1620,72 @@ msgid_plural "%d min read"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Templates/Migrator.php:169
+#: includes/Templates/Migrator.php:184
 msgid "This server cannot draw images (GD with FreeType is missing)."
 msgstr ""
 
-#: includes/Templates/Migrator.php:173
+#: includes/Templates/Migrator.php:188
 msgid "A plugin or theme changes how this template is drawn (filter aimg_template_render_args)."
 msgstr ""
 
-#: includes/Templates/Migrator.php:180
+#: includes/Templates/Migrator.php:195
 msgid "The template has background colors the Template Studio cannot read."
 msgstr ""
 
-#: includes/Templates/Migrator.php:193
+#: includes/Templates/Migrator.php:208
 msgid "How to grow tomatoes on a small balcony: ten tips for a big summer harvest"
 msgstr ""
 
-#: includes/Templates/Migrator.php:213
+#: includes/Templates/Migrator.php:228
 msgid "The template would look different in the Template Studio format."
 msgstr ""
 
-#: includes/Templates/Migrator.php:231
+#: includes/Templates/Migrator.php:320
 msgid "Image templates use the Template Studio format"
 msgstr ""
 
-#: includes/Templates/Migrator.php:246
+#: includes/Templates/Migrator.php:335
 msgid "All image templates use the Template Studio format"
 msgstr ""
 
-#: includes/Templates/Migrator.php:252
+#: includes/Templates/Migrator.php:341
 msgid "Every image template is stored in the format the Template Studio uses."
 msgstr ""
 
-#: includes/Templates/Migrator.php:259
+#: includes/Templates/Migrator.php:348
 msgid "Image templates are being updated to the Template Studio format"
 msgstr ""
 
-#: includes/Templates/Migrator.php:260
+#: includes/Templates/Migrator.php:349
 msgid "Image Generator is updating older templates in the background. Their images do not change."
 msgstr ""
 
-#: includes/Templates/Migrator.php:273
-msgid "Some image templates still use the old format"
+#: includes/Templates/Migrator.php:369
+msgid "Some updated image templates may look different"
 msgstr ""
 
-#: includes/Templates/Migrator.php:274
-msgid "These templates keep working as before. Open each one in the Template Studio, check it and save it to update it."
+#: includes/Templates/Migrator.php:370
+msgid "These templates were updated to the Template Studio format, but their images may not look exactly as before. Open each one in the Template Studio, check it and save it."
 msgstr ""
 
-#: includes/Templates/Migrator.php:289
+#: includes/Templates/Migrator.php:385
 msgid "this server cannot draw images"
 msgstr ""
 
-#: includes/Templates/Migrator.php:290
+#: includes/Templates/Migrator.php:386
 msgid "a plugin or theme changes how it is drawn"
 msgstr ""
 
-#: includes/Templates/Migrator.php:291
+#: includes/Templates/Migrator.php:387
 msgid "it has invalid background colors"
 msgstr ""
 
-#: includes/Templates/Migrator.php:292
+#: includes/Templates/Migrator.php:388
 msgid "it would look different"
 msgstr ""
 
 #: includes/Templates/Repository.php:83
-#: includes/Templates/RestController.php:564
+#: includes/Templates/RestController.php:659
 msgid "Template not found."
 msgstr ""
 
@@ -1214,36 +1699,44 @@ msgstr ""
 msgid "Template document (schema v2), as an object or JSON."
 msgstr ""
 
-#: includes/Templates/RestController.php:203
+#: includes/Templates/RestController.php:230
 msgid "Choose a font file to upload."
 msgstr ""
 
-#: includes/Templates/RestController.php:232
+#: includes/Templates/RestController.php:259
 msgid "Only uploaded fonts can be deleted."
 msgstr ""
 
-#: includes/Templates/RestController.php:254
+#: includes/Templates/RestController.php:281
 msgid "Post not found."
 msgstr ""
 
-#: includes/Templates/RestController.php:300
+#: includes/Templates/RestController.php:327
 msgid "You do not have permission to manage image templates."
 msgstr ""
 
-#: includes/Templates/RestController.php:338
-#: includes/Templates/RestController.php:397
+#: includes/Templates/RestController.php:342
+msgid "You do not have permission to change the default template."
+msgstr ""
+
+#: includes/Templates/RestController.php:378
+#: includes/Templates/RestController.php:437
 msgid "Give the template a title."
 msgstr ""
 
-#: includes/Templates/RestController.php:476
+#: includes/Templates/RestController.php:544
+msgid "Publish the template before making it the default."
+msgstr ""
+
+#: includes/Templates/RestController.php:571
 msgid "The template could not be deleted."
 msgstr ""
 
-#: includes/Templates/RestController.php:516
+#: includes/Templates/RestController.php:611
 msgid "This server cannot render images (GD with FreeType is required)."
 msgstr ""
 
-#: includes/Templates/RestController.php:611
+#: includes/Templates/RestController.php:727
 msgid "Too many previews. Please wait a moment."
 msgstr ""
 
@@ -1285,6 +1778,14 @@ msgstr ""
 
 #: includes/Templates/Starters.php:525
 msgid "Stock photo with card"
+msgstr ""
+
+#: assets/js/alt-text.js:1
+msgid "Writing…"
+msgstr ""
+
+#: assets/js/alt-text.js:1
+msgid "Saved."
 msgstr ""
 
 #. translators: %s: stock photo library, e.g. Unsplash
@@ -1340,6 +1841,11 @@ msgstr ""
 
 #: assets/js/block-editor.js:4
 #: assets/js/media-library.js:4
+msgid "Search"
+msgstr ""
+
+#: assets/js/block-editor.js:4
+#: assets/js/media-library.js:4
 msgid "No photos found. Try other words."
 msgstr ""
 
@@ -1369,6 +1875,7 @@ msgstr ""
 
 #. translators: %d: variation number
 #: assets/js/block-editor.js:7
+#: assets/js/block-editor.js:9
 msgid "The generated image could not be added to the Media Library — a featured image needs an attachment ID."
 msgstr ""
 
@@ -1424,7 +1931,6 @@ msgstr ""
 msgid "Generate with Image Generator & AI"
 msgstr ""
 
-#. translators: %d: variation number
 #: assets/js/block-editor.js:9
 #: assets/js/media-library.js:7
 msgid "Generate Image with Image Generator & AI"
@@ -1434,24 +1940,304 @@ msgstr ""
 msgid "AI Featured Image"
 msgstr ""
 
+#. translators: %d: number of images
+#: assets/js/bulk.js:2
+#, js-format
+msgid "%d image in the Media Library has no alt text. AI can look at it and write one."
+msgid_plural "%d images in the Media Library have no alt text. AI can look at each one and write it."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/bulk.js:2
+msgid "Every image has alt text now."
+msgstr ""
+
+#: assets/js/bulk.js:2
+msgid "Each image is one request to your OpenAI or Gemini key and counts towards the hourly AI limit. Alt text you wrote is never changed. Keep this page open while it runs. Check the results: AI can miss what matters about an image."
+msgstr ""
+
+#: assets/js/bulk.js:2
+msgid "Add an OpenAI or Gemini API key under Settings → AI Service to write alt text."
+msgstr ""
+
+#: assets/js/bulk.js:2
+msgid "Stop"
+msgstr ""
+
+#: assets/js/bulk.js:2
+msgid "Write missing alt text"
+msgstr ""
+
+#. translators: 1: number of alt texts written, 2: number of failures
+#: assets/js/bulk.js:3
+#, js-format
+msgid "%1$d written, %2$d failed"
+msgstr ""
+
 #: assets/js/media-library.js:7
 msgid "Generate Image"
 msgstr ""
 
 #: assets/js/settings.js:1
-msgid "Testing…"
+msgid "Choose a color"
 msgstr ""
 
-#: assets/js/settings.js:1
+#. translators: %s: PHP constant name
+#: assets/js/settings.js:2
+#, js-format
+msgid "Defined with the <code>%s</code> constant in wp-config.php."
+msgstr ""
+
+#. translators: %s: service name
+#: assets/js/settings.js:3
+#, js-format
+msgid "A key is saved. Leave the field empty to keep it, or enter a new key from <a>%s</a> to replace it."
+msgstr ""
+
+#. translators: 1: service name, 2: PHP constant name
+#: assets/js/settings.js:4
+#, js-format
+msgid "Get a key from <a>%1$s</a>, or define the <code>%2$s</code> constant in wp-config.php."
+msgstr ""
+
+#: assets/js/settings.js:4
+msgid "Key saved"
+msgstr ""
+
+#: assets/js/settings.js:4
+#: assets/js/setup.js:4
 msgid "The test failed."
+msgstr ""
+
+#: assets/js/settings.js:4
+#: assets/js/setup.js:4
+msgid "Test Connection"
+msgstr ""
+
+#: assets/js/settings.js:4
+msgid "Remove the saved API key"
+msgstr ""
+
+#: assets/js/settings.js:4
+msgid "Method"
+msgstr ""
+
+#. translators: %s: taxonomy or "Author"
+#: assets/js/settings.js:5
+#, js-format
+msgid "Search %s…"
+msgstr ""
+
+#: assets/js/settings.js:5
+msgid "Publish a template first to add rules."
+msgstr ""
+
+#. translators: %d: rule number
+#: assets/js/settings.js:6
+#, js-format
+msgid "Rule %d"
+msgstr ""
+
+#: assets/js/settings.js:6
+msgid "Match"
+msgstr ""
+
+#: assets/js/settings.js:6
+msgid "Move up"
+msgstr ""
+
+#: assets/js/settings.js:6
+msgid "Move down"
+msgstr ""
+
+#: assets/js/settings.js:6
+msgid "Remove rule"
+msgstr ""
+
+#: assets/js/settings.js:6
+msgid "Add rule"
+msgstr ""
+
+#: assets/js/settings.js:6
+msgid "Remove version 1 data"
+msgstr ""
+
+#: assets/js/settings.js:6
+msgid "Remove version 1 data?"
+msgstr ""
+
+#: assets/js/settings.js:6
+msgid "Your templates keep working and look the same. Versions of the plugin before 2.0 can no longer draw them. This cannot be undone."
+msgstr ""
+
+#: assets/js/settings.js:6
+#: assets/js/templates.js:2
+#: src/js/templates/components/TemplatesPage.js:285
+msgid "Cancel"
+msgstr ""
+
+#. translators: %d: number of templates
+#: assets/js/settings.js:7
+#, js-format
+msgid "Removed from %d template."
+msgid_plural "Removed from %d templates."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/setup.js:1
+msgid "Your own design with the post title, drawn on your server. Free, instant, and nothing leaves your site."
+msgstr ""
+
+#: assets/js/setup.js:1
+msgid "A unique AI image for each post, using your OpenAI or Gemini key (paid per image). Your template is used when AI is not available."
+msgstr ""
+
+#: assets/js/setup.js:1
+msgid "A free photo from Unsplash, Pexels or Pixabay picked from the post title, with credit. Your template is used when no photo is found."
+msgstr ""
+
+#. translators: %s: service name
+#: assets/js/setup.js:2
+#, js-format
+msgid "Your %s key is set in wp-config.php."
+msgstr ""
+
+#: assets/js/setup.js:2
+msgid "A key is saved. Leave this empty to keep it."
+msgstr ""
+
+#. translators: %s: service name
+#: assets/js/setup.js:3
+#, js-format
+msgid "Get a key from %s. You can also add it later in Settings."
+msgstr ""
+
+#. translators: %s: service name
+#: assets/js/setup.js:4
+#, js-format
+msgid "Get your %s key"
+msgstr ""
+
+#: assets/js/setup.js:4
+msgid "The preview could not be drawn."
+msgstr ""
+
+#: assets/js/setup.js:4
+msgid "You are all set"
+msgstr ""
+
+#: assets/js/setup.js:4
+msgid "New posts of the types you picked now get a featured image when they are saved without one."
+msgstr ""
+
+#: assets/js/setup.js:4
+msgid "Add images to existing posts"
+msgstr ""
+
+#: assets/js/setup.js:4
+msgid "Design more templates"
+msgstr ""
+
+#: assets/js/setup.js:4
+msgid "All settings"
+msgstr ""
+
+#: assets/js/setup.js:4
+msgid "Where should featured images come from?"
+msgstr ""
+
+#: assets/js/setup.js:4
+msgid "Connect your service"
+msgstr ""
+
+#: assets/js/setup.js:4
+msgid "Pick a design"
+msgstr ""
+
+#: assets/js/setup.js:4
+msgid "Here is how it looks"
+msgstr ""
+
+#: assets/js/setup.js:4
+msgid "Setup steps"
+msgstr ""
+
+#. translators: 1: current step, 2: number of steps
+#: assets/js/setup.js:5
+#, js-format
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: assets/js/setup.js:5
+msgid "Make images automatically for"
+msgstr ""
+
+#: assets/js/setup.js:5
+msgid "Templates need no account or key. Continue to pick a design."
+msgstr ""
+
+#: assets/js/setup.js:5
+msgid "Photo library"
+msgstr ""
+
+#: assets/js/setup.js:5
+msgid "No key yet? You can skip this. Your template is used until a key is added."
+msgstr ""
+
+#: assets/js/setup.js:5
+msgid "There is no published template yet."
+msgstr ""
+
+#: assets/js/setup.js:5
+msgid "Create one in the Template Studio"
+msgstr ""
+
+#: assets/js/setup.js:5
+msgid "Design your own in the Template Studio"
+msgstr ""
+
+#: assets/js/setup.js:5
+msgid "Pick a design first."
+msgstr ""
+
+#. translators: %s: post title
+#: assets/js/setup.js:6
+#, js-format
+msgid "Preview of a featured image for “%s”"
+msgstr ""
+
+#. translators: %s: post title
+#: assets/js/setup.js:7
+#, js-format
+msgid "A post titled “%s” gets this image. Nothing is added to your posts until you finish."
+msgstr ""
+
+#: assets/js/setup.js:7
+msgid "This design is used when an AI image or stock photo is not available. Nothing is added to your posts until you finish."
+msgstr ""
+
+#: assets/js/setup.js:7
+msgid "Back"
+msgstr ""
+
+#: assets/js/setup.js:7
+msgid "Skip setup"
+msgstr ""
+
+#: assets/js/setup.js:7
+msgid "The settings could not be saved."
+msgstr ""
+
+#: assets/js/setup.js:7
+msgid "Finish setup"
+msgstr ""
+
+#: assets/js/setup.js:7
+msgid "Continue"
 msgstr ""
 
 #: assets/js/template-studio.js:1
 msgid "Background"
-msgstr ""
-
-#: assets/js/template-studio.js:1
-msgid "Image"
 msgstr ""
 
 #: assets/js/template-studio.js:1
@@ -1472,4 +2258,124 @@ msgstr ""
 
 #: assets/js/template-studio.js:1
 msgid "Frame"
+msgstr ""
+
+#: assets/js/templates.js:1
+#: src/js/templates/components/TemplatesPage.js:164
+msgid "Select all"
+msgstr ""
+
+#. translators: %d: number of selected templates
+#: assets/js/templates.js:2
+#: src/js/templates/components/TemplatesPage.js:191
+#, js-format
+msgid "Delete (%d)"
+msgstr ""
+
+#: assets/js/templates.js:2
+#: assets/js/templates.js:3
+#: src/js/templates/components/TemplatesPage.js:197
+#: src/js/templates/components/TemplatesPage.js:292
+#: src/js/templates/components/TemplatesPage.js:408
+msgid "Delete"
+msgstr ""
+
+#: assets/js/templates.js:2
+#: src/js/templates/components/TemplatesPage.js:202
+msgid "Search templates"
+msgstr ""
+
+#: assets/js/templates.js:2
+#: src/js/templates/components/TemplatesPage.js:68
+msgid "Template duplicated as a draft."
+msgstr ""
+
+#: assets/js/templates.js:2
+#: src/js/templates/components/TemplatesPage.js:226
+msgid "Create a template"
+msgstr ""
+
+#: assets/js/templates.js:2
+#: src/js/templates/components/TemplatesPage.js:257
+msgid "Delete this template?"
+msgstr ""
+
+#: assets/js/templates.js:2
+#: src/js/templates/components/TemplatesPage.js:261
+msgid "Delete these templates?"
+msgstr ""
+
+#: assets/js/templates.js:2
+#: src/js/templates/components/TemplatesPage.js:271
+msgid "Images already made with it stay in the Media Library."
+msgstr ""
+
+#: assets/js/templates.js:2
+#: src/js/templates/components/TemplatesPage.js:275
+msgid "Images already made with them stay in the Media Library."
+msgstr ""
+
+#. translators: %d: number of templates
+#: assets/js/templates.js:3
+#: src/js/templates/components/TemplatesPage.js:118
+#, js-format
+msgid "%d template deleted."
+msgid_plural "%d templates deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/templates.js:3
+#: src/js/templates/components/TemplatesPage.js:313
+msgid "(no title)"
+msgstr ""
+
+#: assets/js/templates.js:3
+#: src/js/templates/components/TemplatesPage.js:328
+msgid "No preview yet"
+msgstr ""
+
+#: assets/js/templates.js:3
+#: src/js/templates/components/TemplatesPage.js:356
+msgid "Default"
+msgstr ""
+
+#: assets/js/templates.js:3
+#: src/js/templates/components/TemplatesPage.js:366
+msgid "Edit"
+msgstr ""
+
+#: assets/js/templates.js:3
+#: src/js/templates/components/TemplatesPage.js:373
+msgid "Duplicate"
+msgstr ""
+
+#: assets/js/templates.js:3
+#: src/js/templates/components/TemplatesPage.js:381
+msgid "Use a random template"
+msgstr ""
+
+#: assets/js/templates.js:3
+#: src/js/templates/components/TemplatesPage.js:393
+msgid "Set as default"
+msgstr ""
+
+#: assets/js/templates.js:3
+#: src/js/templates/components/TemplatesPage.js:400
+msgid "Export"
+msgstr ""
+
+#: src/js/templates/components/TemplatesPage.js:89
+msgid "Automatic featured images now use this template."
+msgstr ""
+
+#: src/js/templates/components/TemplatesPage.js:93
+msgid "Automatic featured images now use a random template."
+msgstr ""
+
+#: src/js/templates/components/TemplatesPage.js:216
+msgid "No templates match your search."
+msgstr ""
+
+#: src/js/templates/components/TemplatesPage.js:220
+msgid "No templates yet. Create one to make on-brand featured images."
 msgstr ""
