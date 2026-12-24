@@ -7,10 +7,10 @@
   Icon names use the Lucide icon set (swap for Dashicons if the theme uses them).
 
   SEO Title: Image Generator Pro — Scheduled Featured Images, AI Spend Cap & Premium Template Layers
-  Meta Description: Image Generator Pro adds scheduled bulk runs, regeneration on title change, a monthly AI spend cap, usage reports, rating, badge and progress layers, WooCommerce tags and premium designs.
+  Meta Description: Image Generator Pro adds AI photo editing, automatic alt text and WebP, scheduled bulk runs, a monthly AI spend cap, rating, badge and progress layers, WooCommerce tags and premium designs.
   Focus Keyword: Image Generator Pro
 
-  Every fact here comes from Image Generator Pro 1.3.0. Publish with v1.3.0,
+  Every fact here comes from Image Generator Pro 1.4.0. Publish with v1.4.0,
   and remove any feature that did not ship.
 -->
 
@@ -22,7 +22,7 @@
 
 ### Featured images that look after themselves — on a schedule, within budget, with premium designs
 
-Image Generator Pro adds automation, cost control and premium design pieces to the free Image Generator. Fill in new and imported posts on a schedule, refresh images when a title changes, cap what AI can spend each month, and make product, review, sale and course images with rating, badge and progress layers.
+Image Generator Pro adds automation, cost control and premium design pieces to the free Image Generator. Fill in new and imported posts on a schedule, refresh images when a title changes, cap what AI can spend each month, edit photos with AI, and make product, review, sale and course images with rating, badge and progress layers.
 
 [Get Image Generator Pro](#pricing) · [Read the Docs](https://beautifulplugins.com/docs/image-generator/pro-features/)
 
@@ -63,6 +63,23 @@ The free plugin makes featured images from templates, AI and stock photos, and f
 | `search` | One search, all libraries | See photos from every library together, in the editor and for automatic images. |
 | `scale` | License control | Public domain photos only, or CC BY too, with the required credit added for you. |
 | `brain` | Smart photo keywords | GPT-6 Luna reads the post and searches for what it is about, not just the words in its title. |
+
+### Image editing
+
+| Icon | Feature | Description |
+|---|---|---|
+| `scissors` | Remove backgrounds | Cut out a product or person in the Media Library, transparent or on a color, ready to use as a template layer. |
+| `expand` | Extend to any shape | Turn a portrait photo into a wide hero or a square: the scene is continued instead of cropped. |
+| `paintbrush` | Replace an area | Paint over something and describe what should be there instead. |
+| `zoom-in` | Upscale 2× or 4× | Make small images large enough for today's screens. Every edit is a new image; yours is not changed. |
+
+### Image care on autopilot
+
+| Icon | Feature | Description |
+|---|---|---|
+| `text` | Alt text for every upload | AI describes each new image, and works through older ones at the daily pace you set. |
+| `file-image` | Automatic WebP and AVIF | New images are converted and scaled down by your rules, older ones in the background. Originals are kept. |
+| `stamp` | Automatic watermarks | New product or post images get your mark; logos and design files stay clean. |
 
 ### Cost control
 
@@ -186,7 +203,7 @@ Every Image Generator Pro plan comes with a **14-day money-back guarantee**: if 
 # FAQ
 
 **Do I need the free plugin?**
-Yes. Image Generator Pro is an add-on for the free Image Generator (version 2.1.0 or later). Keep both active.
+Yes. Image Generator Pro is an add-on for the free Image Generator (version 2.2.0 or later). Keep both active.
 
 **What happens if my license expires?**
 Templates that use Pro layers and tags keep rendering, and your images stay. Schedules pause, and you stop getting Pro updates and support until you renew.
@@ -199,6 +216,9 @@ No. Schedules only fill in posts without a featured image, unless you tell them 
 
 **Does Pro add AI services?**
 Yes. OpenAI and Google Gemini are in the free plugin; Pro adds FLUX (through Replicate) and Ideogram, plus the spend cap, role limits and usage report for whichever you use.
+
+**What do the AI editing tools need?**
+A Replicate API key. Replicate bills you directly for each edit, and edits count towards your monthly AI limit.
 
 **Can I use Pro on client sites?**
 Yes. The Agency plan covers unlimited sites, and WP-CLI commands let you run schedules from your own cron.
@@ -215,7 +235,7 @@ Schedule it, cap it, and design images that sell. Image Generator Pro takes care
 
 ## Requirements
 
-- Image Generator **2.1.0+** (free, from WordPress.org)
+- Image Generator **2.2.0+** (free, from WordPress.org)
 - WordPress **6.0+** (tested up to 7.2)
 - PHP **7.4+** with the **GD** extension and **FreeType** support
 

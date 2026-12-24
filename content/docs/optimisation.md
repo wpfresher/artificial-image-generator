@@ -47,6 +47,22 @@ Then add it to one image in the Media Library, or to many under **Optimize Image
 
 The original without a watermark stays in your uploads folder. Someone who knows its address can still open it.
 
+## Convert and watermark automatically (Pro)
+
+With [Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/), new images are handled shortly after they are added, without opening the page. Everything is off until you turn it on, under **Settings → Optimize**:
+
+- **Convert new images automatically** — new JPEG and PNG images are converted to your chosen format and quality.
+- **Convert older images in the background** — works through the Media Library a few images at a time.
+- **Images to convert automatically** — all images, only those uploaded to a post type such as products, or only images made by Image Generator.
+- **Only convert images at least this wide** and **Also make images smaller when they are wider than** — skip small icons, and bring large camera photos down to, for example, 1920 pixels.
+- **Add the watermark to new images automatically**, with its own choice of images. By default that is every image uploaded to a post, page or product, so logos and design images you add straight to the Media Library stay clean.
+
+Originals are kept, exactly as when you do it by hand. An image you restore is left alone from then on.
+
+## Edit images with AI (Pro)
+
+Pro adds an **AI edit** tab to the image editor: remove a background, extend an image to a new shape, replace an area or make an image larger. See [Edit Images with AI](https://beautifulplugins.com/docs/image-generator/edit-images-with-ai/).
+
 ## Clean up unused images
 
 Every new featured image leaves the old one behind. **Clean up unused images** finds images made by the plugin that nothing on your site uses.
@@ -65,6 +81,7 @@ If you delete the plugin, converted images stay as they are in the Media Library
 
 ## Related
 
+- [Edit Images with AI (Pro)](https://beautifulplugins.com/docs/image-generator/edit-images-with-ai/)
 - [Settings](https://beautifulplugins.com/docs/image-generator/settings/)
 - [Image SEO & Social Images](https://beautifulplugins.com/docs/image-generator/image-seo/)
 - [FAQ & Troubleshooting](https://beautifulplugins.com/docs/image-generator/faq/)

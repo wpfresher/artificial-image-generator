@@ -40,7 +40,8 @@ New here? Start with [Installation](https://beautifulplugins.com/docs/image-gene
 ## Pro
 
 - [License Activation (Pro)](https://beautifulplugins.com/docs/image-generator/license-activation/) — activate your license and enable automatic updates.
-- [Pro Features](https://beautifulplugins.com/docs/image-generator/pro-features/) — automation, cost control, more AI services and stock libraries, photo effects, premium layers and designs.
+- [Edit Images with AI (Pro)](https://beautifulplugins.com/docs/image-generator/edit-images-with-ai/) — remove backgrounds, extend, replace an area and upscale, in the Media Library.
+- [Pro Features](https://beautifulplugins.com/docs/image-generator/pro-features/) — automation, AI editing, cost control, more AI services and stock libraries, photo effects, premium layers and designs.
 
 ## For Developers & Help
 

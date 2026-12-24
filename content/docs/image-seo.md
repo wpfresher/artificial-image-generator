@@ -10,7 +10,7 @@ Focus Keyword: AI alt text WordPress
 
 # Image SEO & Social Images
 
-Since version 2.1.0, Image Generator also looks after how your images are found and shared: alt text, social sharing images, category and author images, and file names. Everything on this page is free. The settings are under **Image Generator → Settings → Image SEO**.
+Since version 2.1.0, Image Generator also looks after how your images are found and shared: alt text, social sharing images, category and author images, and file names. Everything on this page is free, except the parts marked (Pro). The settings are under **Image Generator → Settings → Image SEO**.
 
 ## AI alt text
 
@@ -25,6 +25,15 @@ You need an OpenAI or Gemini API key under **Settings → AI Service**. Each ima
 To see which images still need it, choose **Missing alt text** in the Media Library's filter.
 
 JPEG, PNG, WebP and GIF images are supported. A copy of the image and the title of the published post it belongs to are sent to the AI service. Read the result before you rely on it: AI can misread an image.
+
+### Automatic alt text (Pro)
+
+With [Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/), alt text writes itself. Both options are off until you turn them on, under **Settings → Image SEO**:
+
+- **Write alt text for every new image** — each image added to the Media Library without alt text gets some shortly after the upload, so uploading stays as fast as before.
+- **Older images to write alt text for, per day** — works through the images you already have in the background, for example 50 a day. 0 turns it off.
+
+Each image is a small paid request with your own key. When the hourly AI limit or the monthly AI image limit is reached, the plugin waits and goes on later.
 
 ## Social sharing images
 
