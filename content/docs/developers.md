@@ -35,6 +35,9 @@ All endpoints use cookie authentication with a `wp_rest` nonce (or application p
 | `GET /aimg/v1/stock` | Stock libraries and whether each has a key |
 | `GET /aimg/v1/stock/keywords` | Search keywords for a title; add `post_id` to apply add-on keywords for that post |
 | `POST /aimg/v1/alt-text/{id}` | Write alt text for an image with AI |
+| `GET /aimg/v1/optimise` | IDs of images still to `convert`, `watermark` or `restore` (`task`), with `scope`, `format`, `quality` |
+| `GET/POST/DELETE /aimg/v1/optimise/{id}` | Read, change (`format`, `quality`, `crop`, `width`, `focal`, `watermark`) or restore an image |
+| `GET /aimg/v1/cleanup`, `DELETE /aimg/v1/cleanup/{id}` | Unused generated images, and deleting one (`manage_options`) |
 | `GET /aimg/v1/stock/{library}/search` | Search a library |
 | `POST /aimg/v1/stock/{library}/import` | Import a photo into the Media Library |
 | `POST /aimg/v1/stock/{library}/test` | Test a key |
@@ -126,6 +129,15 @@ add_filter( 'aimg_merge_tag_names', function ( $names ) {
 - `aimg_archive_image_id` *(filter)* — `( $image_id, $type, $id )`: the image of a term or author.
 - `aimg_get_archive_image_id()`, `aimg_get_term_image_id( $term_id )`, `aimg_get_author_image_id( $user_id )` — attachment IDs for theme files.
 
+## Optimizing images (since 2.2.0)
+
+- `ArtificialImageGenerator\Optimise\Editor::apply( $id, $changes )` — change an image. `$changes` takes `format` (`webp`, `avif`, `jpeg`, `png`, `same`), `quality`, `crop` and `focal` (fractions of the original), `width` and `watermark`. Returns true or a `WP_Error`. `Editor::restore( $id )` undoes it.
+- `aimg_optimised_image` *(action)* — `( $attachment_id, $edits )` after a change; `aimg_restored_image` *(action)* — `( $attachment_id )` after a restore. Useful to purge a CDN.
+- `aimg_optimise_query_args` *(filter)* — the query that finds images for the bulk tasks.
+- `aimg_image_is_used` *(filter)* — `( $used, $attachment_id )`: return true for images the clean-up search can't see, so they are never offered for deletion.
+- `aimg.editor.tools` *(JS filter)* — add a tool to the image editor, from a script enqueued on `aimg_enqueue_image_editor`. A tool is `{ name, title, component }`; the component gets `image` and `onClose`.
+- `aimg.optimise.panels` *(JS filter)* — add a panel to the Optimize Images page, from a script enqueued on `aimg_enqueue_optimise`.
+
 ## Image modal
 
 Add a tab with the JS filter `aimgModal.tabs`, from a script enqueued on the `aimg_enqueue_modal` action. A tab provides a payload `{ endpoint, data }`; the modal POSTs `data` to `endpoint`, which must return `{ id, url, alt }`.
@@ -160,6 +172,7 @@ Registered in the `image-generator` category and shown in the REST API (`/wp-abi
 
 - Templates are the hidden post type `aimg_template`; the design is a versioned JSON document in `_aimg_template_data`.
 - Generated attachments get `_aimg_generated` (`'1'`, queryable) and `_aimg_generated_data` (source, template ID, prompt, provider, model, plugin version, time).
+- Changed images keep their original in `_aimg_original` (file, type and metadata) and the changes in `_aimg_edits`.
 - Stock imports store their credit in `_aimg_stock_data`.
 - Posts store `_aimg_disable_auto` when an author removes a generated featured image.
 

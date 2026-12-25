@@ -155,7 +155,11 @@ abstract class AIMG_TestCase extends WP_UnitTestCase {
 	 */
 	protected function rest( $method, $route, $params = array() ) {
 		$request = new WP_REST_Request( $method, $route );
-		$request->set_body_params( $params );
+		if ( 'GET' === $method ) {
+			$request->set_query_params( $params );
+		} else {
+			$request->set_body_params( $params );
+		}
 
 		return rest_do_request( $request );
 	}

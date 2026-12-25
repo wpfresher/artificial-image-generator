@@ -12,6 +12,7 @@ use ArtificialImageGenerator\Rendering\Hybrid;
 use ArtificialImageGenerator\Stock\Registry as StockRegistry;
 use ArtificialImageGenerator\Templates\Migrator;
 use ArtificialImageGenerator\Templates\Repository;
+use ArtificialImageGenerator\Templates\Schema;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
@@ -56,6 +57,7 @@ class Settings {
 
 		$asset = include AIMG_ASSETS_PATH . 'js/settings.asset.php';
 
+		wp_enqueue_media();
 		wp_enqueue_script( 'aimg-settings', AIMG_ASSETS_URL . 'js/settings.js', array_merge( $asset['dependencies'], array( 'wp-element', 'wp-components', 'wp-api-fetch', 'wp-i18n', 'wp-hooks', 'wp-url', 'wp-date', 'wp-dom-ready' ) ), $asset['version'], true );
 		wp_set_script_translations( 'aimg-settings', 'artificial-image-generator', AIMG_PATH . 'languages' );
 		wp_enqueue_style( 'aimg-settings', AIMG_ASSETS_URL . 'css/settings.css', array( 'wp-components' ), aimg_asset_version( 'css/settings.css' ) );
@@ -176,6 +178,10 @@ class Settings {
 			array(
 				'id'    => 'seo',
 				'title' => __( 'Image SEO', 'artificial-image-generator' ),
+			),
+			array(
+				'id'    => 'optimise',
+				'title' => __( 'Optimize', 'artificial-image-generator' ),
 			),
 			array(
 				'id'    => 'log',
@@ -416,7 +422,7 @@ class Settings {
 			)
 		);
 
-		$fields = array_merge( $fields, self::seo_fields( $templates ) );
+		$fields = array_merge( $fields, self::seo_fields( $templates ), self::optimise_fields() );
 		$legacy = count( Migrator::legacy_templates() );
 
 		if ( $legacy ) {
@@ -490,6 +496,12 @@ class Settings {
 			'stock_attribution'   => 'yes',
 			'archive_template'    => 0,
 			'social_template'     => 0,
+			'optimise_format'     => 'webp',
+			'optimise_quality'    => 82,
+			'watermark_type'      => '',
+			'watermark_position'  => 'bottom-right',
+			'watermark_size'      => 25,
+			'watermark_opacity'   => 70,
 		);
 		$values   = array_merge( $defaults, $saved );
 
@@ -521,6 +533,111 @@ class Settings {
 		}
 
 		return $values;
+	}
+
+	/**
+	 * Fields of the Optimize tab.
+	 *
+	 * @since 2.2.0
+	 * @return array
+	 */
+	private static function optimise_fields() {
+		$watermark = array( 'watermark_type' => array( 'text', 'logo' ) );
+		$logo      = absint( aimg_get_settings( 'watermark_logo', 0 ) );
+
+		return array(
+			array(
+				'id'      => 'optimise_format',
+				'tab'     => 'optimise',
+				'type'    => 'select',
+				'label'   => __( 'Convert images to', 'artificial-image-generator' ),
+				'options' => array_intersect_key( Schema::output_formats(), array_flip( array( 'webp', 'avif' ) ) ),
+				'help'    => __( 'Preselected on the Optimize page; nothing is converted until you start it there. AVIF files are smaller, but some social networks and older email apps cannot show them.', 'artificial-image-generator' ),
+			),
+			array(
+				'id'    => 'optimise_quality',
+				'tab'   => 'optimise',
+				'type'  => 'number',
+				'min'   => 1,
+				'max'   => 100,
+				'label' => __( 'Quality', 'artificial-image-generator' ),
+				'help'  => __( '1–100. 82 is hard to tell from the original; lower values make smaller files.', 'artificial-image-generator' ),
+			),
+			array(
+				'id'      => 'watermark_type',
+				'tab'     => 'optimise',
+				'type'    => 'select',
+				'label'   => __( 'Watermark', 'artificial-image-generator' ),
+				'options' => array(
+					''     => __( 'No watermark', 'artificial-image-generator' ),
+					'text' => __( 'Text', 'artificial-image-generator' ),
+					'logo' => __( 'Logo', 'artificial-image-generator' ),
+				),
+				'help'    => __( 'Add it to one image in the Media Library or to many on the Optimize page. The original file is kept, so a watermark can be changed or removed later. It is not hidden: someone who knows the address of the original can still open it.', 'artificial-image-generator' ),
+			),
+			array(
+				'id'          => 'watermark_text',
+				'tab'         => 'optimise',
+				'type'        => 'text',
+				'label'       => __( 'Watermark text', 'artificial-image-generator' ),
+				'placeholder' => aimg_plain_text( get_bloginfo( 'name' ) ),
+				'help'        => __( 'Leave empty to use the site name.', 'artificial-image-generator' ),
+				'show_if'     => array( 'watermark_type' => array( 'text' ) ),
+			),
+			array(
+				'id'          => 'watermark_color',
+				'tab'         => 'optimise',
+				'type'        => 'color',
+				'label'       => __( 'Text color', 'artificial-image-generator' ),
+				'placeholder' => '#ffffff',
+				'show_if'     => array( 'watermark_type' => array( 'text' ) ),
+			),
+			array(
+				'id'      => 'watermark_logo',
+				'tab'     => 'optimise',
+				'type'    => 'image',
+				'label'   => __( 'Logo', 'artificial-image-generator' ),
+				'preview' => $logo ? (string) wp_get_attachment_image_url( $logo, 'medium' ) : '',
+				'help'    => __( 'A PNG with a transparent background works best.', 'artificial-image-generator' ),
+				'show_if' => array( 'watermark_type' => array( 'logo' ) ),
+			),
+			array(
+				'id'      => 'watermark_position',
+				'tab'     => 'optimise',
+				'type'    => 'select',
+				'label'   => __( 'Position', 'artificial-image-generator' ),
+				'options' => array(
+					'top-left'      => __( 'Top left', 'artificial-image-generator' ),
+					'top-center'    => __( 'Top center', 'artificial-image-generator' ),
+					'top-right'     => __( 'Top right', 'artificial-image-generator' ),
+					'left-center'   => __( 'Middle left', 'artificial-image-generator' ),
+					'center-center' => __( 'Center', 'artificial-image-generator' ),
+					'right-center'  => __( 'Middle right', 'artificial-image-generator' ),
+					'bottom-left'   => __( 'Bottom left', 'artificial-image-generator' ),
+					'bottom-center' => __( 'Bottom center', 'artificial-image-generator' ),
+					'bottom-right'  => __( 'Bottom right', 'artificial-image-generator' ),
+				),
+				'show_if' => $watermark,
+			),
+			array(
+				'id'      => 'watermark_size',
+				'tab'     => 'optimise',
+				'type'    => 'number',
+				'min'     => 5,
+				'max'     => 100,
+				'label'   => __( 'Width, in percent of the image', 'artificial-image-generator' ),
+				'show_if' => $watermark,
+			),
+			array(
+				'id'      => 'watermark_opacity',
+				'tab'     => 'optimise',
+				'type'    => 'number',
+				'min'     => 5,
+				'max'     => 100,
+				'label'   => __( 'Opacity, in percent', 'artificial-image-generator' ),
+				'show_if' => $watermark,
+			),
+		);
 	}
 
 	/**
@@ -1103,10 +1220,26 @@ class Settings {
 			$sanitized_settings[ $key ] = $template_id && aimg_get_template( $template_id ) ? $template_id : 0;
 		}
 
+		$sanitized_settings['watermark_text']  = isset( $settings['watermark_text'] ) ? sanitize_text_field( $settings['watermark_text'] ) : '';
+		$sanitized_settings['watermark_color'] = Schema::color( isset( $settings['watermark_color'] ) ? $settings['watermark_color'] : '' );
+		$sanitized_settings['watermark_logo']  = isset( $settings['watermark_logo'] ) && wp_attachment_is_image( absint( $settings['watermark_logo'] ) ) ? absint( $settings['watermark_logo'] ) : 0;
+
+		foreach ( array(
+			'optimise_quality'  => array( 1, 82 ),
+			'watermark_size'    => array( 5, 25 ),
+			'watermark_opacity' => array( 5, 70 ),
+		) as $key => $range ) {
+			$value                      = isset( $settings[ $key ] ) && is_numeric( $settings[ $key ] ) ? $settings[ $key ] : $range[1];
+			$sanitized_settings[ $key ] = (int) Schema::number( $value, $range[0], 100 );
+		}
+
 		$stock_choices = array(
-			'stock_provider'    => array( array_merge( array( '' ), array_keys( StockRegistry::all() ) ), '' ),
-			'stock_orientation' => array( array_keys( StockRegistry::orientations() ), 'landscape' ),
-			'stock_size'        => array( array_keys( StockRegistry::sizes() ), 'large' ),
+			'optimise_format'    => array( array( 'webp', 'avif' ), 'webp' ),
+			'watermark_type'     => array( array( '', 'text', 'logo' ), '' ),
+			'watermark_position' => array( aimg_get_overlay_positions(), 'bottom-right' ),
+			'stock_provider'     => array( array_merge( array( '' ), array_keys( StockRegistry::all() ) ), '' ),
+			'stock_orientation'  => array( array_keys( StockRegistry::orientations() ), 'landscape' ),
+			'stock_size'         => array( array_keys( StockRegistry::sizes() ), 'large' ),
 		);
 
 		foreach ( $stock_choices as $key => $choice ) {

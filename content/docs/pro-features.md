@@ -4,13 +4,13 @@ Slug: pro-features
 Parent: Image Generator Documentation (https://beautifulplugins.com/docs/image-generator/)
 Permalink: https://beautifulplugins.com/docs/image-generator/pro-features/
 SEO Title: Image Generator Pro Features — Scheduled Runs, AI Spend Cap, Rating & Badge Layers
-Meta Description: Everything in Image Generator Pro — scheduled bulk runs, regeneration on title change, images after imports, a monthly AI limit and usage report, Rating, Progress bar and Badge layers, WooCommerce tags and premium designs.
+Meta Description: Everything in Image Generator Pro — AI photo editing, automatic alt text and WebP, scheduled bulk runs, a monthly AI limit and usage report, Rating, Progress bar and Badge layers, WooCommerce tags and premium designs.
 Focus Keyword: Image Generator Pro
 -->
 
 # Pro Features
 
-[Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/) is an add-on that extends the free plugin (v2.1.0+ required, both plugins active). It runs the free plugin for you, keeps AI costs in check, and adds new building blocks to the [Template Studio](https://beautifulplugins.com/docs/image-generator/template-studio/). Everything in the free plugin stays free.
+[Image Generator Pro](https://beautifulplugins.com/plugins/image-generator-pro/) is an add-on that extends the free plugin (v2.2.0+ required, both plugins active). It runs the free plugin for you, keeps AI costs in check, and adds new building blocks to the [Template Studio](https://beautifulplugins.com/docs/image-generator/template-studio/). Everything in the free plugin stays free.
 
 ## More AI services
 
@@ -39,6 +39,18 @@ The **Prompt library (Pro)** tab of the image window (editor and Media Library) 
 ## Images for sections
 
 In the block editor, **Images for sections (Pro)** in the post sidebar adds an AI image under every H2 heading that has none yet, from the heading and the start of its section. Each image is one AI request; save the post to keep them.
+
+## Edit images with AI
+
+An **AI edit** tab in the Media Library's image editor removes a background, extends an image to a new shape, replaces an area you paint over, and enlarges images 2× or 4×. Results are saved as new images. Uses your Replicate key. See [Edit Images with AI](https://beautifulplugins.com/docs/image-generator/edit-images-with-ai/).
+
+## Automatic alt text
+
+AI writes alt text for every new image, and for a set number of older ones per day. See [Image SEO](https://beautifulplugins.com/docs/image-generator/image-seo/).
+
+## Automatic conversion and watermarks
+
+New images are converted to WebP or AVIF, made smaller and watermarked by your rules: which post type, how wide. Older images are converted in the background. Originals are kept. See [Optimize Images](https://beautifulplugins.com/docs/image-generator/optimize-images/).
 
 ## Scheduled bulk runs
 
@@ -115,7 +127,7 @@ Ten more ready-made designs appear under **Start from a design**:
 
 ## Templates never break
 
-Pro layers and tags keep rendering even when your license expires or isn't active — templates that use them keep producing the same images. The monthly AI limit and role limits keep working too, so a lapse never lifts a cap. Scheduled runs pause; the Studio tools, premium designs, title-change and import images, and updates need an active license. If you deactivate Pro, its layers are kept in your templates (shown as unavailable in the Studio) and come back when you reactivate it.
+Pro layers and tags keep rendering even when your license expires or isn't active — templates that use them keep producing the same images. The monthly AI limit and role limits keep working too, so a lapse never lifts a cap. Scheduled runs, automatic alt text, conversion and watermarks pause, AI edit is hidden; the Studio tools, premium designs, title-change and import images, and updates need an active license. If you deactivate Pro, its layers are kept in your templates (shown as unavailable in the Studio) and come back when you reactivate it.
 
 ## Related
 

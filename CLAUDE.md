@@ -41,6 +41,9 @@ End-to-end tests start a throwaway WordPress Playground site with the plugin mou
 canvas/GD parity spec only runs against a real site: CI sets `AIMG_E2E_URL` to WordPress on PHP's built-in
 server. Never point `AIMG_E2E_URL` at a site with real data: the specs create posts, templates and images.
 
+`tests/test-readme.php` keeps `readme.txt` under WordPress.org's limits: the Details tab (Description plus every custom `==`
+section) under 2,500 words, FAQ and Changelog under 5,000 each.
+
 **CI** (`.github/workflows/ci.yml`) runs phpcs, `wp-scripts lint-js src/js`, `wp-scripts lint-style`,
 the asset build, PHPUnit (PHP 7.4, 8.3, 8.4) and the Playwright suite on every PR. `npm run build` also regenerates the `.pot`;
 for asset-only rebuilds during development use `npx wp-scripts build --webpack-src-dir=src`.
@@ -71,6 +74,10 @@ for asset-only rebuilds during development use `npx wp-scripts build --webpack-s
 | `Providers\*` | `includes/Providers/` | `ProviderInterface`, `Result`, `OpenAI`, `Gemini` (Interactions API, one image per request), `Registry` (`aimg_providers` filter); setting `ai_provider` picks one, `aimg_get_ai_model()` reads its model (`api_model` for OpenAI, `{id}_model` otherwise); added providers get `{id}_key` / `{id}_model` fields automatically (`Settings::extra_provider_fields()`, optional `get_key_url()`); `aimg_ai_provider_chain` filters the providers `generate_ai()` tries in turn |
 | `Stock\*` | `includes/Stock/` | Stock photos: `Unsplash`, `Pexels`, `Pixabay` (base `Provider`: key from `AIMG_{ID}_KEY` or `{id}_key` setting, cached GETs; Pixabay 24 h as its terms require), `Registry` (`aimg_stock_providers`; `key_mode()` required / optional / none), `AggregateInterface` (searches several libraries, `resolve()` gives the real photo), `Importer` (allowlisted hosts, size/type check, reuse by `_aimg_stock_key`, credit in caption + `_aimg_stock_data`), `Keywords`, `RestController` (`/stock`, `/stock/keywords`, `/stock/{p}/search`, `/import`, `/test`) |
 | `AltText` / `Providers\TextClient` | `includes/AltText.php` | AI alt text (OpenAI or Gemini vision, models in `TextClient::MODELS`): REST `/alt-text` (count + batch IDs) and `/alt-text/{id}`, bulk panel on Bulk Generate, button in media details, filter "Missing alt text"; uses the AI quota |
+| `Optimise\Editor` | `includes/Optimise/Editor.php` | Convert, crop, resize, watermark, focal point: `apply( $id, $changes )` stores a recipe (`_aimg_edits`) and always redraws from the untouched original (`_aimg_original`) into a new file; `restore()` is exact. Never overwrite or delete the original. A format-only change that is not smaller is refused (`aimg_not_smaller`, remembered in `_aimg_optimise_skipped`); a file replaced by something else becomes the new original (`is_edited()` false) |
+| `Optimise\Crop` / `Watermark` / `Content` | `includes/Optimise/` | Crop drawing and focal point filters for WordPress's cropped sizes / the mark (`_aimg_watermarked` holds the settings hash) / swaps original URLs for the edited file in `the_content` (by `wp-image-{id}`); posts are never rewritten |
+| `Optimise\RestController` / `Optimise\Usage` | `includes/Optimise/` | `/optimise` (IDs per task, worked through by the page one request at a time), `/optimise/{id}` / whether anything on the site uses an image (`aimg_image_is_used`) |
+| `Admin\Optimise` / `Admin\Cleanup` | `includes/Admin/` | Optimize Images page (`aimg-optimise`, React app `src/js/optimise/`) and the image editor modal in media details (`src/js/image-editor/`, JS filters `aimg.optimise.panels`, `aimg.editor.tools`) / REST `/cleanup`: unused generated images older than a day, each re-checked before it is deleted |
 | `Social` / `Compat\Seo` | `includes/Social.php` | 1200×630 og:image per post in `uploads/aimg-social/` (meta `_aimg_social_image`), made by cron action `aimg_make_social_image` on publish/update or first visit; tags through Yoast, Rank Math, AIOSEO, SEOPress or printed directly |
 | `Archives` / `Admin\Archives` | `includes/Archives.php` | Term and author images (meta `_aimg_archive_image`), pattern `aimg/archive-image`, shortcode `[aimg_archive_image]` |
 | `Naming` / `Compat\WooCommerce` | `includes/` | File name and title patterns for new images / category image in place of WooCommerce's placeholder |
@@ -210,7 +217,8 @@ The `assets/` directory is **built output** — do not edit files there directly
 - **Image Generator** (top-level menu, `dashicons-format-image`)
   - **Image Templates** — card grid, add, and edit templates; bulk delete; search by title (no list table, no Screen Options)
   - **Bulk Generate** — filters, dry-run preview (AI request count), background run with progress, pause/resume/cancel
-  - **Settings** — tabs: General (default colors, uninstall), Automatic Images, AI Service, Stock Photos (keys, Test Connection), Image SEO, Log
+  - **Optimize Images** — convert, watermark, clean up unused images, restore originals
+  - **Settings** — tabs: General (default colors, uninstall), Automatic Images, AI Service, Stock Photos (keys, Test Connection), Image SEO, Optimize, Log
   - **Upgrade to Pro** — external link, only while `AIMG_PRO_VERSION` is undefined (also a "Go Pro" plugin action link)
 
 Templates are saved through the REST API (`Templates\RestController`); list actions use

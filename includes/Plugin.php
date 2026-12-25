@@ -270,6 +270,9 @@ class Plugin {
 		new Social();
 		new Archives();
 		new Templates\Installer();
+		new Optimise\Editor();
+		new Optimise\Crop();
+		new Optimise\Content();
 		new RestAPI();
 		new Abilities();
 
@@ -283,6 +286,7 @@ class Plugin {
 		if ( is_admin() ) {
 			new Admin\Admin();
 			new Admin\Bulk();
+			new Admin\Optimise();
 			new Admin\Setup();
 			new Admin\PostList();
 			new Admin\Archives();

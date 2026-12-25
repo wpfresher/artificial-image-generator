@@ -31,7 +31,7 @@ class Admin {
 	}
 
 	/**
-	 * The plugin page being viewed: 'templates', 'studio', 'settings' or ''.
+	 * The plugin page being viewed: 'templates', 'studio', 'bulk', 'optimise', 'setup', 'settings' or ''.
 	 *
 	 * @since 1.9.0
 	 * @return string
@@ -46,6 +46,10 @@ class Admin {
 
 		if ( Bulk::HOOK === $id ) {
 			return 'bulk';
+		}
+
+		if ( Optimise::HOOK === $id ) {
+			return 'optimise';
 		}
 
 		if ( Setup::HOOK === $id ) {
@@ -96,6 +100,7 @@ class Admin {
 			'templates' => array( __( 'Templates', 'artificial-image-generator' ), admin_url( 'admin.php?page=image-generator' ) ),
 			'studio'    => array( __( 'Add New', 'artificial-image-generator' ), admin_url( 'admin.php?page=image-generator&add' ) ),
 			'bulk'      => array( __( 'Bulk Generate', 'artificial-image-generator' ), admin_url( 'admin.php?page=aimg-bulk' ) ),
+			'optimise'  => array( __( 'Optimize', 'artificial-image-generator' ), admin_url( 'admin.php?page=aimg-optimise' ) ),
 			'settings'  => array( __( 'Settings', 'artificial-image-generator' ), admin_url( 'admin.php?page=aimg-settings' ) ),
 		);
 

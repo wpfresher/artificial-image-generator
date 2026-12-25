@@ -1,0 +1,120 @@
+// Image editor modal, also shown above the media window (z-index 160000).
+$aimg-accent: #6d3df5;
+
+.aimg-editor-overlay {
+	z-index: 160100;
+}
+
+.aimg-editor {
+	width: 900px;
+	max-width: calc(100vw - 32px);
+
+	.components-notice {
+		margin: 0 0 16px;
+	}
+
+	.components-tab-panel__tab-content {
+		padding: 20px 0;
+	}
+
+	&__columns {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 240px;
+		gap: 24px;
+		align-items: start;
+
+		@media (max-width: 782px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	&__controls {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		max-width: 420px;
+	}
+
+	&__focal {
+		max-width: 560px;
+	}
+
+	&__stage {
+		position: relative;
+		justify-self: center;
+		overflow: hidden;
+		background: #f0f0f0;
+		line-height: 0;
+		user-select: none;
+
+		img {
+			display: block;
+			max-width: 100%;
+			max-height: 55vh;
+		}
+	}
+
+	&__crop {
+		position: absolute;
+		box-sizing: border-box;
+		border: 2px solid #fff;
+		box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55);
+		cursor: move;
+		touch-action: none;
+
+		&:focus-visible {
+			outline: 2px solid $aimg-accent;
+		}
+	}
+
+	&__handle {
+		position: absolute;
+		width: 16px;
+		height: 16px;
+		background: #fff;
+		border: 2px solid $aimg-accent;
+		border-radius: 50%;
+		touch-action: none;
+
+		&:focus-visible {
+			outline: 2px solid #fff;
+		}
+
+		&.is-nw {
+			top: 2px;
+			left: 2px;
+			cursor: nwse-resize;
+		}
+
+		&.is-ne {
+			top: 2px;
+			right: 2px;
+			cursor: nesw-resize;
+		}
+
+		&.is-sw {
+			bottom: 2px;
+			left: 2px;
+			cursor: nesw-resize;
+		}
+
+		&.is-se {
+			right: 2px;
+			bottom: 2px;
+			cursor: nwse-resize;
+		}
+	}
+
+	&__footer {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding-top: 16px;
+		border-top: 1px solid #e0e0e0;
+
+		> span {
+			flex: 1;
+			color: #757575;
+		}
+	}
+}

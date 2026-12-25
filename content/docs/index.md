@@ -18,7 +18,7 @@ New here? Start with [Installation](https://beautifulplugins.com/docs/image-gene
 
 - [Installation](https://beautifulplugins.com/docs/image-generator/installation/) — requirements, installing the free plugin and Pro, and updating.
 - [Getting Started](https://beautifulplugins.com/docs/image-generator/getting-started/) — create your first template and switch on automatic featured images.
-- [Settings](https://beautifulplugins.com/docs/image-generator/settings/) — every option explained: general, automatic featured images, AI service, stock photos and image SEO.
+- [Settings](https://beautifulplugins.com/docs/image-generator/settings/) — every option explained: general, automatic featured images, AI service, stock photos, image SEO and optimization.
 
 ## Image Templates
 
@@ -35,11 +35,13 @@ New here? Start with [Installation](https://beautifulplugins.com/docs/image-gene
 - [AI Images](https://beautifulplugins.com/docs/image-generator/ai-images/) — OpenAI GPT Image or Google Gemini: API keys, models, prompts, styles, quality, variations and cost control.
 - [Stock Photos](https://beautifulplugins.com/docs/image-generator/stock-photos/) — free photos from Unsplash, Pexels and Pixabay, with photographer credit.
 - [Image SEO & Social Images](https://beautifulplugins.com/docs/image-generator/image-seo/) — AI alt text, Open Graph images, category and author images, and file name patterns.
+- [Optimize Images](https://beautifulplugins.com/docs/image-generator/optimize-images/) — convert to WebP or AVIF, crop, focal point, watermark, and clean up unused images.
 
 ## Pro
 
 - [License Activation (Pro)](https://beautifulplugins.com/docs/image-generator/license-activation/) — activate your license and enable automatic updates.
-- [Pro Features](https://beautifulplugins.com/docs/image-generator/pro-features/) — automation, cost control, more AI services and stock libraries, photo effects, premium layers and designs.
+- [Edit Images with AI (Pro)](https://beautifulplugins.com/docs/image-generator/edit-images-with-ai/) — remove backgrounds, extend, replace an area and upscale, in the Media Library.
+- [Pro Features](https://beautifulplugins.com/docs/image-generator/pro-features/) — automation, AI editing, cost control, more AI services and stock libraries, photo effects, premium layers and designs.
 
 ## For Developers & Help
 

@@ -68,6 +68,16 @@ Alt text, social sharing images, archive images and file names. See [Image SEO &
 - **Social image template** — the template it is drawn from. No social images are made until you choose one.
 - **Archive image template** — for category, tag and author images.
 - **Show a category image for products without an image** — shown when WooCommerce is active.
+- **Write alt text for every new image** and **Older images to write alt text for, per day** (Pro) — see [Automatic alt text](https://beautifulplugins.com/docs/image-generator/image-seo/).
+
+## Optimize
+
+Conversion and the watermark. Nothing is changed until you start it. See [Optimize Images](https://beautifulplugins.com/docs/image-generator/optimize-images/).
+
+- **Convert images to** — WebP or AVIF, preselected on the Optimize Images page.
+- **Quality** — 1–100, 82 by default.
+- **Watermark** — none, a text or a logo, with its position, width (in percent of the image) and opacity.
+- **Convert new images automatically**, **Convert older images in the background** and **Add the watermark to new images automatically**, with their rules (Pro) — see [Optimize Images](https://beautifulplugins.com/docs/image-generator/optimize-images/).
 
 ## Log
 

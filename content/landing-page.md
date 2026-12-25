@@ -10,7 +10,7 @@
   Meta Description: Give every WordPress post a featured image: on-brand templates drawn on your server, AI images with OpenAI or Google Gemini, free Unsplash, Pexels and Pixabay photos, and Bulk Generate for old posts — free.
   Focus Keyword: featured image generator for WordPress
 
-  Every fact here comes from Image Generator 2.1.0. Do not add features that haven't shipped.
+  Every fact here comes from Image Generator 2.2.0. Do not add features that haven't shipped.
 -->
 
 # Hero
@@ -78,6 +78,10 @@ Image Generator gives every post a featured image from your own designs, from AI
 - **AI alt text**: write missing alt text for one image or your whole Media Library, in your site's language, with your own OpenAI or Gemini key.
 - **Social sharing images**: a 1200 × 630 Open Graph image for every post, drawn from your template, with Yoast SEO, Rank Math, All in One SEO, SEOPress or on its own.
 - **Category, tag and author images**: draw one for every archive, and show a category image for WooCommerce products that have none.
+- **WebP and AVIF conversion**: smaller files for generated images or the whole Media Library, one at a time or in bulk. Originals are kept and can be restored; posts are not edited.
+- **Crop, resize and focal point**: crop to a blog or social shape and keep the subject in view in every thumbnail.
+- **Watermark**: your text or logo on one image or many, and off again when you change your mind.
+- **Clean-up**: find generated images nothing on your site uses, and delete the ones you choose.
 - **File name patterns**: new images named after their post, such as `{title}-{site_name}`.
 - **Cost control**: choose which roles can use AI, set an hourly limit per user, and only spend credits once a post is published.
 - **Generation log and retries**: see every image attempt and why one failed, in Settings → Log. Busy AI and stock services are retried automatically, and Bulk Generate waits out rate limits.
@@ -96,6 +100,7 @@ Image Generator gives every post a featured image from your own designs, from AI
 | `palette` | A consistent, recognizable look across your whole archive |
 | `wallet` | Template images at zero cost, drawn on your own server |
 | `timer` | Minutes saved per post: no design tool, no stock site, no downloading and uploading |
+| `gauge` | Smaller images and faster pages, without a second plugin |
 | `share-2` | Better-looking shares on social media, in feeds and in search results |
 | `sliders-horizontal` | AI and stock photos when you want them, with limits that keep costs predictable |
 
@@ -189,8 +194,11 @@ Yes. Turn on automatic images for products, with their own method and template. 
 **Can it write alt text and Open Graph images?**
 Yes, both are free. Alt text needs your own OpenAI or Gemini key; social images are drawn on your server from a template.
 
+**Can it convert images to WebP or AVIF?**
+Yes, free, on your own server. Originals are kept, links keep working, and you can restore everything.
+
 **What is sent to outside services?**
-Nothing for template images. AI generation sends only the prompt to the AI service you chose, and AI alt text sends the image and its post's title. Stock photo searches send only the search terms. No visitor data is ever sent.
+Nothing for template images, conversion, cropping and watermarks. AI generation sends only the prompt to the AI service you chose, and AI alt text sends the image and its post's title. Stock photo searches send only the search terms. No visitor data is ever sent.
 
 ---
 

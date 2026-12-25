@@ -22,7 +22,7 @@ The Template Studio is a visual editor for image templates. You design on a canv
 ## Canvas settings
 
 - **Size** — Featured image (1200 × 800), Open Graph (1200 × 630, ideal for social sharing), 16:9 (1920 × 1080), Square (1080 × 1080), Pinterest (1000 × 1500), Story (1080 × 1920), or a custom width and height.
-- **File format** — PNG, JPEG or WebP (when your server supports it), with a **Quality** setting for JPEG and WebP.
+- **File format** — PNG, JPEG, WebP or AVIF (when your server supports them), with a **Quality** setting for all but PNG.
 
 ## Layer types
 

@@ -3,6 +3,7 @@
 namespace ArtificialImageGenerator;
 
 use ArtificialImageGenerator\Providers\TextClient;
+use ArtificialImageGenerator\Rendering\Images;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
@@ -29,11 +30,11 @@ class AltText {
 	const MAX_LENGTH = 160;
 
 	/**
-	 * Image types the AI services can read.
+	 * Image types alt text can be written for. AVIF is sent as a JPEG copy.
 	 *
 	 * @var string[]
 	 */
-	const MIME_TYPES = array( 'image/jpeg', 'image/png', 'image/webp', 'image/gif' );
+	const MIME_TYPES = array( 'image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif' );
 
 	/**
 	 * Write alt text for an image.
@@ -48,7 +49,7 @@ class AltText {
 		$attachment_id = absint( $attachment_id );
 
 		if ( ! $attachment_id || ! in_array( get_post_mime_type( $attachment_id ), self::MIME_TYPES, true ) ) {
-			return new \WP_Error( 'aimg_alt_not_image', __( 'Alt text can be written for JPEG, PNG, WebP and GIF images only.', 'artificial-image-generator' ), array( 'status' => 400 ) );
+			return new \WP_Error( 'aimg_alt_not_image', __( 'Alt text can be written for JPEG, PNG, WebP, GIF and AVIF images only.', 'artificial-image-generator' ), array( 'status' => 400 ) );
 		}
 
 		if ( ! $replace && self::has_alt( $attachment_id ) ) {
@@ -253,9 +254,38 @@ class AltText {
 
 		$mime = wp_get_image_mime( $file );
 
+		if ( 'image/avif' === $mime ) {
+			return self::as_jpeg( $file );
+		}
+
 		return array(
 			'data' => (string) file_get_contents( $file ), // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A local file.
 			'mime' => $mime ? $mime : 'image/jpeg',
+		);
+	}
+
+	/**
+	 * A JPEG copy of an image the AI services cannot read.
+	 *
+	 * @param string $file Path.
+	 *
+	 * @return array|\WP_Error `data` and `mime`.
+	 */
+	private static function as_jpeg( $file ) {
+		$image = Images::load( $file );
+
+		if ( ! $image ) {
+			return new \WP_Error( 'aimg_alt_not_image', __( 'The image file could not be opened.', 'artificial-image-generator' ), array( 'status' => 400 ) );
+		}
+
+		ob_start();
+		imagejpeg( $image, null, 85 );
+		$data = (string) ob_get_clean();
+		imagedestroy( $image );
+
+		return array(
+			'data' => $data,
+			'mime' => 'image/jpeg',
 		);
 	}
 

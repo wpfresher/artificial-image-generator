@@ -90,6 +90,10 @@ class Schema {
 		if ( function_exists( 'imagewebp' ) ) {
 			$formats['webp'] = 'WebP';
 		}
+		// WordPress makes the smaller sizes, so it has to support AVIF as well (6.5 or later).
+		if ( function_exists( 'imageavif' ) && wp_image_editor_supports( array( 'mime_type' => 'image/avif' ) ) ) {
+			$formats['avif'] = 'AVIF';
+		}
 
 		return $formats;
 	}

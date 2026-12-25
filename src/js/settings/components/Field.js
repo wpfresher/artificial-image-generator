@@ -65,6 +65,52 @@ function ColorField( { field, value, onChange } ) {
 	);
 }
 
+function ImageField( { field, value, onChange } ) {
+	const [ preview, setPreview ] = useState( field.preview );
+
+	const pick = () => {
+		const frame = wp.media( {
+			title: field.label,
+			library: { type: 'image' },
+			multiple: false,
+		} );
+
+		frame.on( 'select', () => {
+			const image = frame.state().get( 'selection' ).first().toJSON();
+			setPreview( image.sizes?.medium?.url || image.url );
+			onChange( image.id );
+		} );
+		frame.open();
+	};
+
+	return (
+		<BaseControl
+			__nextHasNoMarginBottom
+			id={ `aimg-setting-${ field.id }` }
+			label={ field.label }
+			help={ field.help }
+		>
+			<div className="aimg-settings__image">
+				{ !! value && preview && <img src={ preview } alt="" /> }
+				<Button
+					id={ `aimg-setting-${ field.id }` }
+					variant="secondary"
+					onClick={ pick }
+				>
+					{ value
+						? __( 'Change image', 'artificial-image-generator' )
+						: __( 'Choose image', 'artificial-image-generator' ) }
+				</Button>
+				{ !! value && (
+					<Button variant="tertiary" onClick={ () => onChange( 0 ) }>
+						{ __( 'Remove', 'artificial-image-generator' ) }
+					</Button>
+				) }
+			</div>
+		</BaseControl>
+	);
+}
+
 function SecretField( {
 	field,
 	value,
@@ -679,6 +725,8 @@ export default function Field( props ) {
 			);
 		case 'color':
 			return <ColorField { ...props } />;
+		case 'image':
+			return <ImageField { ...props } />;
 		case 'secret':
 			return <SecretField { ...props } />;
 		case 'post_types':

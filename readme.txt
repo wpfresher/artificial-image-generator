@@ -4,7 +4,7 @@ Tags: featured image, auto featured image, ai image generator, alt text, stock p
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,142 +12,120 @@ Auto featured images for any post type from your own templates, AI or free stock
 
 == Description ==
 
-[**Image Generator**](https://beautifulplugins.com/plugins/image-generator-pro/) is the all-in-one **AI image generator and automatic featured image plugin for WordPress**. Create eye-catching **featured images, post thumbnails, hero banners, and social media images** in two clicks — directly inside the **Gutenberg block editor**, or automatically every time you publish a post or page.
+[**Image Generator**](https://beautifulplugins.com/plugins/image-generator-pro/) is the all-in-one **AI image generator and automatic featured image plugin for WordPress**. Create **featured images, post thumbnails, hero images and social media images** from your own templates, AI or free stock photos — inside the **block editor**, or automatically every time you publish.
 
 [**🚀 Upgrade to Pro**](https://beautifulplugins.com/plugins/image-generator-pro/) | [**💻 Live Demo Site**](https://demo.beautifulplugins.com/image-generator/) | [**📄 Plugin Documentation**](https://beautifulplugins.com/docs/image-generator/) | [**🎧 Support**](https://beautifulplugins.com/support/)
 
-Stop switching between design tools, AI apps and stock photo sites. Stop publishing posts with broken thumbnail spots. With **Image Generator** you can:
+Stop switching between design tools, AI apps, stock photo sites and image optimizers. With **Image Generator** you can:
 
-- **Design your own image templates** in a visual **Template Studio** and turn every post title into an on-brand image — free, rendered on your own server.
-- **Generate AI images** from a custom prompt using **OpenAI GPT Image** or **Google Gemini (Nano Banana)** with your own API key — right inside the block editor.
-- **Search free stock photos** from **Unsplash, Pexels and Pixabay** without leaving WordPress, imported with the photographer's credit.
-- **Combine them**: put a stock photo or an AI image under your own template design, so each post gets a different picture with your logo, colors and title.
-- **Auto-generate featured images** whenever a post or page is saved without one — from a template, AI or a stock photo.
-- **Look after image SEO**: AI alt text for images that have none, a 1200 × 630 social sharing image for every post, and images for categories, tags and authors.
-- **Insert images** straight into Image and Media & Text blocks while you write, or **set the featured image** with one click from the **AI Featured Image** sidebar panel.
-
-= Where Your Images Come From =
-
-1. **Your own image templates** — designs you build in the Template Studio (or start from 10 ready-made ones). The post title and other details are filled in and the image is drawn on your server with PHP's GD library. No API key, no cost, nothing leaves your site (unless a layer uses a stock photo or AI image).
-2. **AI images** — unique images from OpenAI GPT Image or Google Gemini (Nano Banana), written from your prompt or from the post's title and excerpt. Needs your own OpenAI or Gemini API key.
-3. **Free stock photos** — **Unsplash**, **Pexels** and **Pixabay**. Needs a free API key from the library you use.
-4. **Templates over photos** — any template's background or image layer can show a stock photo or an AI image picked for each post.
-
-Images inside your templates can come from your **Media Library**, the **post's featured image**, the **first image in the post**, your **site logo** or **site icon**, the **author's avatar** (uploaded to the Media Library), a **stock photo for the post** or an **AI image for the post**.
-
-Whether you run a blog, news site, magazine, portfolio, affiliate site, online store, or membership platform, this plugin gives every post a polished, **SEO-friendly featured image** — without the manual work.
-
-[**🚀 Upgrade to Pro**](https://beautifulplugins.com/plugins/image-generator-pro/) | [**💻 Live Demo Site**](https://demo.beautifulplugins.com/image-generator/) | [**📄 Plugin Documentation**](https://beautifulplugins.com/docs/image-generator/) | [**🎧 Support**](https://beautifulplugins.com/support/)
+- **Design your own image templates** in a visual **Template Studio** and turn every post title into an on-brand image — free, drawn on your own server.
+- **Generate AI images** with **OpenAI GPT Image** or **Google Gemini (Nano Banana)** and your own API key.
+- **Search free stock photos** from **Unsplash, Pexels and Pixabay** without leaving WordPress.
+- **Combine them**: a stock photo or an AI image under your own design, different for every post.
+- **Auto-generate featured images** for posts saved without one, and **bulk generate** them for the posts you already have.
+- **Look after image SEO**: AI alt text, social sharing images, and images for categories, tags and authors.
+- **Optimize images**: convert to **WebP or AVIF**, crop, resize and watermark, with the original always kept.
 
 = Watch video tutorial on how to use the Image Generator plugin =
 
 [youtube https://www.youtube.com/watch?v=GmFg7iXddP8]
 
+= Where Your Images Come From =
+
+1. **Your own image templates** — start from 10 ready-made designs or a blank canvas. The post title and other details are filled in and the image is drawn with PHP's GD library. No API key, no cost, nothing leaves your site.
+2. **AI images** — made by OpenAI or Google Gemini from your prompt, or from the post's title and excerpt. Needs your own API key.
+3. **Free stock photos** — from Unsplash, Pexels or Pixabay. Needs a free API key from the library you use.
+4. **Templates over photos** — a template whose background or image layer shows a stock photo or an AI image picked for each post.
+
 = Perfect For =
 
-- Bloggers who publish daily and never want to think about featured images again.
-- News sites and magazines that need every article to have a thumbnail.
-- WooCommerce stores that need product placeholder images.
-- Affiliate marketers who want unique hero images for every roundup post.
-- Agencies and freelancers managing multiple client sites.
+- Bloggers who never want to think about featured images again.
+- News sites and magazines that need a thumbnail on every article.
+- WooCommerce stores with products that have no image.
+- Affiliate sites that want a unique image for every roundup.
+- Agencies and freelancers who look after many client sites.
 - Membership and learning platforms that publish lots of lessons.
-- Anyone who has ever shipped a post with a missing or generic thumbnail.
 
 == Key Features ==
 
-✅ **AI Image Generation with OpenAI or Google Gemini**
-Plug in your **OpenAI API key** or **Gemini API key** (or define `AIMG_API_KEY` / `AIMG_GEMINI_KEY` in `wp-config.php`) and generate unique images from natural-language prompts *"a sunlit forest path in autumn, photorealistic, soft lighting"*, without leaving WordPress.
+✅ **Visual Template Studio**
+Design image templates on a canvas: drag, resize and rotate layers, with snapping guides, undo/redo and keyboard shortcuts. Combine backgrounds, gradients, images with masks and adjustments, overlays, shapes, patterns, frames and text. Titles fit themselves to their box, with 11 bundled fonts or your own .ttf/.otf files. Images can come from the Media Library, the post, your site logo or the author's avatar. Preview with a real post, and import or export designs as JSON. Build as many templates as you want.
 
-✅ **Block Editor (Gutenberg) Integration**
-Adds an **"AI Generate" sparkle button** to the toolbar of core Image and Media & Text blocks, plus a dedicated **AI Featured Image panel** in the document sidebar. No setup, no shortcodes, it just shows up.
+✅ **Tags for Every Post**
+Use `{title}`, `{category}`, `{author}`, `{date}`, `{custom_field:key}` and more in templates and AI prompts, and show a layer only when a tag has a value.
 
-✅ **Templates, AI and Stock Photos in One Modal**
-A single modal lets editors switch between **Templates** (fast, on-brand, free), **Custom Prompt** (AI-generated, unique) and one tab each for **Unsplash**, **Pexels** and **Pixabay**. It opens from the block editor and from the Media Library, and remembers the tab you used last.
+✅ **AI Images with OpenAI or Google Gemini**
+Describe the image you want, or build the prompt from the post. Choose the shape, style (photorealistic, flat illustration, 3D render, watercolor and more) and quality, make up to 4 variations and keep the one you like.
 
 ✅ **Free Stock Photos from Unsplash, Pexels & Pixabay**
-Search millions of free photos in the editor and the Media Library, filter by orientation and color, and insert one with a click. Each photo is downloaded into your Media Library with alt text and the photographer's credit in the caption. Stock photos can also be the automatic featured image, picked with keywords from the post title. Each library needs its own free API key.
+Search millions of photos, filter by orientation and color, and insert one with a click. It is saved to your Media Library with alt text and the photographer's credit in the caption.
 
-✅ **On-Brand Photos: Templates over Stock or AI Images**
-Use a stock photo or an AI image as a template's background or image layer, and every post gets a different picture with your logo, colors and title on top. The picture is fetched once per post in the background and reused when you regenerate.
+✅ **Automatic Featured Images**
+Posts saved without a featured image get one, on **any post type that supports them**, including WooCommerce products. Give each post type its own method and template, use a fallback (such as AI, or a template if AI fails), and add rules that pick a template by category, tag or author. AI images and stock photos are made in the background, so saving never waits.
 
-✅ **Visual Template Studio**
-Design image templates on a canvas: drag, resize and rotate layers, with snapping guides, undo/redo and keyboard shortcuts. Combine backgrounds (colors, random palettes, gradients or an image), images with rounded or circle masks, brightness, contrast, blur, black and white and duotone, see-through overlays and fades, shapes, patterns, frames and text. Background and image layers can use a Media Library image, the post's featured image, the first image in the post, the site logo or icon, the author's avatar, or a stock photo or AI image picked for each post. Text fits itself to its box, with 11 bundled fonts (or upload your own .ttf/.otf), outlines, shadows, highlight boxes and tags like `{title}`, `{category}`, `{author}`, `{date}` and `{custom_field:key}`. Preview with long titles or a real post, check the exact image your server will make, start from 10 ready-made designs, and import or export designs as JSON.
+✅ **Bulk Generate for Existing Posts**
+Filter by post type, status, category and date, preview the matching posts and the number of paid AI requests, then let it run in the background. Pause, resume or cancel at any time. Old images are never deleted.
 
-✅ **Unlimited Reusable Image Templates**
-Build as many image templates as you want. Each template is rendered server-side using PHP's GD library, no external dependency — the canvas you design on draws the same way, so what you see is what your posts get.
+✅ **Block Editor and Media Library**
+A ✨ button on Image and Media & Text blocks, a **Generate image** button in the Featured image panel, and an **AI Featured Image** panel in the sidebar. The same window opens from the Media Library, so it works with any page builder.
 
-✅ **Automatic Featured Image on Save — Template, AI or Stock Photo**
-When a post or page is saved without a featured image, the plugin creates one. Choose from: **Image template** (a random one, or the one you pick), **AI image**, **Stock photo** (Unsplash, Pexels or Pixabay, found with keywords from the post title), or a combination — template with AI as a fallback, AI with a template as a fallback, or a stock photo with a template as a fallback. AI images, stock photos and templates with a stock or AI layer are made in the background, so saving never waits on an outside service, and the editor shows the progress.
+✅ **Convert to WebP and AVIF**
+Make images smaller, one at a time or many at once, for images made by the plugin or your whole Media Library. Images that would not get smaller are left as they are. Your posts show the new files without being edited, old links keep working, and every original can be restored.
 
-✅ **Smart AI Prompts**
-Write your prompt template once with tags like `{title}`, `{excerpt}`, `{category}`, `{tags}` and `{custom_field:key}`, choose a style (Photorealistic, Flat illustration, 3D render, Watercolor, Cinematic and more), and every post gets a fitting prompt. A built-in instruction keeps garbled text and watermarks out of the image.
+✅ **Crop, Resize and Focal Point**
+Crop to a social or blog shape, set a largest width, and choose the point that must stay in view when WordPress cuts thumbnails.
 
-✅ **Image Shape, Quality and Variations**
-Choose square, landscape or portrait images and the quality level (and so the cost). In the editor, generate up to 4 variations and keep the one you like — the others are removed from the Media Library.
+✅ **Watermark**
+Add your text or logo to one image or to many, with your own position, size and opacity. Change it later or take it off: it is always drawn on the kept original.
+
+✅ **Clean Up Unused Images**
+Find generated images that nothing on your site uses, such as featured images you replaced. You choose what to delete and confirm it first; images you uploaded are never listed.
 
 ✅ **AI Alt Text**
-Write alt text for one image in the Media Library, or for every image that has none from the Bulk Generate page, in your site's language. Uses your OpenAI or Gemini key; alt text you wrote is never changed.
+Write alt text for one image, or for every image that has none, in your site's language. Alt text you wrote is never changed.
 
 ✅ **Social Sharing Images (Open Graph)**
-Give every post its own 1200 × 630 image for Facebook, X, LinkedIn and WhatsApp, drawn from the template you choose. Works with Yoast SEO, Rank Math, All in One SEO and SEOPress, or on its own.
+Give every post a 1200 × 630 image for Facebook, X, LinkedIn and WhatsApp, drawn from your template. Works with Yoast SEO, Rank Math, All in One SEO and SEOPress, or on its own.
 
 ✅ **Category, Tag and Author Images**
-Draw an image for any category, tag, product category or author, and show it with a block pattern, the `[aimg_archive_image]` shortcode or a template function. WooCommerce products without an image can show their category's image instead of the grey placeholder.
-
-✅ **File Name and Title Patterns**
-Name new images after their post with patterns like `{title}-{site_name}`.
+Draw an image for any category, tag or author and show it with a block pattern, the `[aimg_archive_image]` shortcode or a template function. WooCommerce products without an image can show their category's image.
 
 ✅ **Cost Control**
-Decide which roles can use AI and set an hourly limit per user. Automatic AI images wait until a post is published, so drafts don't spend credit.
+Decide which roles can use AI and set an hourly limit per user. Automatic AI images wait until a post is published, so drafts don't spend credit. A log shows every attempt and why one failed.
 
-✅ **Works Anywhere You Edit**
-Automatic, bulk and on-demand generation work on **any post type that supports featured images**, including WooCommerce products and custom post types: turn each one on under Settings → Automatic Images, use Bulk Generate for existing items, or the block editor panel and the Media Library modal for one image.
+✅ **Native WordPress**
+Every image is a normal Media Library item with alt text and a file name you can set with a pattern, so SEO plugins, CDNs and page builders just work. No external scripts on the frontend, and API keys can be kept in `wp-config.php`.
 
-✅ **Native WordPress Media Library**
-Every image — template, AI or stock photo — is **saved into the Media Library** with alt text. So image optimization plugins (Smush, ShortPixel, Imagify, EWWW), CDNs (Cloudflare, BunnyCDN, KeyCDN), and SEO plugins (Yoast, Rank Math, AIOSEO) all see it as a regular attachment.
+✅ **Developer Friendly**
+A REST API (`/wp-json/aimg/v1/`), abilities for AI agents on WordPress 6.9+, and PHP and JS filters to add AI providers, stock libraries, layer types, tags and modal tabs. See the [developer reference](https://beautifulplugins.com/docs/image-generator/developers/).
 
-✅ **REST API for Headless & Custom Workflows**
-Endpoints (`/wp-json/aimg/v1/generate`, `/templates`, `/featured/{post}`, `/status/{post}`, `/prompt`, `/stock/{library}/search`, `/stock/{library}/import`) with capability checks and nonce protection, perfect for **headless WordPress, decoupled frontends, and automation scripts**.
-
-✅ **Developer-Friendly Filters**
-Add your own AI provider (`aimg_providers`), stock photo library (`aimg_stock_providers`), template layer type (`aimg_template_layers`), merge tag (`aimg_merge_tags`), modal tab (`aimgModal.tabs`), generation method (`aimg_generation_methods`, `aimg_pre_generate_for_post`) or style preset (`aimg_style_presets`), adjust prompts (`aimg_post_prompt`), and keep using `aimg_generate_endpoint` and `aimg_generate_request_body` to customize the OpenAI request.
-
-✅ **Translation Ready (i18n)**
-Fully translatable via the bundled `.pot` file, both PHP and editor JavaScript strings are registered with `wp_set_script_translations`. Compatible with WPML, Polylang, Loco Translate, and TranslatePress.
-
-✅ **Lightweight, Fast, and Secure**
-No bloated dependencies. Uses native WordPress components, the GD library (already part of PHP), and the REST API. API keys can be stored outside the database with the `AIMG_API_KEY`, `AIMG_UNSPLASH_KEY`, `AIMG_PEXELS_KEY` and `AIMG_PIXABAY_KEY` constants, and stock photos are only downloaded from each library's own image servers.
-
-✅ **No Coding Required**
-Simple admin UI under **Image Generator** in the WordPress dashboard. Build a template, save your settings, you're done.
+✅ **Translation Ready**
+All PHP and JavaScript strings can be translated, with a bundled `.pot` file.
 
 == How It Works ==
 
-= Generate from the Block Editor (On Demand) =
+= Add an image while you write =
 
-1. Open any post or page in the **Gutenberg editor**.
-2. Click the ✨ sparkle icon in the toolbar of an **Image** or **Media & Text** block or open the **AI Featured Image** panel in the document sidebar.
-3. Choose a tab in the modal:
-   - **Templates**: pick a saved image template and see a preview with your post title. The title text defaults to the current post title.
-   - **Custom Prompt**: describe the image you want — or click *Write a prompt from this post* — pick the shape, style, quality and number of variations, and press *Generate* (or Ctrl + Enter / ⌘ + Enter).
-   - **Unsplash**, **Pexels** or **Pixabay**: search is filled in with keywords from the post title; filter by orientation and color, scroll for more, pick a photo and press *Insert Photo*.
-4. The image is added to the Media Library and **inserted into the block** or **assigned as the featured image** automatically. With several AI variations, you pick one first.
+1. Click the ✨ button on an **Image** or **Media & Text** block, or open the **AI Featured Image** panel in the sidebar.
+2. Pick a tab: **Templates**, **Custom Prompt**, **Unsplash**, **Pexels** or **Pixabay**.
+3. Choose or generate an image. It is saved to the Media Library and inserted into the block or set as the featured image.
 
-The **AI Featured Image** panel can also (re)generate the featured image in one click using your automatic method. The same modal is available from **Media → Library → Generate Image**, so you can create images with any editor.
+With any other editor, use **Media → Library → Generate Image**.
 
-= Auto-Generate Featured Images on Publish =
+= Featured images on autopilot =
 
-1. Under **Image Generator → Settings → Automatic Images**, turn on the post types that should get images (posts, pages, products or any custom post type with featured images) and choose the default method: **Image template**, **AI image** or **Stock photo** (or one with a fallback). Each post type can use its own method and template.
-2. Write your post or page as normal and hit **Publish** or **Update**.
-3. If you already set a featured image, nothing happens.
-4. If you didn't, a template image is rendered right away from the post title — or an AI image or stock photo is fetched in the background — saved to the Media Library and attached as the post thumbnail.
+1. Under **Image Generator → Settings → Automatic Images**, turn on the post types that should get images and choose the method and template.
+2. Publish as usual. A post without a featured image gets one; a featured image you set yourself is never replaced.
 
-= Bulk Generate Images for Existing Posts =
+= Images for the posts you already have =
 
-1. Go to **Image Generator → Bulk Generate**.
-2. Pick the post types, statuses, category and date range, and the method (template, AI or stock photo).
-3. Click **Preview** to see how many posts match and, for AI, how many paid requests it makes.
-4. Click **Generate**. Images are made in the background, so you can leave the page; pause, resume or cancel at any time.
+1. Go to **Image Generator → Bulk Generate** and choose the posts and the method.
+2. Click **Preview**, then **Generate**. You can leave the page while it runs.
+
+= Smaller files =
+
+1. Go to **Image Generator → Optimize Images** and choose WebP or AVIF.
+2. Click **Convert images**. To crop, watermark or restore a single image, open it in the Media Library and click **Crop, convert or watermark**.
 
 == Installation ==
 
@@ -189,7 +167,7 @@ Background and image layers can show an image from your **Media Library**, the *
 Unsplash, Pexels and Pixabay photos are free to use, and the libraries ask you to credit photographers where you can. The plugin adds a credit with links to the image caption (you can turn this off under Settings → Stock Photos) and always saves it with the image.
 
 = Which AI image generation service is supported? =
-Choose the service under **Image Generator → Settings → AI Service**: **OpenAI** or **Google Gemini**. With Gemini you can pick Nano Banana 3 (default), Nano Banana 2.1, Nano Banana 2 Lite or Nano Banana Pro; every Gemini image carries Google's invisible SynthID watermark. With OpenAI the plugin calls **OpenAI's Images API** using **GPT Image 2.5 Flare** by default — you can switch to GPT Image 2.5 Sunburst or GPT Image 2 under **Image Generator → Settings**. Models OpenAI has retired (GPT Image 1, DALL·E 2 and DALL·E 3) are no longer offered; sites that used them switch to GPT Image 2.5 Flare automatically. Developers can swap the endpoint, model, or request body via the `aimg_generate_endpoint` and `aimg_generate_request_body` filters — so you can point it at compatible services (such as self-hosted SDXL behind a compatible proxy).
+Choose the service under **Image Generator → Settings → AI Service**: **OpenAI** or **Google Gemini**. With Gemini you can pick Nano Banana 3 (default), Nano Banana 2.1, Nano Banana 2 Lite or Nano Banana Pro; every Gemini image carries Google's invisible SynthID watermark. With OpenAI the plugin calls **OpenAI's Images API** using **GPT Image 2.5 Flare** by default — you can switch to GPT Image 2.5 Sunburst or GPT Image 2.6 under **Image Generator → Settings**. Models OpenAI has retired (GPT Image 1, DALL·E 2 and DALL·E 3) are no longer offered; sites that used them switch to GPT Image 2.5 Flare automatically. Developers can swap the endpoint, model, or request body via the `aimg_generate_endpoint` and `aimg_generate_request_body` filters — so you can point it at compatible services (such as self-hosted SDXL behind a compatible proxy).
 
 = How much does AI image generation cost? =
 You pay OpenAI or Google directly for usage, based on the model, image size and quality; see the provider's pricing page for current rates. Larger shapes, higher quality and more variations cost more. The plugin itself is free; you only pay your AI provider for the images it creates. To keep costs predictable, limit AI to certain roles, set an hourly limit per user, and use templates for everyday posts. Automatic AI images are only created when a post is published or scheduled, not for drafts.
@@ -230,6 +208,15 @@ The editor buttons are built for Gutenberg, but the same modal is available in *
 = Can it create Open Graph images for social sharing? =
 **Yes.** Turn on social images under **Settings → Image SEO** and choose a template. Each post gets a 1200 × 630 `og:image` and `twitter:image`, through Yoast SEO, Rank Math, All in One SEO or SEOPress when one is active. An image you chose in the SEO plugin is kept.
 
+= Does converting images change my posts or break links? =
+**No.** The original file stays where it is, so every existing link keeps working, and your posts are not edited: the smaller file is put in place when a page is shown. Restore one image in the Media Library, or all of them under **Optimize Images → Restore originals**. If you deactivate the plugin, posts show the original images again. Because originals are kept, converting uses some extra disk space.
+
+= Should I use WebP or AVIF? =
+**WebP** is the safe choice: every current browser and social network can show it. AVIF files are often smaller still, but some social networks and older email apps can't show them. AVIF appears only when your server's GD library can write it. If another plugin already converts your images, use one of the two, not both.
+
+= Is it safe to delete the unused images it finds? =
+The clean-up searches posts, custom fields, menus, widgets, categories, users and settings, and lists only images made by this plugin that are older than a day. It can't see images linked from another website, an email or a theme file, so look through the list first. Nothing is selected for you, and deleting can't be undone.
+
 = Will it slow down my site? =
 **No.** Template rendering uses PHP's GD library (already loaded) and only runs when a post is saved without a featured image — or when you explicitly trigger it from the editor. Automatic AI images and stock photos are fetched in a single background task per post (Action Scheduler when available, otherwise WP-Cron), so saving a post never waits for an outside service. There's no frontend overhead.
 
@@ -251,7 +238,7 @@ Template-based generation runs entirely on your server, nothing leaves your site
 * For photo-style thumbnails that still look like your brand, use a template with a **stock photo** background.
 * Keep prompts **specific** — *"a sunlit forest path in autumn, photorealistic, soft lighting"* beats *"forest"*.
 * Define `AIMG_API_KEY` in `wp-config.php` rather than storing it in the database.
-* Pair this plugin with an image optimization plugin (Smush, ShortPixel, Imagify) so generated images load fast.
+* Convert images to WebP under **Optimize Images** so your pages load fast.
 * Set a recognizable brand color in your templates so visitors associate the look with your site.
 
 = How can I report a bug or request a feature? =
@@ -306,12 +293,18 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 14. Automatic Images settings — turn on any post type with its own method and template, and add template rules by category, tag or author.
 15. Post list — the Image column shows each featured image and where it came from, with a one-click Regenerate image action.
 16. Setup — pick where images come from, add a key if needed, choose a design and preview it on your latest post.
-13. Template Studio — layer types: background, image, overlay, text, shape, pattern and frame (Rating, Progress bar and Badge come with Pro).
-14. Settings — automatic featured images with a template, AI or a stock photo, and the AI prompt and style.
-15. Settings — AI service: API key, model, image shape and quality, who can use AI and an hourly limit.
-16. Settings — stock photo API keys with Test Connection, and the library, orientation, size and credit options.
 
 == Changelog ==
+= 2.2.0 =
+* New: **Optimize Images** page: convert to WebP or AVIF and compress, for images made by the plugin or the whole Media Library. Originals are kept, posts are not edited, and everything can be restored.
+* New: **Crop, resize and focal point** for any image in the Media Library.
+* New: **Watermark** with your text or logo, for one image or many.
+* New: **Clean up unused images**: find generated images nothing uses, and delete the ones you choose.
+* New: AVIF as a file format for templates, when the server supports it.
+* New: **Optimize** tab in Settings.
+* Fix: The plugin description on WordPress.org was longer than its limit and was cut off.
+* Dev: Filters `aimg_optimise_query_args` and `aimg_image_is_used`, actions `aimg_optimised_image`, `aimg_restored_image`, `aimg_enqueue_optimise` and `aimg_enqueue_image_editor`, JS filters `aimg.optimise.panels` and `aimg.editor.tools`. REST `/optimise` and `/cleanup`.
+
 = 2.1.0 =
 * New: **AI alt text** for one image in the Media Library, or for every image without any on the Bulk Generate page, with your OpenAI or Gemini key. **Missing alt text** filter in the Media Library.
 * New: **Social sharing images**: a 1200 × 630 image per post from a template you choose, for og:image and twitter:image, with Yoast SEO, Rank Math, All in One SEO, SEOPress or on its own.
@@ -498,6 +491,9 @@ Searching or importing stock photos calls the library you choose: **Unsplash** (
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.2.0 =
+Adds WebP and AVIF conversion, cropping, focal points, watermarks and a clean-up for unused generated images, all free. Nothing on your site changes until you start it, and originals are always kept.
 
 = 2.1.0 =
 Adds AI alt text, social sharing images, and category and author images, all free under Settings → Image SEO. Everything is off until you turn it on or click the button.

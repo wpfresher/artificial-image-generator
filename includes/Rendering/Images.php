@@ -118,7 +118,7 @@ class Images {
 	}
 
 	/**
-	 * Open a PNG, JPEG or WebP file.
+	 * Open a PNG, JPEG, WebP or AVIF file.
 	 *
 	 * @param string $file Path.
 	 *
@@ -130,6 +130,16 @@ class Images {
 
 		if ( ! $info ) {
 			return false;
+		}
+
+		if ( 'image/avif' === $info['mime'] ) {
+			$image = function_exists( 'imagecreatefromavif' ) ? @imagecreatefromavif( $file ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+
+			if ( $image ) {
+				imagesavealpha( $image, true );
+			}
+
+			return $image;
 		}
 
 		switch ( $info[2] ) {
@@ -230,7 +240,7 @@ class Images {
 	 *
 	 * @return float[]
 	 */
-	private static function anchor( $anchor, $width, $height, $w, $h ) {
+	public static function anchor( $anchor, $width, $height, $w, $h ) {
 		$center = ( $width - $w ) / 2;
 		$right  = $width - $w;
 		$middle = ( $height - $h ) / 2;

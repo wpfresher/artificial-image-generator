@@ -55,6 +55,20 @@ Yes, with an OpenAI or Gemini key: use **Missing alt text** on the Bulk Generate
 **A shared post shows the old image, or none.**
 Social sites keep the first image they saw. Refresh the post in Facebook's Sharing Debugger or LinkedIn's Post Inspector. Also check that a **Social image template** is chosen under **Settings → Image SEO**; older posts get their image after their next visit.
 
+## Optimizing images
+
+**Does converting to WebP change my posts or break links?**
+No. The original file stays in place and posts aren't edited; the smaller file is shown instead. See [Optimize Images](https://beautifulplugins.com/docs/image-generator/optimize-images/).
+
+**A page still shows the old image after I converted or cropped it.**
+Clear your page cache and CDN. In a page builder that writes image addresses into its own CSS files, regenerate those files. An image is only swapped in a post when WordPress knows which Media Library image it is (its `wp-image-123` class), so a hand-written `<img>` tag keeps the original.
+
+**Some images are "left as they are".**
+They wouldn't get smaller, or they are animated.
+
+**There is no AVIF option.**
+Your server's GD library can't write AVIF. It needs PHP 8.1 or later with libavif; ask your host.
+
 ## Templates
 
 **The title is too small or cut off with "…".**
@@ -117,10 +131,10 @@ Versions before 1.4.9 saved the full file path on Windows. Back up your database
 ## Pro
 
 **Do I need the free plugin?**
-Yes — Pro is an add-on. Run free v1.9.3+ and Pro 1.1 together (Pro 1.0 needs v1.8.0+).
+Yes — Pro is an add-on. Keep both up to date: Pro 1.4 needs the free plugin 2.2.0 or later.
 
 **What happens to my templates if my license expires?**
-They keep working. Pro layers and tags still render, and the monthly AI limit stays in force. Scheduled runs pause; editing Pro layers in the Studio, the premium designs, title-change and import images, updates and support need an active license.
+They keep working. Pro layers and tags still render, and the monthly AI limit stays in force. Scheduled runs, automatic alt text, conversion and watermarks pause; AI edit, editing Pro layers in the Studio, the premium designs, title-change and import images, updates and support need an active license.
 
 **My license won't activate.**
 See [License Activation](https://beautifulplugins.com/docs/image-generator/license-activation/) — the common causes are copy/paste whitespace and used-up site activations.
